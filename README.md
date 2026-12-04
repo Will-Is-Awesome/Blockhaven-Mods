@@ -7,7 +7,7 @@ blocks, light-weight magic, machines, travel, and quality-of-life tools. Every m
 is original to Blockhaven, with its own art, names and design. Each mod also works
 on its own, apart from the dependencies listed below.
 
-The ready-made pack with all of them is in
+Players can install any of them straight from the launcher (0.3.0+): open **Browse**. The ready-made pack with all of them is in
 [Blockhaven-Modpacks](https://github.com/Will-Is-Awesome/Blockhaven-Modpacks).
 
 ## The mods
@@ -68,7 +68,19 @@ node tools/build.mjs runic_arcana    # just one
 node tools/build.mjs --bhmod ../path/to/Minecraft-2-Modding-Support
 ```
 
-Each mod becomes `dist/<id>-<version>.bhmod`. To install one, open the launcher
+Each mod becomes `dist/<id>-<version>.bhmod`.
+
+### Publishing to the launcher
+
+```bash
+node tools/build.mjs --publish
+```
+
+This adds new versions to `repository/` and rewrites `repository/index.json`. That catalog is what
+the launcher's **Browse** page reads from this repository's `main` branch. A published version
+never changes: change a mod, bump its `version` in `blockhaven.mod.json`, then publish again. Players
+then see it as an update. The format is described in Minecraft-2-Modding-Support's
+`docs/content-index.md`. To install one, open the launcher
 and choose **Mods › + Add mods**. While developing, you can instead copy a mod
 folder into a profile's `mods` folder.
 
