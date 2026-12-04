@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "forgewright",
+  "name": "Forgewright Arsenal",
+  "version": "1.0.0",
+  "description": "Copper and bronze tool sets and a silver sword, slotting between stone and skyglass.",
+  "authors": [
+    "Haven Unbound contributors"
+  ],
+  "license": "MIT",
+  "gameVersions": ">=2.2.0",
+  "modApi": "^1.0.0",
+  "dependencies": {
+    "deepvein_ores": "^1.0.0"
+  },
+  "entrypoints": {
+    "content": "content.json"
+  }
+}

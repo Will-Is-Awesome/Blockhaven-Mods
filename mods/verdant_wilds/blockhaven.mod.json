@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "verdant_wilds",
+  "name": "Verdant Wilds",
+  "version": "1.0.0",
+  "description": "Lavender meadows, bluebell woods, ferns, cattails, marigolds and snowdrops, with mossy boulders and fallen logs across the biomes.",
+  "authors": [
+    "Haven Unbound contributors"
+  ],
+  "license": "MIT",
+  "gameVersions": ">=2.3.0",
+  "modApi": "^1.1.0",
+  "optionalDependencies": {
+    "masons_palette": "^1.0.0"
+  },
+  "entrypoints": {
+    "content": "content.json",
+    "main": "main.js"
+  }
+}

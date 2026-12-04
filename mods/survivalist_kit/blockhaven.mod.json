@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "survivalist_kit",
+  "name": "Survivalist's Kit",
+  "version": "1.0.0",
+  "description": "Bandages, medkits, trail rations, a bedroll for skipping the night, and campfires that cook meat and warm you back to health.",
+  "authors": [
+    "Haven Unbound contributors"
+  ],
+  "license": "MIT",
+  "gameVersions": ">=2.3.0",
+  "modApi": "^1.1.0",
+  "entrypoints": {
+    "content": "content.json",
+    "main": "main.js"
+  }
+}

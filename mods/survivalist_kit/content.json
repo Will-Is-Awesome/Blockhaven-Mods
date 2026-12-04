@@ -1,0 +1,130 @@
+{
+  "blocks": {
+    "campfire": {
+      "name": "Campfire",
+      "textures": {
+        "side": "textures/campfire_side.png",
+        "top": "textures/campfire_top.png"
+      },
+      "transparent": true,
+      "light": 13,
+      "hardness": 1,
+      "tool": "axe",
+      "sound": "wood"
+    }
+  },
+  "items": {
+    "bandage": {
+      "name": "Bandage",
+      "texture": "textures/bandage.png",
+      "stack": 16
+    },
+    "medkit": {
+      "name": "Medkit",
+      "texture": "textures/medkit.png",
+      "stack": 4
+    },
+    "bedroll": {
+      "name": "Bedroll",
+      "texture": "textures/bedroll.png",
+      "stack": 1
+    },
+    "trail_rations": {
+      "name": "Trail Rations",
+      "texture": "textures/trail_rations.png",
+      "food": 6,
+      "saturation": 10,
+      "stack": 32
+    }
+  },
+  "recipes": [
+    {
+      "output": [
+        "survivalist_kit:campfire",
+        1
+      ],
+      "inputs": [
+        [
+          "STICK",
+          3
+        ],
+        [
+          "COAL",
+          1
+        ],
+        [
+          "COBBLE",
+          2
+        ]
+      ]
+    },
+    {
+      "output": [
+        "survivalist_kit:bandage",
+        2
+      ],
+      "inputs": [
+        [
+          [
+            "LEAVES",
+            "BIRCH_LEAVES",
+            "PINE_LEAVES"
+          ],
+          3
+        ]
+      ]
+    },
+    {
+      "output": [
+        "survivalist_kit:medkit",
+        1
+      ],
+      "inputs": [
+        [
+          "survivalist_kit:bandage",
+          3
+        ],
+        [
+          "APPLE",
+          2
+        ]
+      ]
+    },
+    {
+      "output": [
+        "survivalist_kit:bedroll",
+        1
+      ],
+      "inputs": [
+        [
+          [
+            "LEAVES",
+            "BIRCH_LEAVES",
+            "PINE_LEAVES"
+          ],
+          6
+        ],
+        [
+          "PLANKS",
+          2
+        ]
+      ]
+    },
+    {
+      "output": [
+        "survivalist_kit:trail_rations",
+        2
+      ],
+      "inputs": [
+        [
+          "MEAT_COOKED",
+          1
+        ],
+        [
+          "APPLE",
+          1
+        ]
+      ]
+    }
+  ]
+}

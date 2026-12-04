@@ -1,0 +1,134 @@
+{
+  "blocks": {
+    "copper_lantern": {
+      "name": "Copper Lantern",
+      "texture": "textures/copper_lantern.png",
+      "light": 15,
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "sound": "glass"
+    },
+    "silver_lantern": {
+      "name": "Silver Lantern",
+      "texture": "textures/silver_lantern.png",
+      "light": 15,
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "sound": "glass"
+    },
+    "paper_lantern": {
+      "name": "Paper Lantern",
+      "texture": "textures/paper_lantern.png",
+      "light": 12,
+      "hardness": 0.5,
+      "sound": "wood"
+    },
+    "sea_lamp": {
+      "name": "Sea Lamp",
+      "texture": "textures/sea_lamp.png",
+      "light": 15,
+      "hardness": 0.8,
+      "sound": "glass"
+    },
+    "glowcap": {
+      "name": "Glowcap",
+      "texture": "textures/glowcap.png",
+      "shape": "cross",
+      "light": 8
+    }
+  },
+  "recipes": [
+    {
+      "output": [
+        "lumen_lanterns:copper_lantern",
+        2
+      ],
+      "inputs": [
+        [
+          "deepvein_ores:copper_ingot",
+          2
+        ],
+        [
+          "TORCH",
+          2
+        ],
+        [
+          "GLASS",
+          1
+        ]
+      ]
+    },
+    {
+      "output": [
+        "lumen_lanterns:silver_lantern",
+        2
+      ],
+      "inputs": [
+        [
+          "deepvein_ores:silver_ingot",
+          2
+        ],
+        [
+          "SHARD",
+          1
+        ],
+        [
+          "GLASS",
+          1
+        ]
+      ]
+    },
+    {
+      "output": [
+        "lumen_lanterns:paper_lantern",
+        2
+      ],
+      "inputs": [
+        [
+          "STICK",
+          2
+        ],
+        [
+          "TORCH",
+          1
+        ],
+        [
+          "FLOWER_RED",
+          1
+        ]
+      ]
+    },
+    {
+      "output": [
+        "lumen_lanterns:sea_lamp",
+        2
+      ],
+      "inputs": [
+        [
+          "SHARD",
+          2
+        ],
+        [
+          "GLASS",
+          2
+        ]
+      ]
+    },
+    {
+      "output": [
+        "TORCH",
+        4
+      ],
+      "inputs": [
+        [
+          "lumen_lanterns:glowcap",
+          1
+        ],
+        [
+          "STICK",
+          1
+        ]
+      ]
+    }
+  ]
+}

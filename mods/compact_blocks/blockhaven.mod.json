@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "compact_blocks",
+  "name": "Compact Blocks",
+  "version": "1.0.0",
+  "description": "Pack nine blocks into one: compressed cobblestone (twice over), dirt, sand and gravel, and blocks of coal.",
+  "authors": [
+    "Haven Unbound contributors"
+  ],
+  "license": "MIT",
+  "gameVersions": ">=2.2.0",
+  "modApi": "^1.0.0",
+  "entrypoints": {
+    "content": "content.json"
+  }
+}

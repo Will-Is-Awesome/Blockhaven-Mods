@@ -1,0 +1,167 @@
+{
+  "blocks": {
+    "birch_planks": {
+      "name": "Birch Planks",
+      "texture": "textures/birch_planks.png",
+      "hardness": 2,
+      "tool": "axe",
+      "sound": "wood"
+    },
+    "pine_planks": {
+      "name": "Pine Planks",
+      "texture": "textures/pine_planks.png",
+      "hardness": 2,
+      "tool": "axe",
+      "sound": "wood"
+    },
+    "parquet": {
+      "name": "Parquet Floor",
+      "texture": "textures/parquet.png",
+      "hardness": 2,
+      "tool": "axe",
+      "sound": "wood"
+    },
+    "shingles": {
+      "name": "Roof Shingles",
+      "texture": "textures/shingles.png",
+      "hardness": 2,
+      "tool": "axe",
+      "sound": "wood"
+    },
+    "crate": {
+      "name": "Wooden Crate",
+      "texture": "textures/crate.png",
+      "hardness": 2.5,
+      "tool": "axe",
+      "sound": "wood"
+    },
+    "bookshelf": {
+      "name": "Bookshelf",
+      "textures": {
+        "side": "textures/bookshelf.png",
+        "top": "textures/birch_planks.png"
+      },
+      "hardness": 1.5,
+      "tool": "axe",
+      "sound": "wood"
+    },
+    "lattice": {
+      "name": "Wooden Lattice",
+      "texture": "textures/lattice.png",
+      "hardness": 1,
+      "tool": "axe",
+      "sound": "wood",
+      "transparent": true
+    }
+  },
+  "recipes": [
+    {
+      "output": [
+        "timberwright:birch_planks",
+        4
+      ],
+      "inputs": [
+        [
+          "BIRCH_LOG",
+          1
+        ]
+      ]
+    },
+    {
+      "output": [
+        "timberwright:pine_planks",
+        4
+      ],
+      "inputs": [
+        [
+          "PINE_LOG",
+          1
+        ]
+      ]
+    },
+    {
+      "output": [
+        "timberwright:parquet",
+        4
+      ],
+      "inputs": [
+        [
+          "PLANKS",
+          2
+        ],
+        [
+          "timberwright:birch_planks",
+          2
+        ]
+      ]
+    },
+    {
+      "output": [
+        "timberwright:shingles",
+        4
+      ],
+      "inputs": [
+        [
+          "timberwright:pine_planks",
+          3
+        ],
+        [
+          "COAL",
+          1
+        ]
+      ]
+    },
+    {
+      "output": [
+        "timberwright:crate",
+        1
+      ],
+      "inputs": [
+        [
+          [
+            "PLANKS",
+            "timberwright:birch_planks",
+            "timberwright:pine_planks"
+          ],
+          6
+        ],
+        [
+          "STICK",
+          2
+        ]
+      ]
+    },
+    {
+      "output": [
+        "timberwright:bookshelf",
+        1
+      ],
+      "inputs": [
+        [
+          [
+            "PLANKS",
+            "timberwright:birch_planks",
+            "timberwright:pine_planks"
+          ],
+          6
+        ],
+        [
+          "LEAVES",
+          2
+        ]
+      ]
+    },
+    {
+      "output": [
+        "timberwright:lattice",
+        4
+      ],
+      "inputs": [
+        [
+          "STICK",
+          6
+        ]
+      ]
+    }
+  ]
+}

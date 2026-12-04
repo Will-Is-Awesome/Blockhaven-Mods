@@ -1,0 +1,114 @@
+{
+  "blocks": {
+    "cobble_generator": {
+      "name": "Cobblestone Generator",
+      "textures": {
+        "side": "textures/cobble_gen_side.png",
+        "top": "textures/machine_top.png"
+      },
+      "hardness": 3,
+      "tool": "pickaxe",
+      "tier": 1
+    },
+    "drill_rig": {
+      "name": "Drill Rig",
+      "textures": {
+        "side": "textures/drill_side.png",
+        "top": "textures/machine_top.png"
+      },
+      "hardness": 3,
+      "tool": "pickaxe",
+      "tier": 1
+    },
+    "crop_harvester": {
+      "name": "Crop Harvester",
+      "textures": {
+        "side": "textures/harvester_side.png",
+        "top": "textures/machine_top.png"
+      },
+      "hardness": 3,
+      "tool": "pickaxe",
+      "tier": 1
+    }
+  },
+  "items": {
+    "brass_gear": {
+      "name": "Brass Gear",
+      "texture": "textures/brass_gear.png"
+    }
+  },
+  "recipes": [
+    {
+      "output": [
+        "brassworks:brass_gear",
+        1
+      ],
+      "inputs": [
+        [
+          "deepvein_ores:brass_ingot",
+          2
+        ]
+      ]
+    },
+    {
+      "output": [
+        "brassworks:cobble_generator",
+        1
+      ],
+      "inputs": [
+        [
+          "brassworks:brass_gear",
+          2
+        ],
+        [
+          "deepvein_ores:brass_ingot",
+          2
+        ],
+        [
+          "COBBLE",
+          4
+        ]
+      ]
+    },
+    {
+      "output": [
+        "brassworks:drill_rig",
+        1
+      ],
+      "inputs": [
+        [
+          "brassworks:brass_gear",
+          3
+        ],
+        [
+          "deepvein_ores:bronze_ingot",
+          3
+        ],
+        [
+          "PICK_STONE",
+          1
+        ]
+      ]
+    },
+    {
+      "output": [
+        "brassworks:crop_harvester",
+        1
+      ],
+      "inputs": [
+        [
+          "brassworks:brass_gear",
+          2
+        ],
+        [
+          "deepvein_ores:brass_ingot",
+          2
+        ],
+        [
+          "AXE_STONE",
+          1
+        ]
+      ]
+    }
+  ]
+}

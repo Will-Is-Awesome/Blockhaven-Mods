@@ -1,0 +1,279 @@
+{
+  "blocks": {
+    "wheat_seeds": {
+      "name": "Wheat Seeds",
+      "texture": "textures/wheat_1.png",
+      "shape": "cross"
+    },
+    "wheat_young": {
+      "name": "Young Wheat",
+      "texture": "textures/wheat_2.png",
+      "shape": "cross",
+      "drops": "hearthside_kitchen:wheat_seeds",
+      "creative": false
+    },
+    "wheat_ripe": {
+      "name": "Ripe Wheat",
+      "texture": "textures/wheat_3.png",
+      "shape": "cross",
+      "drops": [
+        [
+          "hearthside_kitchen:wheat",
+          2
+        ],
+        [
+          "hearthside_kitchen:wheat_seeds",
+          1
+        ]
+      ]
+    },
+    "tomato_seeds": {
+      "name": "Tomato Seeds",
+      "texture": "textures/tomato_1.png",
+      "shape": "cross"
+    },
+    "tomato_young": {
+      "name": "Young Tomato Plant",
+      "texture": "textures/tomato_2.png",
+      "shape": "cross",
+      "drops": "hearthside_kitchen:tomato_seeds",
+      "creative": false
+    },
+    "tomato_ripe": {
+      "name": "Ripe Tomato Plant",
+      "texture": "textures/tomato_3.png",
+      "shape": "cross",
+      "drops": [
+        [
+          "hearthside_kitchen:tomato",
+          2
+        ],
+        [
+          "hearthside_kitchen:tomato_seeds",
+          1
+        ]
+      ]
+    },
+    "berry_sprig": {
+      "name": "Berry Sprig",
+      "texture": "textures/berry_1.png",
+      "shape": "cross"
+    },
+    "berry_bush": {
+      "name": "Berry Bush",
+      "texture": "textures/berry_2.png",
+      "shape": "cross",
+      "drops": "hearthside_kitchen:berry_sprig",
+      "creative": false
+    },
+    "berry_bush_ripe": {
+      "name": "Ripe Berry Bush",
+      "texture": "textures/berry_3.png",
+      "shape": "cross",
+      "drops": [
+        [
+          "hearthside_kitchen:berries",
+          3
+        ],
+        [
+          "hearthside_kitchen:berry_sprig",
+          1
+        ]
+      ]
+    }
+  },
+  "items": {
+    "wheat": {
+      "name": "Wheat",
+      "texture": "textures/wheat.png"
+    },
+    "tomato": {
+      "name": "Tomato",
+      "texture": "textures/tomato.png",
+      "food": 3,
+      "saturation": 2
+    },
+    "berries": {
+      "name": "Wild Berries",
+      "texture": "textures/berries.png",
+      "food": 2,
+      "saturation": 1
+    },
+    "flour": {
+      "name": "Flour",
+      "texture": "textures/flour.png"
+    },
+    "bread": {
+      "name": "Bread",
+      "texture": "textures/bread.png",
+      "food": 5,
+      "saturation": 6
+    },
+    "tomato_soup": {
+      "name": "Tomato Soup",
+      "texture": "textures/tomato_soup.png",
+      "food": 7,
+      "saturation": 8,
+      "stack": 16
+    },
+    "hearty_stew": {
+      "name": "Hearty Stew",
+      "texture": "textures/hearty_stew.png",
+      "food": 10,
+      "saturation": 14,
+      "stack": 16
+    },
+    "garden_salad": {
+      "name": "Garden Salad",
+      "texture": "textures/garden_salad.png",
+      "food": 6,
+      "saturation": 7,
+      "stack": 16
+    },
+    "berry_tart": {
+      "name": "Berry Tart",
+      "texture": "textures/berry_tart.png",
+      "food": 8,
+      "saturation": 9,
+      "stack": 16
+    }
+  },
+  "recipes": [
+    {
+      "output": [
+        "hearthside_kitchen:wheat_seeds",
+        2
+      ],
+      "inputs": [
+        [
+          "hearthside_kitchen:wheat",
+          1
+        ]
+      ]
+    },
+    {
+      "output": [
+        "hearthside_kitchen:tomato_seeds",
+        2
+      ],
+      "inputs": [
+        [
+          "hearthside_kitchen:tomato",
+          1
+        ]
+      ]
+    },
+    {
+      "output": [
+        "hearthside_kitchen:berry_sprig",
+        1
+      ],
+      "inputs": [
+        [
+          "hearthside_kitchen:berries",
+          3
+        ]
+      ]
+    },
+    {
+      "output": [
+        "hearthside_kitchen:flour",
+        1
+      ],
+      "inputs": [
+        [
+          "hearthside_kitchen:wheat",
+          2
+        ]
+      ]
+    },
+    {
+      "output": [
+        "hearthside_kitchen:bread",
+        2
+      ],
+      "inputs": [
+        [
+          "hearthside_kitchen:flour",
+          2
+        ],
+        [
+          "COAL",
+          1
+        ]
+      ]
+    },
+    {
+      "output": [
+        "hearthside_kitchen:tomato_soup",
+        1
+      ],
+      "inputs": [
+        [
+          "hearthside_kitchen:tomato",
+          3
+        ],
+        [
+          "COAL",
+          1
+        ]
+      ]
+    },
+    {
+      "output": [
+        "hearthside_kitchen:hearty_stew",
+        1
+      ],
+      "inputs": [
+        [
+          "MEAT_COOKED",
+          1
+        ],
+        [
+          "hearthside_kitchen:tomato",
+          1
+        ],
+        [
+          "hearthside_kitchen:wheat",
+          1
+        ]
+      ]
+    },
+    {
+      "output": [
+        "hearthside_kitchen:garden_salad",
+        1
+      ],
+      "inputs": [
+        [
+          "hearthside_kitchen:tomato",
+          1
+        ],
+        [
+          "hearthside_kitchen:berries",
+          2
+        ],
+        [
+          "APPLE",
+          1
+        ]
+      ]
+    },
+    {
+      "output": [
+        "hearthside_kitchen:berry_tart",
+        1
+      ],
+      "inputs": [
+        [
+          "hearthside_kitchen:berries",
+          4
+        ],
+        [
+          "hearthside_kitchen:flour",
+          1
+        ]
+      ]
+    }
+  ]
+}

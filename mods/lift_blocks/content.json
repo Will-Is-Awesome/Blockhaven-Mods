@@ -1,0 +1,33 @@
+{
+  "blocks": {
+    "lift": {
+      "name": "Lift Block",
+      "texture": "textures/lift.png",
+      "hardness": 2,
+      "tool": "pickaxe",
+      "tier": 1
+    }
+  },
+  "recipes": [
+    {
+      "output": [
+        "lift_blocks:lift",
+        2
+      ],
+      "inputs": [
+        [
+          "COBBLE",
+          4
+        ],
+        [
+          "SHARD",
+          1
+        ],
+        [
+          "GLASS",
+          1
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,484 @@
+#!/usr/bin/env node
+// Paints every PNG texture used by the mods in this repository.
+//   node tools/textures.mjs            write all textures
+//   node tools/textures.mjs lift_blocks  only one mod
+// Textures are committed, so you only need this after changing a painter.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { Tex, N } from './paint.mjs';
+import {
+  PAL, stone, soil, grainy, metalOre, crystalOre, metalBlock, bricks, polished, veined, planks, cobble, moss, compressed,
+  blades, stem, leaf, blossom, berryDots, bush, tool, wand, ingot, lump, gear, dustPile, shard, sphere, bowl, toolUV,
+  hex, tones, ramp, mix3, mul3, fbm, clamp,
+} from './styles.mjs';
+
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'mods');
+const defs = [];
+const def = (mod, name, fn) => defs.push({ mod, name, fn });
+
+// ===== Deepvein Ores =====
+const METALS = { copper: PAL.copper, tin: PAL.tin, zinc: PAL.zinc, silver: PAL.silver };
+for (const [m, pal] of Object.entries(METALS)) {
+  def('deepvein_ores', `${m}_ore`, (t) => metalOre(t, pal, { n: m === 'silver' ? 4 : 5 }));
+  def('deepvein_ores', `raw_${m}`, (t) => lump(t, PAL.stone, { flecks: pal, r: 8.5 }));
+}
+for (const [m, pal] of Object.entries({ ...METALS, bronze: PAL.bronze, brass: PAL.brass })) {
+  def('deepvein_ores', `${m}_ingot`, (t) => ingot(t, pal));
+  def('deepvein_ores', `${m}_block`, (t) => metalBlock(t, pal));
+}
+
+// ===== Forgewright Arsenal =====
+for (const [m, pal] of Object.entries({ copper: PAL.copper, bronze: PAL.bronze })) {
+  for (const type of ['pickaxe', 'axe', 'shovel', 'sword']) def('forgewright', `${m}_${type}`, (t) => tool(t, type, pal));
+}
+def('forgewright', 'silver_sword', (t) => tool(t, 'sword', PAL.silver));
+
+// ===== Hearthside Kitchen =====
+const WHEAT = [[120, 98, 44], [158, 132, 62], [190, 164, 84], [214, 192, 112], [232, 216, 150]];
+const TOMATO = [[96, 20, 18], [146, 36, 28], [184, 58, 40], [210, 92, 66], [228, 140, 112]];
+const BERRY = [[46, 22, 70], [74, 36, 104], [104, 56, 140], [140, 92, 176], [184, 150, 210]];
+def('hearthside_kitchen', 'wheat_1', (t) => blades(t, 14, { minH: 5, maxH: 12, olive: 0 }));
+def('hearthside_kitchen', 'wheat_2', (t) => blades(t, 13, { minH: 10, maxH: 20, olive: 0.2 }));
+def('hearthside_kitchen', 'wheat_3', (t) => {
+  blades(t, 12, { pal: WHEAT, minH: 18, maxH: 28, olive: 0 });
+  for (let k = 0; k < 9; k++) {                       // ears of grain
+    const x = 4 + t.rnd() * 24, y = 3 + t.rnd() * 6;
+    for (let i = 0; i < 6; i++) { t.put(Math.round(x + (i % 2)), Math.round(y + i), t.grain(ramp(WHEAT, 0.8 - i * 0.07), 6)); }
+  }
+});
+def('hearthside_kitchen', 'tomato_1', (t) => { stem(t, 16, 20); leaf(t, 16, 26, -1, 5); leaf(t, 17, 24, 1, 5); });
+def('hearthside_kitchen', 'tomato_2', (t) => {
+  for (const x0 of [10, 22]) stem(t, x0, 6);
+  bush(t, PAL.leaf, { top: 8 });
+});
+def('hearthside_kitchen', 'tomato_3', (t) => {
+  for (const x0 of [10, 22]) stem(t, x0, 6);
+  bush(t, PAL.leaf, { top: 8 });
+  for (let k = 0; k < 6; k++) {
+    const cx = 6 + t.rnd() * 20, cy = 10 + t.rnd() * 14;
+    t.each((x, y, px, py) => { const l = sphere(px, py, cx, cy, 2.6); if (l !== null) t.set(x, y, t.grain(ramp(TOMATO, 0.15 + l * 0.8), 4)); });
+  }
+});
+def('hearthside_kitchen', 'berry_1', (t) => bush(t, PAL.leaf, { top: 18 }));
+def('hearthside_kitchen', 'berry_2', (t) => { bush(t, PAL.leaf, { top: 9 }); berryDots(t, 6, [[60, 92, 40], [90, 120, 54], [130, 150, 80]], [5, 10, 27, 28]); });
+def('hearthside_kitchen', 'berry_3', (t) => { bush(t, PAL.leaf, { top: 9 }); berryDots(t, 16, BERRY, [5, 10, 27, 28], 1.5); });
+def('hearthside_kitchen', 'wheat', (t) => {
+  t.shape((px, py) => {
+    const [u, v] = toolUV(px, py);
+    for (const off of [-2.2, 0, 2.2]) {
+      const vv = v - off - u * off * 0.03;
+      if (u > 15 && u < 28 && Math.abs(vv) < 1.3 - (u - 15) * 0.02) return ramp(WHEAT, 0.5 + (u - 15) * 0.02 - vv * 0.15 + (Math.floor(u) % 2 ? 0.08 : 0));
+      if (u >= 2 && u <= 15 && Math.abs(vv - (15 - u) * off * 0.02) < 0.6) return ramp(WHEAT, 0.3);
+    }
+    if (u > 11.5 && u < 13.5 && Math.abs(v) < 3.6) return ramp([[90, 60, 30], [130, 90, 46]], 0.6);
+    return null;
+  });
+});
+def('hearthside_kitchen', 'tomato', (t) => t.shape((px, py) => {
+  if (Math.abs(px - 16) < 4 && py > 6 && py < 9 && Math.abs(px - 16) + (py - 6) < 6) return ramp(PAL.leaf, 0.5);
+  const l = sphere(px, py, 16, 18, 10, 9);
+  return l === null ? null : ramp(TOMATO, 0.12 + l * 0.85);
+}));
+def('hearthside_kitchen', 'berries', (t) => {
+  const pts = [[12, 14], [18, 12], [15, 19], [21, 18], [10, 21], [17, 24], [23, 23]];
+  t.shape((px, py) => {
+    if (Math.abs(px - 17 - (py - 6) * 0.3) < 0.8 && py > 4 && py < 12) return ramp(PAL.wood, 0.4);
+    let best = null;
+    for (const [cx, cy] of pts) { const l = sphere(px, py, cx, cy, 3.3); if (l !== null) best = Math.max(best ?? 0, l); }
+    return best === null ? null : ramp(BERRY, 0.1 + best * 0.85);
+  });
+});
+def('hearthside_kitchen', 'flour', (t) => t.shape((px, py) => {
+  const dx = px - 16, dy = py - 18;
+  if (py > 6 && py < 10 && Math.abs(dx) < 3 + (10 - py) * 0.7) return ramp(PAL.cloth, 0.45);
+  if (py >= 9 && py < 12 && Math.abs(dx) < 2.5) return ramp([[120, 80, 40], [160, 112, 60]], 0.5);
+  if ((dx / 11) ** 2 + (dy / 11) ** 2 < 1 && py > 11) return ramp(PAL.cloth, 0.55 - dx * 0.02 - dy * 0.015);
+  return null;
+}));
+def('hearthside_kitchen', 'bread', (t) => t.shape((px, py) => {
+  const dx = px - 16, dy = py - 18;
+  if ((dx / 13) ** 2 + (dy / 8) ** 2 > 1) return null;
+  const crust = [[110, 62, 26], [150, 92, 40], [186, 128, 62], [214, 166, 98]];
+  let f = 0.35 + (-dy) * 0.04 - dx * 0.01;
+  for (const c of [-6, 0, 6]) if (Math.abs(dx - c - dy * 0.4) < 0.8 && dy < 2) f = 0.85;
+  return ramp(crust, f);
+}));
+def('hearthside_kitchen', 'tomato_soup', (t) => bowl(t, TOMATO));
+def('hearthside_kitchen', 'hearty_stew', (t) => bowl(t, [[70, 40, 20], [104, 62, 32], [134, 88, 48], [160, 116, 70]], { chunks: [[150, 110, 40], [200, 150, 60], [220, 120, 70]] }));
+def('hearthside_kitchen', 'garden_salad', (t) => bowl(t, PAL.leaf, { chunks: TOMATO }));
+def('hearthside_kitchen', 'berry_tart', (t) => t.shape((px, py) => {
+  const dx = px - 16, dy = py - 17;
+  const pastry = [[130, 82, 36], [176, 122, 62], [208, 160, 96], [228, 196, 140]];
+  if (Math.abs(dx) < 13 && py > 17 && py < 24 && Math.abs(dx) < 13 - (py - 17) * 0.2) return ramp(pastry, 0.5 - (py - 17) * 0.05);
+  if ((dx / 13) ** 2 + (dy / 5) ** 2 < 1) return (dx / 11) ** 2 + (dy / 3.6) ** 2 < 1 ? ramp(BERRY, 0.3 + t.rnd() * 0.4) : ramp(pastry, 0.75);
+  return null;
+}));
+
+// ===== Mason's Palette =====
+const STONES = {
+  marble: { pal: [[188, 184, 176], [206, 202, 194], [222, 219, 212], [234, 232, 226], [244, 243, 240]], vein: [130, 128, 130] },
+  slate: { pal: [[46, 52, 60], [60, 66, 74], [74, 80, 88], [88, 94, 102], [104, 110, 118]], bands: true },
+  basalt: { pal: [[30, 30, 34], [42, 42, 46], [56, 55, 58], [70, 68, 70], [86, 84, 84]] },
+  limestone: { pal: [[170, 160, 132], [186, 176, 148], [200, 190, 162], [212, 204, 178], [224, 218, 196]], bands: true },
+};
+for (const [k, s] of Object.entries(STONES)) {
+  def('masons_palette', k, (t) => (s.vein ? veined(t, s.pal, s.vein) : s.bands ? veined(t, s.pal, null, { bands: true }) : stone(t, s.pal, { cracks: 6, strata: 0.02 })));
+  def('masons_palette', `polished_${k}`, (t) => polished(t, s.pal));
+  def('masons_palette', `${k}_bricks`, (t) => bricks(t, s.pal, s.pal.map((c) => mul3(c, 0.6)), { w: 16, h: 8 }));
+}
+def('masons_palette', 'stone_bricks', (t) => bricks(t, PAL.stone, [[60, 59, 57], [74, 72, 69], [88, 86, 82]], { w: 16, h: 8 }));
+def('masons_palette', 'mossy_cobble', (t) => { cobble(t); moss(t, 0.45); });
+def('masons_palette', 'chiseled_stone', (t) => {
+  polished(t, PAL.stone);
+  t.each((x, y) => {
+    const dx = Math.abs(x + 0.5 - 16), dy = Math.abs(y + 0.5 - 16);
+    const ring = Math.max(dx, dy);
+    if (ring > 9.5 && ring < 11) t.scale(x, y, 0.72);
+    else if (ring > 11 && ring < 12) t.scale(x, y, 1.08);
+    if (dx + dy < 6.5 && dx + dy > 5) t.scale(x, y, 0.75);
+    if (dx + dy < 2.5) t.scale(x, y, 0.8);
+  });
+});
+const SANDSTONE = [[160, 136, 92], [180, 156, 110], [196, 174, 128], [210, 190, 146], [222, 206, 166]];
+def('masons_palette', 'sandstone', (t) => veined(t, SANDSTONE, null, { bands: true }));
+def('masons_palette', 'sandstone_top', (t) => grainy(t, SANDSTONE, { ripple: 0.02, grain: 0.4 }));
+def('masons_palette', 'sandstone_bricks', (t) => bricks(t, SANDSTONE, SANDSTONE.map((c) => mul3(c, 0.65)), { w: 16, h: 8 }));
+
+// ===== Timberwright =====
+const BIRCH_P = [[168, 146, 104], [188, 166, 122], [204, 184, 140], [218, 200, 158], [230, 216, 178]];
+const PINE_P = [[78, 52, 34], [98, 68, 44], [118, 84, 56], [136, 100, 68], [152, 116, 82]];
+def('timberwright', 'birch_planks', (t) => planks(t, BIRCH_P));
+def('timberwright', 'pine_planks', (t) => planks(t, PINE_P));
+def('timberwright', 'parquet', (t) => {
+  const s = t.seed;
+  t.each((x, y, px, py) => {
+    const cx = Math.floor(x / 8), cy = Math.floor(y / 8), vert = (cx + cy) % 2 === 0;
+    const l = vert ? x % 8 : y % 8;
+    const g = fbm(vert ? py : px, vert ? px : py, 2, 3, s + cx * 3 + cy, 16);
+    let f = 0.45 + (g - 0.5) * 0.5 + (Math.floor(l / 4) % 2 ? 0.08 : -0.04) + t.rnd() * 0.06;
+    if (l % 4 === 3) f -= 0.18;
+    t.set(x, y, t.grain(ramp(PAL.planks, f), 4));
+  });
+});
+def('timberwright', 'shingles', (t) => {
+  const s = t.seed;
+  t.each((x, y, px, py) => {
+    const row = Math.floor(y / 6), off = row % 2 ? 4 : 0, sx = (x + off) % 8, sy = y % 6;
+    let f = 0.3 + (fbm(px, py, 4, 2, s + row) - 0.5) * 0.4 + t.rnd() * 0.08 + sy * 0.05;
+    if (sx === 7 || sy === 5) f = 0.05;
+    t.set(x, y, t.grain(ramp([[56, 40, 34], [80, 56, 44], [104, 74, 56], [128, 94, 70]], f), 4));
+  });
+});
+def('timberwright', 'crate', (t) => {
+  planks(t, PAL.planks, { boards: 4 });
+  t.each((x, y) => {
+    const e = Math.min(x, y, N - 1 - x, N - 1 - y);
+    if (e < 3) t.set(x, y, t.grain(ramp(PINE_P, e === 0 ? 0.1 : 0.45), 4));
+    if (Math.abs(x - y) < 2 && e >= 3) t.set(x, y, t.grain(ramp(PINE_P, 0.5 - (x - y) * 0.15), 4));
+  });
+});
+def('timberwright', 'bookshelf', (t) => {
+  planks(t, PAL.planks, { boards: 2 });
+  const BOOKS = [[110, 40, 34], [44, 70, 104], [60, 92, 52], [140, 108, 52], [92, 54, 92], [120, 82, 50]];
+  for (const shelfTop of [3, 19]) {
+    let x = 2;
+    while (x < 30) {
+      const w = 2 + t.ri(2), h = 9 + t.ri(4), col = BOOKS[t.ri(BOOKS.length)];
+      for (let i = 0; i < w && x + i < 30; i++) for (let j = 0; j < h; j++) {
+        t.set(x + i, shelfTop + 12 - j, t.grain(mul3(col, i === 0 ? 1.15 : 0.95 - j * 0.004), 5));
+      }
+      t.set(x, shelfTop + 12 - h + 2, mul3(col, 1.5));
+      x += w + (t.rnd() < 0.15 ? 1 : 0);
+    }
+  }
+});
+def('timberwright', 'lattice', (t) => {
+  t.clear();
+  t.each((x, y, px, py) => {
+    const a = ((x + y) % 8 + 8) % 8, b = ((x - y) % 8 + 8) % 8;
+    const e = Math.min(x, y, N - 1 - x, N - 1 - y);
+    if (a < 2 || b < 2 || e < 2) t.set(x, y, t.grain(ramp(PAL.planks, 0.35 + (a < 2 ? 0.15 : 0) + fbm(px, py, 4, 2, t.seed) * 0.3), 4));
+  });
+});
+
+// ===== Lumen & Lantern =====
+const GLOW = [[176, 108, 44], [214, 150, 66], [238, 192, 104], [250, 222, 156], [255, 242, 204]];
+const lantern = (t, frame, glow = GLOW) => {
+  t.each((x, y, px, py) => {
+    const e = Math.min(x, y, N - 1 - x, N - 1 - y);
+    const bar = x === 15 || x === 16;
+    if (e < 3 || (bar && y > 4 && y < 27)) { t.set(x, y, t.grain(ramp(frame, e === 0 ? 0.15 : 0.5 + (x < y ? -0.1 : 0.1)), 4)); return; }
+    const g = 1 - Math.hypot(px - 16, py - 17) / 15;
+    t.set(x, y, t.grain(ramp(glow, 0.2 + g * 0.75 + (fbm(px, py, 4, 2, t.seed) - 0.5) * 0.2), 3));
+  });
+};
+def('lumen_lanterns', 'copper_lantern', (t) => lantern(t, PAL.copper));
+def('lumen_lanterns', 'silver_lantern', (t) => lantern(t, PAL.silver, [[150, 180, 200], [190, 214, 228], [218, 234, 242], [236, 246, 250], [252, 254, 255]]));
+def('lumen_lanterns', 'paper_lantern', (t) => {
+  const RED = [[120, 30, 26], [168, 52, 38], [206, 86, 56], [232, 132, 90], [246, 186, 140]];
+  t.each((x, y, px, py) => {
+    const e = Math.min(y, N - 1 - y);
+    if (e < 3) { t.set(x, y, t.grain(ramp(PAL.wood, 0.25), 4)); return; }
+    const g = 1 - Math.abs(px - 16) / 18;
+    let f = 0.35 + g * 0.5 + (fbm(px, py, 8, 2, t.seed, 2) - 0.5) * 0.15;
+    if (y % 6 === 0) f -= 0.2;
+    t.set(x, y, t.grain(ramp(RED, f), 3));
+  });
+});
+def('lumen_lanterns', 'sea_lamp', (t) => {
+  t.each((x, y, px, py) => {
+    const dx = Math.abs(px - 16), dy = Math.abs(py - 16);
+    const cell = (Math.floor(px / 8) + Math.floor(py / 8)) % 2;
+    let f = 0.45 + (1 - Math.max(dx, dy) / 16) * 0.4 + (cell ? 0.06 : -0.04) + (fbm(px, py, 4, 2, t.seed) - 0.5) * 0.2;
+    if (x % 8 === 0 || y % 8 === 0) f -= 0.25;
+    t.set(x, y, t.grain(ramp(PAL.sky, f), 3));
+  });
+});
+def('lumen_lanterns', 'glowcap', (t) => {
+  const CAP = [[40, 84, 92], [60, 130, 132], [96, 186, 176], [160, 230, 210], [220, 252, 238]];
+  for (const [cx, base, h, r] of [[11, 31, 12, 5], [21, 31, 8, 4], [16, 31, 17, 6]]) {
+    for (let y = base; y > base - h; y--) for (let x = cx - 1; x <= cx; x++) t.put(x, y, t.grain(ramp(PAL.bone, 0.6 - (x - cx) * 0.2), 4));
+    const top = base - h;
+    for (let y = -r; y <= 1; y++) for (let x = -r - 1; x <= r + 1; x++) {
+      if ((x / (r + 1)) ** 2 + (y / r) ** 2 > 1) continue;
+      t.put(cx + x, top + y, t.grain(ramp(CAP, 0.35 - y * 0.08 + (t.rnd() < 0.12 ? 0.4 : 0)), 4));
+    }
+  }
+});
+
+// ===== Verdant Wilds =====
+const LAV = [[70, 52, 110], [98, 76, 146], [128, 104, 178], [164, 140, 206], [200, 184, 230]];
+def('verdant_wilds', 'lavender', (t) => {
+  blades(t, 7, { minH: 8, maxH: 16, olive: 0.6 });
+  for (let k = 0; k < 7; k++) {
+    const x = 4 + t.ri(24), top = 3 + t.ri(10);
+    for (let y = top; y < 28; y++) t.put(x, y, t.grain(ramp([[70, 92, 60], [100, 120, 80]], 0.5), 4));
+    for (let y = top; y < top + 8; y++) { t.put(x + (y % 2 ? 1 : -1), y, t.grain(ramp(LAV, 0.4 + t.rnd() * 0.4), 5)); t.put(x, y, t.grain(ramp(LAV, 0.6), 5)); }
+  }
+});
+def('verdant_wilds', 'bluebell', (t) => {
+  const BLUE = [[40, 52, 120], [58, 76, 160], [84, 106, 196], [124, 146, 224], [176, 192, 244]];
+  for (const x0 of [9, 16, 23]) {
+    let x = x0;
+    for (let y = 31; y > 8; y--) { t.put(Math.round(x), y, t.grain(ramp(PAL.grass, 0.45), 4)); if (y < 14) x += 0.5; }
+    for (let k = 0; k < 4; k++) {
+      const bx = Math.round(x0 + 1 + k * 1.3), by = 10 + k * 4;
+      for (let y = 0; y < 3; y++) for (let dx = -1; dx <= 1; dx++) if (!(y === 0 && dx !== 0)) t.put(bx + dx, by + y, t.grain(ramp(BLUE, 0.45 + y * 0.12 - dx * 0.1), 5));
+    }
+  }
+  leaf(t, 12, 28, -1, 7); leaf(t, 20, 27, 1, 7);
+});
+def('verdant_wilds', 'fern', (t) => {
+  const FERN = [[34, 64, 34], [46, 86, 42], [62, 108, 52], [84, 130, 66], [110, 152, 84]];
+  for (const [ang, len] of [[-2.1, 22], [-1.57, 26], [-1.0, 22], [-2.6, 16], [-0.5, 16]]) {
+    for (let i = 0; i < len; i++) {
+      const bend = i * i * 0.004;
+      const x = 16 + Math.cos(ang) * i + (ang < -1.57 ? -bend : bend) * 3, y = 31 + Math.sin(ang) * i + bend * 2.5;
+      t.put(Math.round(x), Math.round(y), t.grain(ramp(FERN, 0.3), 4));
+      const w = Math.round(Math.sin((i / len) * Math.PI) * 4);
+      for (let j = 1; j <= w; j++) for (const sd of [-1, 1]) {
+        t.put(Math.round(x - Math.sin(ang) * j * sd), Math.round(y + Math.cos(ang) * j * sd - j * 0.4), t.grain(ramp(FERN, 0.45 + j * 0.08), 5));
+      }
+    }
+  }
+});
+def('verdant_wilds', 'cattail', (t) => {
+  blades(t, 8, { minH: 12, maxH: 24, olive: 0.4 });
+  for (const x of [10, 17, 23]) {
+    const top = 2 + t.ri(5);
+    for (let y = top; y < 32; y++) t.put(x, y, t.grain(ramp(PAL.grass, 0.4), 4));
+    for (let y = top + 3; y < top + 11; y++) for (let dx = -1; dx <= 1; dx++) t.put(x + dx, y, t.grain(ramp([[60, 36, 22], [90, 56, 32], [118, 78, 46]], 0.5 - dx * 0.2), 5));
+  }
+});
+def('verdant_wilds', 'marigold', (t) => {
+  stem(t, 16, 14); leaf(t, 16, 26, -1); leaf(t, 17, 22, 1);
+  blossom(t, 16, 12, [[150, 72, 18], [196, 108, 26], [226, 146, 40], [240, 184, 80]], [[90, 46, 20], [120, 64, 28]], 9, 3.2);
+});
+def('verdant_wilds', 'snowdrop', (t) => {
+  for (const x0 of [11, 20]) {
+    let x = x0;
+    for (let y = 31; y > 11; y--) { t.put(Math.round(x), y, t.grain(ramp(PAL.grass, 0.5), 4)); if (y < 16) x += 0.6; }
+    const bx = Math.round(x) + 1, by = 13;
+    for (let y = 0; y < 6; y++) for (let dx = -2; dx <= 2; dx++) if (Math.abs(dx) <= 1 + (y > 2 ? 1 : 0) && !(y === 0 && dx)) t.put(bx + dx, by + y, t.grain(ramp(PAL.cloth, 0.75 + y * 0.03 - dx * 0.05), 3));
+    t.put(bx, by + 5, [120, 160, 90]);
+  }
+});
+def('verdant_wilds', 'moss_block', (t) => {
+  const s = t.seed;
+  t.each((x, y, px, py) => t.set(x, y, t.grain(ramp(PAL.leaf, fbm(px, py, 4, 3, s) * 0.55 + t.rnd() * 0.3 + 0.1), 5)));
+  for (let k = 0; k < 50; k++) t.scale(t.ri(N), t.ri(N), t.rnd() < 0.5 ? 0.8 : 1.15);
+});
+
+// ===== Runic Arcana =====
+def('runic_arcana', 'lumina_ore', (t) => crystalOre(t, PAL.lumina, { n: 4, base: PAL.stone.map((c) => mul3(c, 0.85)), glow: true }));
+def('runic_arcana', 'lumina_shard', (t) => shard(t, PAL.lumina));
+def('runic_arcana', 'wand_blink', (t) => wand(t, PAL.lumina, { band: PAL.silver }));
+def('runic_arcana', 'wand_growth', (t) => wand(t, [[40, 90, 40], [60, 130, 56], [96, 170, 80], [150, 210, 120], [210, 240, 180]]));
+def('runic_arcana', 'wand_light', (t) => wand(t, GLOW, { band: PAL.copper }));
+def('runic_arcana', 'wisp_light', (t) => {
+  t.clear();
+  t.each((x, y, px, py) => {
+    const d = Math.hypot(px - 16, py - 16);
+    if (d < 4.2) t.set(x, y, ramp(GLOW, 1 - d / 5));
+    else if (d < 5.4 && (x + y) % 2 === 0) t.set(x, y, ramp(GLOW, 0.4));
+  });
+});
+const rune = (t, glyph, ink) => {
+  const SLATE = STONES.slate.pal;
+  t.shape((px, py) => {
+    const dx = px - 16, dy = py - 16;
+    if (Math.abs(dx) > 11 || Math.abs(dy) > 13 || Math.abs(dx) + Math.abs(dy) > 21) return null;
+    if (glyph(dx, dy)) return ramp(ink, 0.55 + t.rnd() * 0.25);
+    return ramp(SLATE, 0.45 + (-dx - dy) * 0.012 + (fbm(px, py, 4, 2, t.seed) - 0.5) * 0.3);
+  });
+};
+def('runic_arcana', 'rune_healing', (t) => rune(t, (dx, dy) => (Math.abs(dx) < 1.3 && Math.abs(dy) < 7) || (Math.abs(dy) < 1.3 && Math.abs(dx) < 6), [[120, 30, 40], [190, 70, 70], [240, 140, 130]]));
+def('runic_arcana', 'rune_daybreak', (t) => rune(t, (dx, dy) => { const r = Math.hypot(dx, dy + 2); return (r < 4) || (dy < 7 && dy > 5.5 && Math.abs(dx) < 8) || (r > 6 && r < 7.4 && dy < 0 && Math.abs(dx) < 7 && Math.abs(Math.atan2(dy + 2, dx) * 6 % 1) < 0.35); }, GLOW));
+def('runic_arcana', 'altar_top', (t) => {
+  polished(t, STONES.slate.pal);
+  t.each((x, y, px, py) => {
+    const r = Math.hypot(px - 16, py - 16);
+    if (r > 10 && r < 11.5) t.set(x, y, ramp(PAL.lumina, 0.6 + t.rnd() * 0.2));
+    const a = Math.atan2(py - 16, px - 16);
+    if (r < 9 && Math.abs(Math.sin(a * 3)) < 0.12 && r > 3) t.set(x, y, ramp(PAL.lumina, 0.5));
+    if (r < 2.2) t.set(x, y, ramp(PAL.lumina, 0.9));
+  });
+});
+def('runic_arcana', 'altar_side', (t) => {
+  bricks(t, STONES.slate.pal, STONES.slate.pal.map((c) => mul3(c, 0.6)), { w: 16, h: 8 });
+  for (let x = 2; x < 30; x++) if (x % 4 !== 3) t.set(x, 3, ramp(PAL.lumina, 0.55 + (x % 4) * 0.1));
+});
+
+// ===== Wayfarer Stones =====
+def('wayfarer_stones', 'waystone_side', (t) => {
+  bricks(t, PAL.stone, [[56, 55, 54], [70, 68, 65]], { w: 32, h: 16, offset: 0 });
+  t.each((x, y, px, py) => {
+    const dx = Math.abs(px - 16), dy = py - 16;
+    if (dx < 3 && Math.abs(dy) < 9 && (dx < 1 || Math.abs(dy) % 6 < 1.2)) t.set(x, y, ramp(PAL.sky, 0.55 + t.rnd() * 0.25));
+  });
+});
+def('wayfarer_stones', 'waystone_top', (t) => {
+  polished(t, PAL.stone);
+  t.each((x, y, px, py) => { const r = Math.hypot(px - 16, py - 16); if (r > 6 && r < 7.6) t.set(x, y, ramp(PAL.sky, 0.6)); if (r < 2.5) t.set(x, y, ramp(PAL.sky, 0.85)); });
+});
+def('wayfarer_stones', 'return_scroll', (t) => t.shape((px, py) => {
+  const [u, v] = toolUV(px, py);
+  if (u > 3 && u < 29 && Math.abs(v) < 6) {
+    if (u < 6 || u > 26) return ramp(PAL.wood, 0.4 - v * 0.03);
+    return ramp(PAL.cloth, 0.6 - Math.abs(v) * 0.02 + (Math.abs(v - 2) < 0.6 && u > 9 && u < 22 ? -0.35 : 0) + (Math.abs(v + 1) < 0.6 && u > 9 && u < 19 ? -0.35 : 0));
+  }
+  return null;
+}));
+
+// ===== Brassworks Engineering =====
+const machineSide = (t, accent, icon) => {
+  metalBlock(t, PAL.brass);
+  t.each((x, y, px, py) => {
+    const e = Math.min(x, y, N - 1 - x, N - 1 - y);
+    if (e >= 6) t.set(x, y, t.grain(ramp([[34, 30, 26], [52, 46, 40], [70, 62, 54]], 0.4 + fbm(px, py, 8, 2, t.seed) * 0.3), 3));
+    if (e === 6) t.set(x, y, ramp(PAL.brass, 0.2));
+    if (e >= 7 && icon(px - 16, py - 16)) t.set(x, y, t.grain(ramp(accent, 0.55), 4));
+  });
+};
+def('brassworks', 'cobble_gen_side', (t) => machineSide(t, PAL.stone, (dx, dy) => (Math.abs(dx) + Math.abs(dy) < 7 && (Math.floor((dx + 8) / 3) + Math.floor((dy + 8) / 3)) % 2 === 0)));
+def('brassworks', 'drill_side', (t) => machineSide(t, PAL.silver, (dx, dy) => dy > -8 && dy < 8 && Math.abs(dx) < (8 - dy) * 0.45 && (Math.floor(dy + 20) % 4 < 3)));
+def('brassworks', 'harvester_side', (t) => machineSide(t, WHEAT, (dx, dy) => (Math.abs(dx) < 1 && dy > -6) || (Math.abs(Math.abs(dx) - 3) < 1 && dy > -4 - Math.abs(dx) && dy < 0) || (Math.abs(dx) < 4 && Math.abs(dy - 3) < 0.8)));
+def('brassworks', 'machine_top', (t) => {
+  metalBlock(t, PAL.brass);
+  t.each((x, y, px, py) => { const r = Math.hypot(px - 16, py - 16), a = Math.atan2(py - 16, px - 16); if (r < (Math.cos(a * 8) > 0.2 ? 10 : 8) && r > 3) t.set(x, y, t.grain(ramp(PAL.bronze, 0.45 + (-px - py + 32) * 0.01), 4)); });
+});
+def('brassworks', 'brass_gear', (t) => gear(t, PAL.brass));
+
+// ===== Compact Blocks =====
+const cobbleBase = (t) => cobble(t);
+def('compact_blocks', 'compressed_cobble', (t) => compressed(t, cobbleBase, 1));
+def('compact_blocks', 'double_compressed_cobble', (t) => compressed(t, cobbleBase, 2));
+def('compact_blocks', 'compressed_dirt', (t) => compressed(t, (u) => soil(u), 1));
+def('compact_blocks', 'compressed_sand', (t) => compressed(t, (u) => grainy(u, PAL.sand), 1));
+def('compact_blocks', 'compressed_gravel', (t) => compressed(t, (u) => cobble(u, [[78, 74, 70], [98, 93, 88], [118, 112, 105], [138, 131, 122], [156, 149, 140]], { stones: 28 }), 1));
+def('compact_blocks', 'coal_block', (t) => {
+  const s = t.seed;
+  t.each((x, y, px, py) => {
+    const e = Math.min(x, y, N - 1 - x, N - 1 - y);
+    const f = fbm(px, py, 4, 3, s) * 0.5 + t.rnd() * 0.3 + (e < 2 ? -0.2 : 0) + (vnoiseFacet(px, py, s) ? 0.35 : 0);
+    t.set(x, y, t.grain(ramp(PAL.coal, f), 3));
+  });
+});
+function vnoiseFacet(px, py, s) { return fbm(px, py, 16, 1, s + 9) > 0.78; }
+
+// ===== Survivalist's Kit =====
+def('survivalist_kit', 'bandage', (t) => t.shape((px, py) => {
+  const l = sphere(px, py, 16, 16, 10, 8);
+  if (l === null) return null;
+  if (Math.hypot(px - 16, py - 16) < 3) return ramp(PAL.cloth, 0.2);
+  return ramp(PAL.cloth, 0.35 + l * 0.6 + (Math.floor(Math.hypot(px - 16, py - 16)) % 3 === 0 ? -0.1 : 0));
+}));
+def('survivalist_kit', 'medkit', (t) => t.shape((px, py) => {
+  const dx = px - 16, dy = py - 17;
+  if (py > 5 && py < 9 && Math.abs(dx) < 5 && Math.abs(dx) > 2.5) return ramp(PAL.handle, 0.4);
+  if (Math.abs(dx) > 12 || Math.abs(dy) > 9) return null;
+  if ((Math.abs(dx) < 1.8 && Math.abs(dy) < 5.5) || (Math.abs(dy) < 1.8 && Math.abs(dx) < 5.5)) return ramp(PAL.cloth, 0.85);
+  return ramp([[110, 30, 30], [150, 44, 40], [184, 70, 60], [206, 110, 96]], 0.45 - dy * 0.02 - dx * 0.01);
+}));
+def('survivalist_kit', 'bedroll', (t) => t.shape((px, py) => {
+  const [u, v] = toolUV(px, py);
+  if (u < 5 || u > 28 || Math.abs(v) > 6.5) return null;
+  if (Math.abs(u - 10) < 1 || Math.abs(u - 23) < 1) return ramp(PAL.handle, 0.3);
+  const GREEN = [[44, 62, 40], [62, 84, 54], [82, 106, 70], [108, 130, 92]];
+  return ramp(u > 26 ? PAL.cloth : GREEN, 0.5 - v * 0.06 + (u > 26 ? Math.sin(Math.hypot(u - 28, v) * 1.5) * 0.15 : 0));
+}));
+def('survivalist_kit', 'campfire_side', (t) => {
+  t.clear();
+  for (const [y0, k] of [[24, 0], [18, 1]]) for (let y = y0; y < y0 + 5; y++) for (let x = 2; x < 30; x++) t.set(x, y, t.grain(ramp(PAL.wood, 0.3 + (y - y0) * 0.08 + (k ? 0.1 : 0) - (x % 7 === 0 ? 0.15 : 0)), 5));
+  for (let y = 3; y < 18; y++) for (let x = 6; x < 26; x++) {
+    const dx = x + 0.5 - 16, h = 17 - y;
+    if (Math.abs(dx) > (15 - h) * 0.6 + Math.sin(x * 1.7) * 1.5) continue;
+    t.set(x, y, ramp([[196, 92, 34], [236, 146, 54], [252, 204, 112], [255, 240, 196]], clamp(1 - Math.abs(dx) / 9 - h / 22)));
+  }
+});
+def('survivalist_kit', 'campfire_top', (t) => {
+  soil(t, PAL.coal.map((c) => mul3(c, 1.6)));
+  t.each((x, y, px, py) => {
+    const r = Math.hypot(px - 16, py - 16);
+    if (r < 8) t.set(x, y, ramp([[160, 60, 20], [220, 120, 40], [252, 196, 100], [255, 236, 190]], clamp(1 - r / 8 + (t.rnd() - 0.5) * 0.3)));
+    if (Math.abs(Math.abs(px - 16) - Math.abs(py - 16)) < 1.5 && r < 14 && r > 6) t.set(x, y, t.grain(ramp(PAL.wood, 0.4), 4));
+  });
+});
+def('survivalist_kit', 'trail_rations', (t) => t.shape((px, py) => {
+  const dx = px - 16, dy = py - 16;
+  if (Math.abs(dx) > 12 || Math.abs(dy) > 7) return null;
+  if (Math.abs(dx) > 9) return ramp(PAL.cloth, 0.4 + (Math.floor(py) % 2 ? 0.1 : 0));
+  return ramp([[100, 80, 50], [140, 112, 70], [176, 144, 96], [200, 172, 124]], 0.45 - dy * 0.03 + (Math.abs(dx) < 4 && Math.abs(dy) < 3 ? 0.25 : 0));
+}));
+
+// ===== Builder's Wand =====
+def('builders_wand', 'builders_wand', (t) => wand(t, PAL.sky, { shaft: PAL.bronze, band: PAL.brass }));
+def('builders_wand', 'architects_wand', (t) => wand(t, PAL.lumina.map((c) => mix3(c, [255, 210, 120], 0.3)), { shaft: PAL.silver, band: PAL.brass }));
+
+// ===== Lift Blocks =====
+def('lift_blocks', 'lift', (t) => {
+  metalBlock(t, PAL.silver);
+  t.each((x, y, px, py) => {
+    const dx = px - 16, dy = py - 16;
+    if (Math.abs(dx) < 7 - Math.abs(dy + 4) * 1.2 && dy < -1 && dy > -9) t.set(x, y, ramp(PAL.sky, 0.6));
+    if (Math.abs(dx) < 7 - Math.abs(dy - 4) * 1.2 && dy > 1 && dy < 9) t.set(x, y, ramp(PAL.sky, 0.45));
+  });
+});
+
+// ---------- write ----------
+const only = process.argv[2];
+let written = 0;
+const perMod = {};
+for (const d of defs) {
+  if (only && d.mod !== only) continue;
+  const t = new Tex(`${d.mod}/${d.name}`);
+  d.fn(t);
+  const dir = path.join(ROOT, d.mod, 'textures');
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, `${d.name}.png`), t.png());
+  perMod[d.mod] = (perMod[d.mod] || 0) + 1;
+  written++;
+}
+for (const [m, n] of Object.entries(perMod)) console.log(`${m.padEnd(20)} ${n} textures`);
+console.log(`${written} textures (N=${N})`);

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "masons_palette",
+  "name": "Mason's Palette",
+  "version": "1.0.0",
+  "description": "Marble, slate, basalt and limestone in the ground, with polished and brick versions, plus stone bricks, mossy cobblestone, chiseled stone and sandstone.",
+  "authors": [
+    "Haven Unbound contributors"
+  ],
+  "license": "MIT",
+  "gameVersions": ">=2.2.0",
+  "modApi": "^1.0.0",
+  "entrypoints": {
+    "content": "content.json"
+  }
+}

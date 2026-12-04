@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "timberwright",
+  "name": "Timberwright",
+  "version": "1.0.0",
+  "description": "Birch and pine planks, parquet, roof shingles, crates, bookshelves and lattice for warmer wooden builds.",
+  "authors": [
+    "Haven Unbound contributors"
+  ],
+  "license": "MIT",
+  "gameVersions": ">=2.2.0",
+  "modApi": "^1.0.0",
+  "entrypoints": {
+    "content": "content.json"
+  }
+}
