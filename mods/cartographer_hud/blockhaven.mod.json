@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "cartographer_hud",
+  "name": "Cartographer",
+  "version": "1.0.0",
+  "description": "A live minimap with your coordinates, biome and the time of day. Press M to change its size or hide it.",
+  "authors": [
+    "Haven Unbound contributors"
+  ],
+  "license": "MIT",
+  "gameVersions": ">=2.3.0",
+  "modApi": "^1.1.0",
+  "entrypoints": {
+    "main": "main.js"
+  }
+}

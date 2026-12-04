@@ -1,0 +1,192 @@
+{
+  "blocks": {
+    "compressed_cobble": {
+      "name": "Compressed Cobblestone",
+      "texture": "textures/compressed_cobble.png",
+      "hardness": 3,
+      "tool": "pickaxe",
+      "tier": 1
+    },
+    "double_compressed_cobble": {
+      "name": "Double Compressed Cobblestone",
+      "texture": "textures/double_compressed_cobble.png",
+      "hardness": 4.5,
+      "tool": "pickaxe",
+      "tier": 1
+    },
+    "compressed_dirt": {
+      "name": "Compressed Dirt",
+      "texture": "textures/compressed_dirt.png",
+      "hardness": 1.2,
+      "tool": "shovel",
+      "sound": "dirt"
+    },
+    "compressed_sand": {
+      "name": "Compressed Sand",
+      "texture": "textures/compressed_sand.png",
+      "hardness": 1.2,
+      "tool": "shovel",
+      "sound": "sand"
+    },
+    "compressed_gravel": {
+      "name": "Compressed Gravel",
+      "texture": "textures/compressed_gravel.png",
+      "hardness": 1.4,
+      "tool": "shovel",
+      "sound": "sand"
+    },
+    "coal_block": {
+      "name": "Block of Coal",
+      "texture": "textures/coal_block.png",
+      "hardness": 2.5,
+      "tool": "pickaxe",
+      "tier": 1
+    }
+  },
+  "recipes": [
+    {
+      "output": [
+        "compact_blocks:compressed_cobble",
+        1
+      ],
+      "inputs": [
+        [
+          "COBBLE",
+          9
+        ]
+      ]
+    },
+    {
+      "output": [
+        "COBBLE",
+        9
+      ],
+      "inputs": [
+        [
+          "compact_blocks:compressed_cobble",
+          1
+        ]
+      ]
+    },
+    {
+      "output": [
+        "compact_blocks:double_compressed_cobble",
+        1
+      ],
+      "inputs": [
+        [
+          "compact_blocks:compressed_cobble",
+          9
+        ]
+      ]
+    },
+    {
+      "output": [
+        "compact_blocks:compressed_cobble",
+        9
+      ],
+      "inputs": [
+        [
+          "compact_blocks:double_compressed_cobble",
+          1
+        ]
+      ]
+    },
+    {
+      "output": [
+        "compact_blocks:compressed_dirt",
+        1
+      ],
+      "inputs": [
+        [
+          "DIRT",
+          9
+        ]
+      ]
+    },
+    {
+      "output": [
+        "DIRT",
+        9
+      ],
+      "inputs": [
+        [
+          "compact_blocks:compressed_dirt",
+          1
+        ]
+      ]
+    },
+    {
+      "output": [
+        "compact_blocks:compressed_sand",
+        1
+      ],
+      "inputs": [
+        [
+          "SAND",
+          9
+        ]
+      ]
+    },
+    {
+      "output": [
+        "SAND",
+        9
+      ],
+      "inputs": [
+        [
+          "compact_blocks:compressed_sand",
+          1
+        ]
+      ]
+    },
+    {
+      "output": [
+        "compact_blocks:compressed_gravel",
+        1
+      ],
+      "inputs": [
+        [
+          "GRAVEL",
+          9
+        ]
+      ]
+    },
+    {
+      "output": [
+        "GRAVEL",
+        9
+      ],
+      "inputs": [
+        [
+          "compact_blocks:compressed_gravel",
+          1
+        ]
+      ]
+    },
+    {
+      "output": [
+        "compact_blocks:coal_block",
+        1
+      ],
+      "inputs": [
+        [
+          "COAL",
+          9
+        ]
+      ]
+    },
+    {
+      "output": [
+        "COAL",
+        9
+      ],
+      "inputs": [
+        [
+          "compact_blocks:coal_block",
+          1
+        ]
+      ]
+    }
+  ]
+}

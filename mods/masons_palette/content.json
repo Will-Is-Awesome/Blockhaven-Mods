@@ -1,0 +1,325 @@
+{
+  "blocks": {
+    "marble": {
+      "name": "Marble",
+      "texture": "textures/marble.png",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 1
+    },
+    "polished_marble": {
+      "name": "Polished Marble",
+      "texture": "textures/polished_marble.png",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 1
+    },
+    "marble_bricks": {
+      "name": "Marble Bricks",
+      "texture": "textures/marble_bricks.png",
+      "hardness": 1.8,
+      "tool": "pickaxe",
+      "tier": 1
+    },
+    "slate": {
+      "name": "Slate",
+      "texture": "textures/slate.png",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 1
+    },
+    "polished_slate": {
+      "name": "Polished Slate",
+      "texture": "textures/polished_slate.png",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 1
+    },
+    "slate_bricks": {
+      "name": "Slate Bricks",
+      "texture": "textures/slate_bricks.png",
+      "hardness": 1.8,
+      "tool": "pickaxe",
+      "tier": 1
+    },
+    "basalt": {
+      "name": "Basalt",
+      "texture": "textures/basalt.png",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 1
+    },
+    "polished_basalt": {
+      "name": "Polished Basalt",
+      "texture": "textures/polished_basalt.png",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 1
+    },
+    "basalt_bricks": {
+      "name": "Basalt Bricks",
+      "texture": "textures/basalt_bricks.png",
+      "hardness": 1.8,
+      "tool": "pickaxe",
+      "tier": 1
+    },
+    "limestone": {
+      "name": "Limestone",
+      "texture": "textures/limestone.png",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 1
+    },
+    "polished_limestone": {
+      "name": "Polished Limestone",
+      "texture": "textures/polished_limestone.png",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 1
+    },
+    "limestone_bricks": {
+      "name": "Limestone Bricks",
+      "texture": "textures/limestone_bricks.png",
+      "hardness": 1.8,
+      "tool": "pickaxe",
+      "tier": 1
+    },
+    "stone_bricks": {
+      "name": "Stone Bricks",
+      "texture": "textures/stone_bricks.png",
+      "hardness": 1.8,
+      "tool": "pickaxe",
+      "tier": 1
+    },
+    "mossy_cobble": {
+      "name": "Mossy Cobblestone",
+      "texture": "textures/mossy_cobble.png",
+      "hardness": 2,
+      "tool": "pickaxe",
+      "tier": 1
+    },
+    "chiseled_stone": {
+      "name": "Chiseled Stone",
+      "texture": "textures/chiseled_stone.png",
+      "hardness": 1.8,
+      "tool": "pickaxe",
+      "tier": 1
+    },
+    "sandstone": {
+      "name": "Sandstone",
+      "textures": {
+        "side": "textures/sandstone.png",
+        "top": "textures/sandstone_top.png"
+      },
+      "hardness": 0.9,
+      "tool": "pickaxe",
+      "tier": 1
+    },
+    "sandstone_bricks": {
+      "name": "Sandstone Bricks",
+      "texture": "textures/sandstone_bricks.png",
+      "hardness": 1,
+      "tool": "pickaxe",
+      "tier": 1
+    }
+  },
+  "recipes": [
+    {
+      "output": [
+        "masons_palette:polished_marble",
+        4
+      ],
+      "inputs": [
+        [
+          "masons_palette:marble",
+          4
+        ]
+      ]
+    },
+    {
+      "output": [
+        "masons_palette:marble_bricks",
+        4
+      ],
+      "inputs": [
+        [
+          "masons_palette:polished_marble",
+          4
+        ]
+      ]
+    },
+    {
+      "output": [
+        "masons_palette:polished_slate",
+        4
+      ],
+      "inputs": [
+        [
+          "masons_palette:slate",
+          4
+        ]
+      ]
+    },
+    {
+      "output": [
+        "masons_palette:slate_bricks",
+        4
+      ],
+      "inputs": [
+        [
+          "masons_palette:polished_slate",
+          4
+        ]
+      ]
+    },
+    {
+      "output": [
+        "masons_palette:polished_basalt",
+        4
+      ],
+      "inputs": [
+        [
+          "masons_palette:basalt",
+          4
+        ]
+      ]
+    },
+    {
+      "output": [
+        "masons_palette:basalt_bricks",
+        4
+      ],
+      "inputs": [
+        [
+          "masons_palette:polished_basalt",
+          4
+        ]
+      ]
+    },
+    {
+      "output": [
+        "masons_palette:polished_limestone",
+        4
+      ],
+      "inputs": [
+        [
+          "masons_palette:limestone",
+          4
+        ]
+      ]
+    },
+    {
+      "output": [
+        "masons_palette:limestone_bricks",
+        4
+      ],
+      "inputs": [
+        [
+          "masons_palette:polished_limestone",
+          4
+        ]
+      ]
+    },
+    {
+      "output": [
+        "masons_palette:stone_bricks",
+        4
+      ],
+      "inputs": [
+        [
+          "STONE",
+          4
+        ]
+      ]
+    },
+    {
+      "output": [
+        "masons_palette:mossy_cobble",
+        4
+      ],
+      "inputs": [
+        [
+          "COBBLE",
+          4
+        ],
+        [
+          [
+            "LEAVES",
+            "BIRCH_LEAVES",
+            "PINE_LEAVES"
+          ],
+          1
+        ]
+      ]
+    },
+    {
+      "output": [
+        "masons_palette:chiseled_stone",
+        1
+      ],
+      "inputs": [
+        [
+          "masons_palette:stone_bricks",
+          2
+        ]
+      ]
+    },
+    {
+      "output": [
+        "masons_palette:sandstone",
+        1
+      ],
+      "inputs": [
+        [
+          [
+            "SAND",
+            "RED_SAND"
+          ],
+          4
+        ]
+      ]
+    },
+    {
+      "output": [
+        "masons_palette:sandstone_bricks",
+        4
+      ],
+      "inputs": [
+        [
+          "masons_palette:sandstone",
+          4
+        ]
+      ]
+    }
+  ],
+  "ores": [
+    {
+      "block": "masons_palette:marble",
+      "veinsPerChunk": 2,
+      "minY": 30,
+      "maxY": 90,
+      "size": 28
+    },
+    {
+      "block": "masons_palette:slate",
+      "veinsPerChunk": 2,
+      "minY": 10,
+      "maxY": 50,
+      "size": 28
+    },
+    {
+      "block": "masons_palette:basalt",
+      "veinsPerChunk": 2,
+      "minY": 4,
+      "maxY": 30,
+      "size": 24
+    },
+    {
+      "block": "masons_palette:limestone",
+      "veinsPerChunk": 2,
+      "minY": 40,
+      "maxY": 100,
+      "size": 28
+    }
+  ]
+}

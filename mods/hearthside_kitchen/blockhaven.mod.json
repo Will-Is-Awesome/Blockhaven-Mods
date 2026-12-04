@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "hearthside_kitchen",
+  "name": "Hearthside Kitchen",
+  "version": "1.0.0",
+  "description": "Wild wheat, tomatoes and berry bushes to find, plant and grow, and hearty meals to cook from them.",
+  "authors": [
+    "Haven Unbound contributors"
+  ],
+  "license": "MIT",
+  "gameVersions": ">=2.3.0",
+  "modApi": "^1.1.0",
+  "entrypoints": {
+    "content": "content.json",
+    "main": "main.js"
+  }
+}

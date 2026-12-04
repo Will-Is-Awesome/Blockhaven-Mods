@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "wayfarer_stones",
+  "name": "Wayfarer Stones",
+  "version": "1.0.0",
+  "description": "Build waystones and travel between them, or read a return scroll to go back to the last one you used.",
+  "authors": [
+    "Haven Unbound contributors"
+  ],
+  "license": "MIT",
+  "gameVersions": ">=2.3.0",
+  "modApi": "^1.1.0",
+  "entrypoints": {
+    "content": "content.json",
+    "main": "main.js"
+  }
+}

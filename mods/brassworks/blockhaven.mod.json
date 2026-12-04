@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "brassworks",
+  "name": "Brassworks Engineering",
+  "version": "1.0.0",
+  "description": "Brass machines: a cobblestone generator, a coal-fired drill rig that mines a shaft below it, and a crop harvester that replants.",
+  "authors": [
+    "Haven Unbound contributors"
+  ],
+  "license": "MIT",
+  "gameVersions": ">=2.3.0",
+  "modApi": "^1.1.0",
+  "dependencies": {
+    "deepvein_ores": "^1.0.0"
+  },
+  "optionalDependencies": {
+    "hearthside_kitchen": "^1.0.0"
+  },
+  "entrypoints": {
+    "content": "content.json",
+    "main": "main.js"
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "blocks": {
+    "lumina_ore": {
+      "name": "Lumina Ore",
+      "texture": "textures/lumina_ore.png",
+      "hardness": 3,
+      "tool": "pickaxe",
+      "tier": 2,
+      "light": 4,
+      "drops": [
+        [
+          "runic_arcana:lumina_shard",
+          2
+        ]
+      ]
+    },
+    "arcane_altar": {
+      "name": "Arcane Altar",
+      "textures": {
+        "top": "textures/altar_top.png",
+        "side": "textures/altar_side.png"
+      },
+      "hardness": 2.5,
+      "tool": "pickaxe",
+      "tier": 1,
+      "light": 6
+    },
+    "wisp_light": {
+      "name": "Wisp Light",
+      "texture": "textures/wisp_light.png",
+      "transparent": true,
+      "solid": false,
+      "light": 14,
+      "hardness": 0,
+      "drops": null,
+      "sound": "glass"
+    }
+  },
+  "items": {
+    "lumina_shard": {
+      "name": "Lumina Shard",
+      "texture": "textures/lumina_shard.png"
+    },
+    "wand_blink": {
+      "name": "Wand of Blinking",
+      "texture": "textures/wand_blink.png",
+      "stack": 1
+    },
+    "wand_growth": {
+      "name": "Wand of Growth",
+      "texture": "textures/wand_growth.png",
+      "stack": 1
+    },
+    "wand_light": {
+      "name": "Wand of Light",
+      "texture": "textures/wand_light.png",
+      "stack": 1
+    },
+    "rune_healing": {
+      "name": "Rune of Mending",
+      "texture": "textures/rune_healing.png",
+      "stack": 16
+    },
+    "rune_daybreak": {
+      "name": "Rune of Daybreak",
+      "texture": "textures/rune_daybreak.png",
+      "stack": 16
+    }
+  },
+  "recipes": [
+    {
+      "output": [
+        "runic_arcana:arcane_altar",
+        1
+      ],
+      "inputs": [
+        [
+          "COBBLE",
+          4
+        ],
+        [
+          "runic_arcana:lumina_shard",
+          4
+        ],
+        [
+          "GLASS",
+          1
+        ]
+      ]
+    },
+    {
+      "output": [
+        "runic_arcana:wand_blink",
+        1
+      ],
+      "inputs": [
+        [
+          "STICK",
+          1
+        ],
+        [
+          "runic_arcana:lumina_shard",
+          4
+        ],
+        [
+          "SHARD",
+          1
+        ]
+      ]
+    },
+    {
+      "output": [
+        "runic_arcana:wand_growth",
+        1
+      ],
+      "inputs": [
+        [
+          "STICK",
+          1
+        ],
+        [
+          "runic_arcana:lumina_shard",
+          3
+        ],
+        [
+          [
+            "LEAVES",
+            "BIRCH_LEAVES",
+            "PINE_LEAVES"
+          ],
+          4
+        ]
+      ]
+    },
+    {
+      "output": [
+        "runic_arcana:wand_light",
+        1
+      ],
+      "inputs": [
+        [
+          "STICK",
+          1
+        ],
+        [
+          "runic_arcana:lumina_shard",
+          2
+        ],
+        [
+          "TORCH",
+          2
+        ]
+      ]
+    },
+    {
+      "output": [
+        "runic_arcana:rune_healing",
+        1
+      ],
+      "inputs": [
+        [
+          "runic_arcana:lumina_shard",
+          2
+        ],
+        [
+          "APPLE",
+          1
+        ],
+        [
+          "COBBLE",
+          1
+        ]
+      ]
+    },
+    {
+      "output": [
+        "runic_arcana:rune_daybreak",
+        1
+      ],
+      "inputs": [
+        [
+          "runic_arcana:lumina_shard",
+          3
+        ],
+        [
+          "TORCH",
+          1
+        ],
+        [
+          "COBBLE",
+          1
+        ]
+      ]
+    }
+  ],
+  "ores": [
+    {
+      "block": "runic_arcana:lumina_ore",
+      "veinsPerChunk": 3,
+      "minY": 4,
+      "maxY": 28,
+      "size": 4
+    }
+  ]
+}

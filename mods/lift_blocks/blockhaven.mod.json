@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "lift_blocks",
+  "name": "Lift Blocks",
+  "version": "1.0.0",
+  "description": "Stack lift blocks in a column: jump on one to rise to the next, sneak to drop to the one below.",
+  "authors": [
+    "Haven Unbound contributors"
+  ],
+  "license": "MIT",
+  "gameVersions": ">=2.3.0",
+  "modApi": "^1.1.0",
+  "entrypoints": {
+    "content": "content.json",
+    "main": "main.js"
+  }
+}

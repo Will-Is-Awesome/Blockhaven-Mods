@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "feller_and_vein",
+  "name": "Feller & Vein",
+  "version": "1.0.0",
+  "description": "Chop a whole tree by cutting its trunk with an axe, and mine a whole ore vein by sneaking with a pickaxe. Sneak to chop a single log.",
+  "authors": [
+    "Haven Unbound contributors"
+  ],
+  "license": "MIT",
+  "gameVersions": ">=2.3.0",
+  "modApi": "^1.1.0",
+  "entrypoints": {
+    "main": "main.js"
+  }
+}

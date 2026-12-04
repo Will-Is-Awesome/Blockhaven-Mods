@@ -1,0 +1,56 @@
+{
+  "items": {
+    "builders_wand": {
+      "name": "Builder's Wand",
+      "texture": "textures/builders_wand.png",
+      "stack": 1
+    },
+    "architects_wand": {
+      "name": "Architect's Wand",
+      "texture": "textures/architects_wand.png",
+      "stack": 1
+    }
+  },
+  "recipes": [
+    {
+      "output": [
+        "builders_wand:builders_wand",
+        1
+      ],
+      "inputs": [
+        [
+          "deepvein_ores:bronze_ingot",
+          2
+        ],
+        [
+          "SHARD",
+          1
+        ],
+        [
+          "STICK",
+          1
+        ]
+      ]
+    },
+    {
+      "output": [
+        "builders_wand:architects_wand",
+        1
+      ],
+      "inputs": [
+        [
+          "builders_wand:builders_wand",
+          1
+        ],
+        [
+          "deepvein_ores:silver_ingot",
+          2
+        ],
+        [
+          "SHARD",
+          3
+        ]
+      ]
+    }
+  ]
+}

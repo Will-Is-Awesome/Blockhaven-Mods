@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "deepvein_ores",
+  "name": "Deepvein Ores",
+  "version": "1.0.0",
+  "description": "Copper, tin, zinc and silver ores, ingots, bronze and brass alloys, and metal storage blocks. The material base for several Haven Unbound mods.",
+  "authors": [
+    "Haven Unbound contributors"
+  ],
+  "license": "MIT",
+  "gameVersions": ">=2.2.0",
+  "modApi": "^1.0.0",
+  "entrypoints": {
+    "content": "content.json"
+  }
+}
