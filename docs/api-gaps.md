@@ -80,3 +80,28 @@ it, and what a later API version could add.
   to 8 at once in the `useItem` event (no fuel, no wait), as the 1.0 mod did for meat.
 - **Could add:** a block field `furnace: true` (or `station: "<kind>"` with smelting rows naming
   the station) giving the block the Furnace's screen and timing.
+
+## Crops: no way to tell a ripe crop or a crop's next stage
+
+- **Wanted:** a growth wand that moves any crop one stage on, and a harvester that picks any ripe
+  crop and replants it, for the game's crops and every mod's `api.crops` crop (runic_arcana,
+  brassworks), without a global object shared between mods (the 1.0 mods used `globalThis.havenCrops`).
+- **API 1.3:** crops are blocks, and `api.blocks.info` says nothing of crops: not whether a block is
+  a crop stage, not its stage, its next stage, its first stage or its seed. `api.blocks.drops` rolls
+  the drops of a stage but does not say which item planted it.
+- **Workaround (runic_arcana, brassworks, the same logic in each):** stages are read from block
+  names with `api.world.nameOf`. A mod crop's stages are `mod:key`, `mod:key~1`, ... (ripe: no
+  `~n+1`, replanted as `mod:key`); the game's are `<CROP>_<n>`, with a table in each `main.js` of
+  game 2.5's crops and their last stage (and, for the harvester, their seed). A crop a later game
+  adds is not grown or harvested until the tables are updated. A mod crop's replant costs no seed,
+  since its seed cannot be found; a game crop's replant takes one seed from the harvest.
+- **Could add:** `crop` in `api.blocks.info`: `{ key, stage, stages, next, first, seed }` (the game
+  has `BLOCKS[id].crop` with `key`, `stage` and `next`).
+
+## Fuels: a mod cannot read the game's fuel list
+
+- **Wanted:** a drill rig that burns whatever the furnace burns, for as long as it burns (brassworks).
+- **API 1.3:** `api.recipes.addFuel` adds a fuel, but nothing reads the fuel table back.
+- **Workaround (brassworks):** `DRILL_FUEL` in `main.js` names Coal, Charcoal (16 blocks each) and
+  the Block of Coal (144).
+- **Could add:** `api.recipes.fuelTime(item)` returning the seconds an item burns, or 0.

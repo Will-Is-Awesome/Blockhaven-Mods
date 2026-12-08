@@ -322,7 +322,8 @@ def('verdant_wilds', 'fire_lily', (t) => {
 });
 
 // ===== Runic Arcana =====
-def('runic_arcana', 'lumina_ore', (t) => crystalOre(t, PAL.lumina, { n: 4, base: PAL.stone.map((c) => mul3(c, 0.85)), glow: true }));
+// Lumina ore lies deep (y 8 to 36, below the game's iron), mostly in Deepstone: painted on it.
+def('runic_arcana', 'lumina_ore', (t) => crystalOre(t, PAL.lumina, { n: 4, base: DEEPSTONE, glow: true }));
 def('runic_arcana', 'lumina_shard', (t) => shard(t, PAL.lumina));
 def('runic_arcana', 'wand_blink', (t) => wand(t, PAL.lumina, { band: PAL.silver }));
 def('runic_arcana', 'wand_growth', (t) => wand(t, [[40, 90, 40], [60, 130, 56], [96, 170, 80], [150, 210, 120], [210, 240, 180]]));

@@ -55,60 +55,53 @@
         "brassworks:cobble_generator",
         1
       ],
-      "inputs": [
-        [
-          "brassworks:brass_gear",
-          2
-        ],
-        [
-          "deepvein_ores:brass_ingot",
-          2
-        ],
-        [
-          "COBBLE",
-          4
-        ]
-      ]
+      "pattern": [
+        "CGC",
+        "B B",
+        "CGC"
+      ],
+      "key": {
+        "C": "COBBLE",
+        "G": "brassworks:brass_gear",
+        "B": "deepvein_ores:brass_ingot"
+      }
     },
     {
       "output": [
         "brassworks:drill_rig",
         1
       ],
-      "inputs": [
-        [
-          "brassworks:brass_gear",
-          3
-        ],
-        [
-          "deepvein_ores:bronze_ingot",
-          3
-        ],
-        [
-          "PICK_STONE",
-          1
-        ]
-      ]
+      "pattern": [
+        "GGG",
+        "NPN",
+        " N "
+      ],
+      "key": {
+        "G": "brassworks:brass_gear",
+        "N": "BRONZE_INGOT",
+        "P": "PICK_STONE"
+      }
     },
     {
       "output": [
         "brassworks:crop_harvester",
         1
       ],
-      "inputs": [
-        [
-          "brassworks:brass_gear",
-          2
-        ],
-        [
-          "deepvein_ores:brass_ingot",
-          2
-        ],
-        [
-          "AXE_STONE",
-          1
-        ]
-      ]
+      "pattern": [
+        "GAG",
+        "B B"
+      ],
+      "key": {
+        "G": "brassworks:brass_gear",
+        "A": "AXE_STONE",
+        "B": "deepvein_ores:brass_ingot"
+      }
     }
-  ]
+  ],
+  "achievements": {
+    "clockwork_harvest": {
+      "name": "Clockwork Harvest",
+      "hint": "Collect the crops a Crop Harvester gathered."
+    }
+  }
 }
