@@ -1,0 +1,8 @@
+{
+  "achievements": {
+    "timber": {
+      "name": "Timber!",
+      "hint": "Fell a tree of 20 logs or more with one cut."
+    }
+  }
+}

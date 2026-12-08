@@ -19,7 +19,7 @@
       ],
       "inputs": [
         [
-          "deepvein_ores:bronze_ingot",
+          "BRONZE_INGOT",
           2
         ],
         [
@@ -43,7 +43,7 @@
           1
         ],
         [
-          "deepvein_ores:silver_ingot",
+          "SILVER_INGOT",
           2
         ],
         [
@@ -52,5 +52,11 @@
         ]
       ]
     }
-  ]
+  ],
+  "achievements": {
+    "wide_strokes": {
+      "name": "Wide Strokes",
+      "hint": "Place nine blocks at once with a wand."
+    }
+  }
 }

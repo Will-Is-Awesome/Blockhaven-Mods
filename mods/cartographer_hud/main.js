@@ -1,5 +1,55 @@
 // Cartographer: a live minimap in the top-right corner with coordinates,
 // biome and time of day. Press M to switch between small, large and hidden.
+//
+// The minimap and its key are drawn and read with the page (document, keydown, pointer lock):
+// mod API 1.3 has no way to draw on the screen or read a key (see docs/api-gaps.md).
+
+const WATER_RGB = [52, 92, 140];
+// Per api: block id -> its name if it is a fluid, else null (blocks.info is looked up once per id).
+const fluidNames = new WeakMap();
+
+/**
+ * The biome name the info line shows for a player at x, y, z: below ground (under the column's top
+ * solid block) in an underground biome, that biome's name; otherwise the surface biome's. Names come
+ * from api.biomes.info.
+ */
+export function biomeText(api, x, y, z) {
+  const under = Math.floor(y) < api.world.topY(x, z) ? api.world.underBiome(x, y, z) : null;
+  const key = under || api.world.biome(x, z);
+  return api.biomes.info(key)?.name ?? key;
+}
+
+/**
+ * How the minimap draws the column at x, z: { rgb, height, fluid }. The top solid block's colour
+ * (colorOf(id)), under any fluid standing on it (water sources and flowing water, lava, a mod's
+ * fluid; up to 12 deep): water tints it blue by depth, any other fluid is drawn in its own colour.
+ * `fluid` is the fluid's block name or null; `height` the top of the ground or the fluid.
+ */
+export function column(api, x, z, colorOf) {
+  const y = api.world.topY(x, z);
+  let rgb = colorOf(api.world.getBlock(x, y, z));
+  if (!fluidNames.has(api)) fluidNames.set(api, new Map());
+  const names = fluidNames.get(api);
+  const fluidName = (b) => {
+    if (!names.has(b)) { const info = b ? api.blocks.info(b) : null; names.set(b, info && info.shape === 'fluid' ? info.name : null); }
+    return names.get(b);
+  };
+  let depth = 0, fluid = null, fluidId = 0;
+  while (depth < 12) {
+    const b = api.world.getBlock(x, y + 1 + depth, z);
+    const name = fluidName(b);
+    if (!name) break;
+    if (!fluid) { fluid = name; fluidId = b; }
+    depth++;
+  }
+  if (!depth) return { rgb, height: y, fluid: null };
+  if (fluid === 'Water') {
+    const t = Math.min(1, 0.45 + depth * 0.06);
+    rgb = rgb.map((v, i) => v + (WATER_RGB[i] - v) * t);
+  } else rgb = colorOf(fluidId);
+  return { rgb, height: y + depth, fluid };
+}
+
 export default function init(api) {
   const SIZES = [{ px: 152, scale: 1 }, { px: 260, scale: 2 }, null];
   let mode = 0;
@@ -44,7 +94,6 @@ export default function init(api) {
   });
 
   // ---------- colors ----------
-  const WATER = api.id('WATER');
   const colors = new Map();
   const colorOf = (id) => {
     if (!colors.has(id)) {
@@ -53,7 +102,6 @@ export default function init(api) {
     }
     return colors.get(id);
   };
-  const WATER_RGB = [52, 92, 140];
 
   let center = null, row = 0, heights = new Int16Array(RES);
   function drawRows(scale) {
@@ -66,22 +114,15 @@ export default function init(api) {
         const x = Math.floor(cx - half + col * scale);
         const i = (row * RES + col) * 4;
         if (!api.world.isLoaded(x, z)) { d[i] = d[i + 1] = d[i + 2] = 17; d[i + 3] = 255; heights[col] = -1; continue; }
-        const y = api.world.topY(x, z);
-        let rgb = colorOf(api.world.getBlock(x, y, z));
+        const c = column(api, x, z, colorOf);
         let k = 1;
-        // Water over the ground: tint by depth.
-        let depth = 0;
-        while (depth < 12 && api.world.getBlock(x, y + 1 + depth, z) === WATER) depth++;
-        if (depth) {
-          const t = Math.min(1, 0.45 + depth * 0.06);
-          rgb = [rgb[0] + (WATER_RGB[0] - rgb[0]) * t, rgb[1] + (WATER_RGB[1] - rgb[1]) * t, rgb[2] + (WATER_RGB[2] - rgb[2]) * t];
-        } else {
+        if (!c.fluid) {
           // Light from the north-west: brighter going uphill, darker going down.
           const prev = heights[col];
-          if (prev >= 0) k = y > prev ? 1.14 : y < prev ? 0.84 : 1;
+          if (prev >= 0) k = c.height > prev ? 1.14 : c.height < prev ? 0.84 : 1;
         }
-        heights[col] = depth ? y + depth : y;
-        d[i] = rgb[0] * k; d[i + 1] = rgb[1] * k; d[i + 2] = rgb[2] * k; d[i + 3] = 255;
+        heights[col] = c.height;
+        d[i] = c.rgb[0] * k; d[i + 1] = c.rgb[1] * k; d[i + 2] = c.rgb[2] * k; d[i + 3] = 255;
       }
     }
   }
@@ -90,7 +131,6 @@ export default function init(api) {
     const mins = Math.floor((((t * 24 + 6) % 24) * 60));
     return `${String(Math.floor(mins / 60)).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')}`;
   };
-  const pretty = (b) => b.split('_').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
 
   let mounted = false, infoTimer = 0;
   api.events.on('tick', ({ dt }) => {
@@ -117,7 +157,7 @@ export default function init(api) {
     if ((infoTimer -= dt) <= 0) {
       infoTimer = 0.25;
       const t = api.world.getTime();
-      info.textContent = `${Math.floor(px)}, ${Math.floor(py)}, ${Math.floor(pz)} · ${pretty(api.world.biome(px, pz))} · ${clock(t)}${api.world.isNight() ? ' ☾' : ''}`;
+      info.textContent = `${Math.floor(px)}, ${Math.floor(py)}, ${Math.floor(pz)} · ${biomeText(api, px, py, pz)} · ${clock(t)}${api.world.isNight() ? ' ☾' : ''}`;
     }
   });
 }

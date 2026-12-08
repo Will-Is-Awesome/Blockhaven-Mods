@@ -1,7 +1,7 @@
 // Lift Blocks: jump on a lift to rise to the next lift above, sneak to sink to the one below.
+// A lift finds the next lift in its column however far: up to the top of the world, down to its bottom.
 export default function init(api) {
   const LIFT = api.id('lift_blocks:lift');
-  const RANGE = 48;
   let cooldown = 0, sneakUsed = false, lastVy = 0;
   const free = (x, y, z) => { const b = api.world.getBlock(x, y, z); return b === 0 || !api.blocks.info(b).solid; };
 
@@ -21,11 +21,11 @@ export default function init(api) {
     for (let dy = 0; dy <= 1; dy++) if (api.world.getBlock(x, y - dy, z) === LIFT) { under = y - dy; break; }
     if (under < 0) return;
     if (jumped) {
-      for (let ty = under + 1; ty <= under + RANGE && ty < 126; ty++) {
+      for (let ty = under + 1; ty < api.world.height - 2; ty++) {
         if (api.world.getBlock(x, ty, z) === LIFT && free(x, ty + 1, z) && free(x, ty + 2, z)) { go(px, ty + 1, pz); return; }
       }
     } else if (sneakPress && st.onGround) {
-      for (let ty = under - 1; ty >= Math.max(1, under - RANGE); ty--) {
+      for (let ty = under - 1; ty >= 0; ty--) {
         if (api.world.getBlock(x, ty, z) === LIFT && free(x, ty + 1, z) && free(x, ty + 2, z)) { sneakUsed = true; go(px, ty + 1, pz); return; }
       }
     }

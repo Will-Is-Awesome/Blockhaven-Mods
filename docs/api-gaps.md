@@ -105,3 +105,44 @@ it, and what a later API version could add.
 - **Workaround (brassworks):** `DRILL_FUEL` in `main.js` names Coal, Charcoal (16 blocks each) and
   the Block of Coal (144).
 - **Could add:** `api.recipes.fuelTime(item)` returning the seconds an item burns, or 0.
+
+## Screen: no way to draw on the screen or read a key
+
+- **Wanted:** a minimap in a corner of the screen with a line of text under it, and a key (M) that
+  changes its size or hides it (cartographer_hud).
+- **API 1.3:** `api.ui` has `toast` and `sound` only; nothing draws on the screen, adds a panel to
+  the HUD, or reports a key press (there is no key event and no binding a mod can register).
+- **Workaround (cartographer_hud):** as in 1.0, `main.js` builds its panel with `document` (a canvas
+  and a text line, placed after the game's canvas), listens for `keydown` on the page and reads
+  `document.pointerLockElement` so M only acts while playing. Everything it shows comes from the
+  API (`api.world`, `api.player`, `api.blocks.info`, `api.biomes.info`), but the page itself is
+  outside what the API keeps stable, and M can clash with a key the player binds in the game.
+- **Could add:** `api.ui.panel({ corner, width, height })` returning a canvas and a text line the
+  game places and hides with its HUD, and `api.keys.register(name, defaultKey, fn)` listed in the
+  game's Controls settings.
+
+## Blocks: no way to tell which item places a block form
+
+- **Wanted:** a builder's wand that copies any block the player clicks, taking the right item from
+  the inventory in Survival (builders_wand).
+- **API 1.3:** a furnace, chest, lit furnace or wet farmland in the world is a form with its own id
+  (`FURNACE_E`, `CHEST_S`, `FURNACE_LIT_N`, `FARMLAND_WET`), but nothing says which item places it
+  or which form to place for a facing; `api.blocks.info` gives the shared display name only.
+- **Workaround (builders_wand):** the wand copies full cube blocks that the game keeps in one form
+  only (found once from `api.vanilla.blocks` by shared names); it says "The wand can only copy full
+  blocks" for slabs, stairs, doors, plants and the several-form cubes.
+- **Could add:** `item` in `api.blocks.info` (the id of the item that places the block, as the
+  game's pick-block uses) and `api.world.placeBlock(x, y, z, item, face)` placing as the player does.
+
+## Breaking: `api.world.breakBlock` drops ignore the held tool
+
+- **Wanted:** mining the rest of an ore vein as the player would, so a pickaxe too weak for the ore
+  gets nothing (feller_and_vein).
+- **API 1.3:** `api.world.breakBlock(x, y, z, { drops: true })` drops the block's drops whatever the
+  player holds. The facts to decide are there: `api.blocks.info(id)` has `tool` and `tier`, and
+  `api.items.info(id).tool` has the held tool's `type` and `tier`.
+- **Workaround (feller_and_vein):** `main.js` applies the game's rule itself (`canHarvest`: no tool
+  or no tier, or a tool of the block's kind and at least its tier) and leaves the vein unbroken when
+  the pickaxe could not harvest the ore. No table of the game's ore tiers is kept.
+- **Could add:** a `{ tool: 'held' }` option for `breakBlock` that drops only what the held tool
+  harvests and wears it as the player's breaking does.

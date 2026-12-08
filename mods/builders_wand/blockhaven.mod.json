@@ -2,17 +2,14 @@
   "schemaVersion": 1,
   "id": "builders_wand",
   "name": "Builder's Wand",
-  "version": "1.0.0",
-  "description": "Right-click a block face to extend it: the bronze wand places up to 9 blocks at once, the architect's wand up to 25.",
+  "version": "2.0.0",
+  "description": "Right-click a block face to extend it: the builder's wand places up to 9 blocks at once, the architect's wand up to 25.",
   "authors": [
     "Haven Unbound contributors"
   ],
   "license": "MIT",
-  "gameVersions": ">=2.3.0",
-  "modApi": "^1.1.0",
-  "dependencies": {
-    "deepvein_ores": "^1.0.0"
-  },
+  "gameVersions": ">=2.5.0-snapshot.7",
+  "modApi": "^1.3.0",
   "entrypoints": {
     "content": "content.json",
     "main": "main.js"
