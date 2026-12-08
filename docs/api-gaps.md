@@ -35,3 +35,24 @@ it, and what a later API version could add.
   the round end on the top and bottom.
 - **Could add:** a `shape: "pillar"` (or `axis: true`) that registers `~x` and `~z` forms with the
   top texture turned to face the clicked side, placed like stairs pick their facing.
+
+## Crops: no wild form
+
+- **Wanted:** wild ripe berry bushes on forest grass, as the game has `WILD_WHEAT` and the like
+  beside its crops (hearthside_kitchen; the game has no berries, so wild bushes are their only source).
+- **API 1.3:** a crop's stages are blocks that need farmland under them; a crop block on anything
+  else is removed (dropping what it drops) as soon as a block next to it changes. A mod cannot give
+  a crop a wild block that stands on grass and drops the harvest.
+- **Workaround (hearthside_kitchen):** `chunkGenerated` sets the crop's ripe stage
+  (`berry_bush~3`) on forest grass. It never grows (no farmland), and breaking it harvests it as a
+  ripe crop. If the player changes a block beside it first, it pops off and drops its berries.
+- **Could add:** a `wild` field on a crop (a texture), registering a plant block that stands on
+  grass and drops the ripe drops, for the mod to place in generation.
+
+## Foods: no container left behind
+
+- **Wanted:** stews and salads served in a bowl that comes back when eaten, as the game's Tomato
+  Soup does (hearthside_kitchen's Hearty Stew and Garden Salad).
+- **API 1.3:** an item has `food` and `saturation` but no `returns`; a mod food is used up whole.
+- **Workaround (hearthside_kitchen):** the dishes need no Bowl in their recipes, so none is lost.
+- **Could add:** an item field `returns: "<name>"`, the item left in the slot when one is eaten.

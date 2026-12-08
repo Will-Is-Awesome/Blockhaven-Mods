@@ -36,51 +36,18 @@ for (const [m, pal] of Object.entries({ brass: PAL.brass, silver: PAL.silver }))
 }
 
 // ===== Hearthside Kitchen =====
-const WHEAT = [[120, 98, 44], [158, 132, 62], [190, 164, 84], [214, 192, 112], [232, 216, 150]];
+// The berry bush (an api.crops crop), berries, flour and dishes; the game has the wheat, tomato,
+// carrot, potato and pumpkin crops, bread and tomato soup.
+const WHEAT = [[120, 98, 44], [158, 132, 62], [190, 164, 84], [214, 192, 112], [232, 216, 150]]; // also the Brassworks harvester
 const TOMATO = [[96, 20, 18], [146, 36, 28], [184, 58, 40], [210, 92, 66], [228, 140, 112]];
 const BERRY = [[46, 22, 70], [74, 36, 104], [104, 56, 140], [140, 92, 176], [184, 150, 210]];
-def('hearthside_kitchen', 'wheat_1', (t) => blades(t, 14, { minH: 5, maxH: 12, olive: 0 }));
-def('hearthside_kitchen', 'wheat_2', (t) => blades(t, 13, { minH: 10, maxH: 20, olive: 0.2 }));
-def('hearthside_kitchen', 'wheat_3', (t) => {
-  blades(t, 12, { pal: WHEAT, minH: 18, maxH: 28, olive: 0 });
-  for (let k = 0; k < 9; k++) {                       // ears of grain
-    const x = 4 + t.rnd() * 24, y = 3 + t.rnd() * 6;
-    for (let i = 0; i < 6; i++) { t.put(Math.round(x + (i % 2)), Math.round(y + i), t.grain(ramp(WHEAT, 0.8 - i * 0.07), 6)); }
-  }
-});
-def('hearthside_kitchen', 'tomato_1', (t) => { stem(t, 16, 20); leaf(t, 16, 26, -1, 5); leaf(t, 17, 24, 1, 5); });
-def('hearthside_kitchen', 'tomato_2', (t) => {
-  for (const x0 of [10, 22]) stem(t, x0, 6);
-  bush(t, PAL.leaf, { top: 8 });
-});
-def('hearthside_kitchen', 'tomato_3', (t) => {
-  for (const x0 of [10, 22]) stem(t, x0, 6);
-  bush(t, PAL.leaf, { top: 8 });
-  for (let k = 0; k < 6; k++) {
-    const cx = 6 + t.rnd() * 20, cy = 10 + t.rnd() * 14;
-    t.each((x, y, px, py) => { const l = sphere(px, py, cx, cy, 2.6); if (l !== null) t.set(x, y, t.grain(ramp(TOMATO, 0.15 + l * 0.8), 4)); });
-  }
-});
-def('hearthside_kitchen', 'berry_1', (t) => bush(t, PAL.leaf, { top: 18 }));
-def('hearthside_kitchen', 'berry_2', (t) => { bush(t, PAL.leaf, { top: 9 }); berryDots(t, 6, [[60, 92, 40], [90, 120, 54], [130, 150, 80]], [5, 10, 27, 28]); });
-def('hearthside_kitchen', 'berry_3', (t) => { bush(t, PAL.leaf, { top: 9 }); berryDots(t, 16, BERRY, [5, 10, 27, 28], 1.5); });
-def('hearthside_kitchen', 'wheat', (t) => {
-  t.shape((px, py) => {
-    const [u, v] = toolUV(px, py);
-    for (const off of [-2.2, 0, 2.2]) {
-      const vv = v - off - u * off * 0.03;
-      if (u > 15 && u < 28 && Math.abs(vv) < 1.3 - (u - 15) * 0.02) return ramp(WHEAT, 0.5 + (u - 15) * 0.02 - vv * 0.15 + (Math.floor(u) % 2 ? 0.08 : 0));
-      if (u >= 2 && u <= 15 && Math.abs(vv - (15 - u) * off * 0.02) < 0.6) return ramp(WHEAT, 0.3);
-    }
-    if (u > 11.5 && u < 13.5 && Math.abs(v) < 3.6) return ramp([[90, 60, 30], [130, 90, 46]], 0.6);
-    return null;
-  });
-});
-def('hearthside_kitchen', 'tomato', (t) => t.shape((px, py) => {
-  if (Math.abs(px - 16) < 4 && py > 6 && py < 9 && Math.abs(px - 16) + (py - 6) < 6) return ramp(PAL.leaf, 0.5);
-  const l = sphere(px, py, 16, 18, 10, 9);
-  return l === null ? null : ramp(TOMATO, 0.12 + l * 0.85);
-}));
+const CARROT = [[120, 50, 10], [168, 78, 18], [206, 110, 30], [232, 146, 56], [244, 184, 104]];
+const PASTRY = [[130, 82, 36], [176, 122, 62], [208, 160, 96], [228, 196, 140]];
+// Berry bush stages, first to ripe: a sprig, a low bush, a bush in flower, a bush heavy with berries.
+def('hearthside_kitchen', 'berry_bush_0', (t) => { stem(t, 16, 18, PAL.leaf); leaf(t, 16, 27, -1, 5, PAL.leaf); leaf(t, 17, 23, 1, 5, PAL.leaf); leaf(t, 15, 20, -1, 4, PAL.leaf); });
+def('hearthside_kitchen', 'berry_bush_1', (t) => bush(t, PAL.leaf, { top: 18 }));
+def('hearthside_kitchen', 'berry_bush_2', (t) => { bush(t, PAL.leaf, { top: 10 }); berryDots(t, 9, PAL.cloth, [5, 11, 27, 27], 1.1); });
+def('hearthside_kitchen', 'berry_bush_3', (t) => { bush(t, PAL.leaf, { top: 9 }); berryDots(t, 16, BERRY, [5, 10, 27, 28], 1.5); });
 def('hearthside_kitchen', 'berries', (t) => {
   const pts = [[12, 14], [18, 12], [15, 19], [21, 18], [10, 21], [17, 24], [23, 23]];
   t.shape((px, py) => {
@@ -97,15 +64,6 @@ def('hearthside_kitchen', 'flour', (t) => t.shape((px, py) => {
   if ((dx / 11) ** 2 + (dy / 11) ** 2 < 1 && py > 11) return ramp(PAL.cloth, 0.55 - dx * 0.02 - dy * 0.015);
   return null;
 }));
-def('hearthside_kitchen', 'bread', (t) => t.shape((px, py) => {
-  const dx = px - 16, dy = py - 18;
-  if ((dx / 13) ** 2 + (dy / 8) ** 2 > 1) return null;
-  const crust = [[110, 62, 26], [150, 92, 40], [186, 128, 62], [214, 166, 98]];
-  let f = 0.35 + (-dy) * 0.04 - dx * 0.01;
-  for (const c of [-6, 0, 6]) if (Math.abs(dx - c - dy * 0.4) < 0.8 && dy < 2) f = 0.85;
-  return ramp(crust, f);
-}));
-def('hearthside_kitchen', 'tomato_soup', (t) => bowl(t, TOMATO));
 def('hearthside_kitchen', 'hearty_stew', (t) => bowl(t, [[70, 40, 20], [104, 62, 32], [134, 88, 48], [160, 116, 70]], { chunks: [[150, 110, 40], [200, 150, 60], [220, 120, 70]] }));
 def('hearthside_kitchen', 'garden_salad', (t) => bowl(t, PAL.leaf, { chunks: TOMATO }));
 def('hearthside_kitchen', 'berry_tart', (t) => t.shape((px, py) => {
@@ -114,6 +72,29 @@ def('hearthside_kitchen', 'berry_tart', (t) => t.shape((px, py) => {
   if (Math.abs(dx) < 13 && py > 17 && py < 24 && Math.abs(dx) < 13 - (py - 17) * 0.2) return ramp(pastry, 0.5 - (py - 17) * 0.05);
   if ((dx / 13) ** 2 + (dy / 5) ** 2 < 1) return (dx / 11) ** 2 + (dy / 3.6) ** 2 < 1 ? ramp(BERRY, 0.3 + t.rnd() * 0.4) : ramp(pastry, 0.75);
   return null;
+}));
+// A carrot cake: a round sponge with an orange top and a slice of carrot.
+def('hearthside_kitchen', 'carrot_cake', (t) => t.shape((px, py) => {
+  const dx = px - 16;
+  if (py > 15 && py < 25 && Math.abs(dx) < 12) return ramp(PASTRY, 0.55 - (py - 15) * 0.03 + (py === 19.5 ? -0.2 : 0));
+  if ((dx / 12) ** 2 + ((py - 15) / 4.5) ** 2 < 1) return ramp(CARROT, 0.35 + t.rnd() * 0.3 - (py - 15) * 0.04);
+  if (Math.abs(dx - 2) < 1.5 && py > 7 && py < 12) return ramp(PAL.leaf, 0.5);
+  return null;
+}));
+// Potato dumplings: three pale round dumplings.
+def('hearthside_kitchen', 'potato_dumplings', (t) => t.shape((px, py) => {
+  const DOUGH = [[150, 128, 86], [190, 168, 120], [218, 200, 156], [238, 226, 192]];
+  let best = null;
+  for (const [cx, cy, r] of [[11, 19, 6], [21, 19, 6], [16, 12, 5.5]]) { const l = sphere(px, py, cx, cy, r); if (l !== null) best = Math.max(best ?? 0, l); }
+  return best === null ? null : ramp(DOUGH, 0.15 + best * 0.8);
+}));
+// A pumpkin loaf: an orange-brown loaf with a split top.
+def('hearthside_kitchen', 'pumpkin_loaf', (t) => t.shape((px, py) => {
+  const dx = px - 16, dy = py - 18;
+  const LOAF = [[120, 58, 18], [166, 88, 30], [204, 124, 48], [226, 160, 80]];
+  if (Math.abs(dx) > 13 || dy > 7 || dy < -7 + (dx / 13) ** 2 * 4) return null;
+  if (Math.abs(dx) < 9 && Math.abs(dy + 4 - (dx / 13) ** 2 * 4) < 0.8) return ramp(LOAF, 0.9);
+  return ramp(LOAF, 0.4 - dy * 0.035 - dx * 0.01);
 }));
 
 // ===== Mason's Palette =====
@@ -284,6 +265,7 @@ def('lumen_lanterns', 'glowcap', (t) => {
 });
 
 // ===== Verdant Wilds =====
+// Flowers the game lacks; the game has ferns, cattails, moss, boulders and fallen logs.
 const LAV = [[70, 52, 110], [98, 76, 146], [128, 104, 178], [164, 140, 206], [200, 184, 230]];
 def('verdant_wilds', 'lavender', (t) => {
   blades(t, 7, { minH: 8, maxH: 16, olive: 0.6 });
@@ -305,28 +287,6 @@ def('verdant_wilds', 'bluebell', (t) => {
   }
   leaf(t, 12, 28, -1, 7); leaf(t, 20, 27, 1, 7);
 });
-def('verdant_wilds', 'fern', (t) => {
-  const FERN = [[34, 64, 34], [46, 86, 42], [62, 108, 52], [84, 130, 66], [110, 152, 84]];
-  for (const [ang, len] of [[-2.1, 22], [-1.57, 26], [-1.0, 22], [-2.6, 16], [-0.5, 16]]) {
-    for (let i = 0; i < len; i++) {
-      const bend = i * i * 0.004;
-      const x = 16 + Math.cos(ang) * i + (ang < -1.57 ? -bend : bend) * 3, y = 31 + Math.sin(ang) * i + bend * 2.5;
-      t.put(Math.round(x), Math.round(y), t.grain(ramp(FERN, 0.3), 4));
-      const w = Math.round(Math.sin((i / len) * Math.PI) * 4);
-      for (let j = 1; j <= w; j++) for (const sd of [-1, 1]) {
-        t.put(Math.round(x - Math.sin(ang) * j * sd), Math.round(y + Math.cos(ang) * j * sd - j * 0.4), t.grain(ramp(FERN, 0.45 + j * 0.08), 5));
-      }
-    }
-  }
-});
-def('verdant_wilds', 'cattail', (t) => {
-  blades(t, 8, { minH: 12, maxH: 24, olive: 0.4 });
-  for (const x of [10, 17, 23]) {
-    const top = 2 + t.ri(5);
-    for (let y = top; y < 32; y++) t.put(x, y, t.grain(ramp(PAL.grass, 0.4), 4));
-    for (let y = top + 3; y < top + 11; y++) for (let dx = -1; dx <= 1; dx++) t.put(x + dx, y, t.grain(ramp([[60, 36, 22], [90, 56, 32], [118, 78, 46]], 0.5 - dx * 0.2), 5));
-  }
-});
 def('verdant_wilds', 'marigold', (t) => {
   stem(t, 16, 14); leaf(t, 16, 26, -1); leaf(t, 17, 22, 1);
   blossom(t, 16, 12, [[150, 72, 18], [196, 108, 26], [226, 146, 40], [240, 184, 80]], [[90, 46, 20], [120, 64, 28]], 9, 3.2);
@@ -340,10 +300,29 @@ def('verdant_wilds', 'snowdrop', (t) => {
     t.put(bx, by + 5, [120, 160, 90]);
   }
 });
-def('verdant_wilds', 'moss_block', (t) => {
-  const s = t.seed;
-  t.each((x, y, px, py) => t.set(x, y, t.grain(ramp(PAL.leaf, fbm(px, py, 4, 3, s) * 0.55 + t.rnd() * 0.3 + 0.1), 5)));
-  for (let k = 0; k < 50; k++) t.scale(t.ri(N), t.ri(N), t.rnd() < 0.5 ? 0.8 : 1.15);
+// Heather (highland steppe, shrubland): low woody sprigs with tight pink-mauve bells.
+def('verdant_wilds', 'heather', (t) => {
+  const HEATH = [[110, 44, 92], [148, 64, 124], [186, 96, 158], [214, 138, 186], [236, 184, 214]];
+  for (const x0 of [6, 11, 16, 21, 26]) {
+    let x = x0 + t.rnd() * 2 - 1;
+    const top = 10 + t.ri(8);
+    for (let y = 31; y > top; y--) { t.put(Math.round(x), y, t.grain(ramp([[70, 52, 40], [96, 74, 52], [70, 96, 56]], y > 24 ? 0.4 : 0.9), 4)); x += (t.rnd() - 0.5) * 0.5; }
+    for (let y = top - 2; y < top + 9; y++) for (const dx of [-1, 1]) if (t.rnd() < 0.8) t.put(Math.round(x) + dx, y, t.grain(ramp(HEATH, 0.3 + t.rnd() * 0.5), 5));
+  }
+});
+// Marsh iris (swamp, mangrove coast): sword leaves and a violet flower with a gold flash.
+def('verdant_wilds', 'marsh_iris', (t) => {
+  for (const [x0, h, lean] of [[11, 18, -0.15], [14, 22, -0.05], [19, 21, 0.06], [22, 16, 0.18]]) {
+    let x = x0;
+    for (let k = 0; k < h; k++) { for (const dx of [0, 1]) t.put(Math.round(x) + dx, 31 - k, t.grain(ramp(PAL.leaf, 0.35 + k / h * 0.4 - dx * 0.1), 4)); x += lean; }
+  }
+  stem(t, 16, 9);
+  blossom(t, 16, 8, [[64, 40, 120], [96, 64, 168], [132, 100, 206], [176, 150, 232]], [[200, 150, 30], [240, 200, 70]], 3, 4);
+});
+// Fire lily (savanna): a tall stem with a red-orange trumpet flower.
+def('verdant_wilds', 'fire_lily', (t) => {
+  stem(t, 16, 11); leaf(t, 16, 27, -1, 7); leaf(t, 17, 23, 1, 7); leaf(t, 16, 18, -1, 5);
+  blossom(t, 16, 9, [[150, 26, 14], [204, 52, 20], [236, 96, 30], [250, 160, 70]], [[240, 210, 90], [255, 236, 150]], 6, 3.4);
 });
 
 // ===== Runic Arcana =====

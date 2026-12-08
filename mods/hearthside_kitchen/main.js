@@ -1,105 +1,49 @@
-// Hearthside Kitchen: wild crops, planting and growth.
+// Hearthside Kitchen: wild ripe berry bushes in the forests, and two achievements.
 //
-// Crops grow one stage at a time while their chunk is loaded. Planted crops are
-// remembered per world, so they keep growing after a reload. Other mods can
-// read globalThis.havenCrops to grow or harvest any crop (see README).
+// The berry bush is an api.crops crop (content.json): berries plant it on farmland, it grows like
+// the game's crops, and breaking it harvests it. Wild bushes are its ripe stage, set on forest
+// grass when a chunk generates; they are the only source of berries. Like any crop off farmland, a
+// wild bush pops off (dropping its berries) when a block next to it changes (API gap: no wild form).
+
+// Forest biomes that get wild bushes; only those this game has (api.biomes.keys) are used.
+export const BUSH_BIOMES = ['forest', 'birch_forest', 'taiga', 'redwood_rainforest', 'amber_woods'];
+const WOODS = ['', 'BIRCH_', 'PINE_', 'REDWOOD_', 'ACACIA_', 'PALM_', 'MANGROVE_', 'MAPLE_'];
+
 export default function init(api) {
-  const id = (k) => api.id(`hearthside_kitchen:${k}`);
-  const CROPS = [
-    { seed: id('wheat_seeds'), young: id('wheat_young'), ripe: id('wheat_ripe'), biomes: ['plains', 'forest'] },
-    { seed: id('tomato_seeds'), young: id('tomato_young'), ripe: id('tomato_ripe'), biomes: ['plains', 'badlands'] },
-    { seed: id('berry_sprig'), young: id('berry_bush'), ripe: id('berry_bush_ripe'), biomes: ['forest', 'taiga', 'birch_forest'], bush: true },
-  ];
-  let planted = null; // Set of "x,y,z", filled once the world is loaded
-  const save = () => api.storage.set('planted', [...planted]);
-  const next = new Map();
-  const ripe = new Map();
-  for (const c of CROPS) {
-    next.set(c.seed, c.young);
-    next.set(c.young, c.ripe);
-    // A bush keeps its roots when picked; the other crops are replanted from seed.
-    ripe.set(c.ripe, { resetTo: c.bush ? c.young : c.seed });
-  }
-  // Shared convention used by Runic Arcana and Brassworks.
-  globalThis.havenCrops = {
-    next,
-    ripe,
-    /** Items a harvest yields, minus the one seed that is replanted. */
-    harvest(ripeId) {
-      const info = ripe.get(ripeId);
-      if (!info) return [];
-      const out = api.blocks.drops(ripeId);
-      const seed = CROPS.find((c) => c.ripe === ripeId).seed;
-      for (const s of out) if (s[0] === seed) { s[1] -= 1; break; }
-      return out.filter(([, n]) => n > 0);
-    },
-    /** Tell the growth timer about a crop another mod placed with setBlock. */
-    track(x, y, z) { if (planted) { planted.add(`${x},${y},${z}`); save(); } },
+  const RIPE = api.id('hearthside_kitchen:berry_bush~3');
+  const TART = api.id('hearthside_kitchen:berry_tart');
+  const AIR = api.id('AIR'), GRASS = api.id('GRASS');
+  const forests = new Set(api.biomes.keys.filter((k) => BUSH_BIOMES.includes(k)));
+  // A tree's crown and trunk: looked through when finding the ground under a canopy.
+  const canopy = new Set(WOODS.flatMap((w) => [api.id(`${w}LOG`), api.id(`${w}LEAVES`)]));
+
+  // The grass block in column x, z with air above it, under any canopy; -1 if there is none.
+  const ground = (c, x, z) => {
+    for (let y = c.topY(x, z); y > 0; y--) {
+      const b = c.getBlock(x, y, z);
+      if (b === GRASS) return c.getBlock(x, y + 1, z) === AIR ? y : -1;
+      if (b !== AIR && !canopy.has(b)) return -1;
+    }
+    return -1;
   };
 
-  // ---------- wild patches ----------
-  const SOIL = new Set([api.id('GRASS'), api.id('DIRT')]);
-  const AIR = 0;
+  // About one chunk in four gets one to three tries at a bush; a try only lands in a forest
+  // column, on grass, in an air cell.
   api.events.on('chunkGenerated', (c) => {
-    if (c.random(c.cx, 0, c.cz, 11) > 0.22) return;
-    const lx = 3 + Math.floor(c.random(c.cx, 1, c.cz, 12) * 10), lz = 3 + Math.floor(c.random(c.cx, 2, c.cz, 13) * 10);
-    const biome = c.biome(c.x0 + lx, c.z0 + lz);
-    const options = CROPS.filter((k) => k.biomes.includes(biome));
-    if (!options.length) return;
-    const crop = options[Math.floor(c.random(c.cx, 3, c.cz, 14) * options.length)];
-    for (let i = 0; i < 9; i++) {
-      const x = c.x0 + lx + Math.floor(c.random(i, 4, c.cz, 15) * 5) - 2;
-      const z = c.z0 + lz + Math.floor(c.random(i, 5, c.cx, 16) * 5) - 2;
-      const y = c.topY(x, z);
-      if (y < 1 || !SOIL.has(c.getBlock(x, y, z)) || c.getBlock(x, y + 1, z) !== AIR) continue;
-      c.setBlock(x, y + 1, z, crop.ripe);
+    if (c.random(c.cx, 1, c.cz, 71) > 0.25) return;
+    const tries = 1 + Math.floor(c.random(c.cx, 2, c.cz, 72) * 3);
+    for (let i = 0; i < tries; i++) {
+      const x = c.x0 + Math.floor(c.random(c.cx, 3 + i, c.cz, 73) * 16), z = c.z0 + Math.floor(c.random(c.cx, 3 + i, c.cz, 74) * 16);
+      if (!forests.has(c.biome(x, z))) continue;
+      const y = ground(c, x, z);
+      if (y > 0) c.setBlock(x, y + 1, z, RIPE);
     }
   });
 
-  // ---------- planting and growth ----------
-  const TALL_GRASS = api.id('TALL_GRASS');
-  const growing = new Set(next.keys());
-  api.events.on('ready', () => { planted = new Set(api.storage.get('planted', [])); });
-
-  api.events.on('blockPlaced', ({ x, y, z, id: b }) => {
-    if (growing.has(b) && planted) { planted.add(`${x},${y},${z}`); save(); }
+  api.events.on('blockBroken', ({ id }) => {
+    if (id === RIPE && !api.achievements.has('bramble_picker')) api.achievements.grant('bramble_picker');
   });
-  api.events.on('blockBroken', ({ x, y, z, id: b }) => {
-    if (planted && planted.delete(`${x},${y},${z}`)) save();
-    // Tall grass sometimes hides seeds.
-    if (b === TALL_GRASS && api.player.stats().mode === 'survival' && Math.random() < 0.08) {
-      const crop = CROPS[Math.random() < 0.6 ? 0 : 1];
-      api.world.dropItem(x + 0.5, y + 0.3, z + 0.5, crop.seed, 1);
-    }
-  });
-
-  let timer = 0;
-  api.events.on('tick', ({ dt }) => {
-    if (!planted || (timer += dt) < 5) return;
-    timer = 0;
-    let changed = false;
-    for (const key of planted) {
-      const [x, y, z] = key.split(',').map(Number);
-      if (!api.world.isLoaded(x, z)) continue;
-      const b = api.world.getBlock(x, y, z);
-      if (!growing.has(b)) { planted.delete(key); changed = true; continue; }
-      if (Math.random() > 0.12) continue;
-      api.world.setBlock(x, y, z, next.get(b));
-      if (!growing.has(next.get(b))) planted.delete(key);
-      changed = true;
-    }
-    if (changed) save();
-  });
-
-  // Right-click a ripe berry bush to pick it without uprooting it.
-  const BUSH_RIPE = id('berry_bush_ripe'), BUSH = id('berry_bush');
-  api.events.on('useItem', (e) => {
-    if (!e.hit || e.hit.id !== BUSH_RIPE) return;
-    e.preventDefault();
-    const { x, y, z } = e.hit;
-    api.world.setBlock(x, y, z, BUSH);
-    api.player.give(id('berries'), 2 + (Math.random() < 0.5 ? 1 : 0));
-    api.ui.sound('place', [x + 0.5, y + 0.5, z + 0.5]);
-    planted.add(`${x},${y},${z}`); save();
+  api.events.on('craft', ({ id }) => {
+    if (id === TART && !api.achievements.has('sweet_tooth')) api.achievements.grant('sweet_tooth');
   });
 }
