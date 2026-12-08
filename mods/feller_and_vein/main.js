@@ -1,7 +1,8 @@
 // Feller & Vein: fell whole trees with an axe, mine whole ore veins with a pickaxe.
 //
 // Axe: breaking a log of one of the game's eight woods also breaks every log of that wood
-// connected to it, however tall the tree, plus the leaves around them. Sneak to cut a single log.
+// connected to it, however tall the tree (at most 256 more logs per cut, twice the biggest tree),
+// plus the leaves around them. Sneak to cut a single log.
 // Pickaxe: sneak while breaking an ore (any of the game's ores, deep forms included, or a mod block
 // whose key ends in `_ore`) to mine the connected vein of that ore (up to 48 blocks). The rest of
 // the vein is only broken if the held pickaxe could harvest it (api.blocks.info's tool and tier
@@ -27,7 +28,8 @@ export const isOreName = (name) => typeof name === 'string' && (name === 'ORE' |
  */
 export const canHarvest = (block, tool) => !block.tool || !block.tier || (!!tool && tool.type === block.tool && tool.tier >= block.tier);
 
-const TREE_LIMIT = 1024; // logs in one tree: far above the game's biggest (a 2 x 2 redwood 30 tall)
+const TREE_LIMIT = 256; // extra logs in one cut: twice the game's biggest tree (a 2 x 2 redwood 30 tall, 120)
+const LEAF_LIMIT = 1024; // leaves falling with them
 const VEIN_LIMIT = 47; // extra blocks of one vein
 
 export default function init(api) {
@@ -92,7 +94,7 @@ export default function init(api) {
       const cut = logs.slice(0, breakAll(logs, 'axe', true));
       // Leaves around the cut logs fall too (no tool wear), but not a neighbouring tree's crown.
       const near = (px, py, pz) => py >= y && cut.some(([lx, , lz]) => Math.abs(px - lx) <= 3 && Math.abs(pz - lz) <= 3);
-      breakAll(flood(cut, (b) => LEAVES.has(b), 4096, N6, near), null, false);
+      breakAll(flood(cut, (b) => LEAVES.has(b), LEAF_LIMIT, N6, near), null, false);
       if (cut.length + 1 >= 20 && api.player.stats().mode === 'survival' && !api.achievements.has('timber')) api.achievements.grant('timber');
     } else if (tool.type === 'pickaxe' && sneaking && isOreName(api.world.nameOf(id))) {
       // The vein is more of the ore the player broke, so the pickaxe could harvest an extra block

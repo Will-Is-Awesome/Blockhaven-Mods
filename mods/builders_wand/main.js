@@ -38,7 +38,9 @@ export default function init(api) {
     const u = nx ? [0, 1, 0] : [1, 0, 0];
     const v = nz ? [0, 1, 0] : [0, 0, 1];
     const [px, py, pz] = api.player.position();
-    const inPlayer = (x, y, z) => x === Math.floor(px) && z === Math.floor(pz) && (y === Math.floor(py) || y === Math.floor(py + 1));
+    // The cells the player's body overlaps (0.6 wide, 1.8 tall, as the game's player).
+    const inPlayer = (x, y, z) => x >= Math.floor(px - 0.3) && x <= Math.floor(px + 0.3) && z >= Math.floor(pz - 0.3) && z <= Math.floor(pz + 0.3)
+      && y >= Math.floor(py) && y <= Math.floor(py + 1.8);
     const survival = api.player.stats().mode === 'survival';
     let budget = survival ? api.player.count(h.id) : Infinity;
     const spots = [];
