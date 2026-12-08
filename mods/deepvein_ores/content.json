@@ -1,116 +1,44 @@
 {
   "blocks": {
-    "copper_ore": {
-      "name": "Copper Ore",
-      "texture": "textures/copper_ore.png",
-      "hardness": 2.2,
-      "tool": "pickaxe",
-      "tier": 1,
-      "drops": "deepvein_ores:raw_copper"
-    },
-    "tin_ore": {
-      "name": "Tin Ore",
-      "texture": "textures/tin_ore.png",
-      "hardness": 2.2,
-      "tool": "pickaxe",
-      "tier": 1,
-      "drops": "deepvein_ores:raw_tin"
-    },
     "zinc_ore": {
       "name": "Zinc Ore",
       "texture": "textures/zinc_ore.png",
-      "hardness": 2.4,
+      "hardness": 3,
       "tool": "pickaxe",
-      "tier": 1,
+      "tier": 3,
       "drops": "deepvein_ores:raw_zinc"
     },
-    "silver_ore": {
-      "name": "Silver Ore",
-      "texture": "textures/silver_ore.png",
-      "hardness": 3,
+    "deep_zinc_ore": {
+      "name": "Deep Zinc Ore",
+      "texture": "textures/deep_zinc_ore.png",
+      "hardness": 4.5,
       "tool": "pickaxe",
-      "tier": 2,
-      "drops": "deepvein_ores:raw_silver"
-    },
-    "copper_block": {
-      "name": "Block of Copper",
-      "texture": "textures/copper_block.png",
-      "hardness": 3,
-      "tool": "pickaxe",
-      "tier": 1
-    },
-    "tin_block": {
-      "name": "Block of Tin",
-      "texture": "textures/tin_block.png",
-      "hardness": 3,
-      "tool": "pickaxe",
-      "tier": 1
+      "tier": 3,
+      "drops": "deepvein_ores:raw_zinc"
     },
     "zinc_block": {
       "name": "Block of Zinc",
       "texture": "textures/zinc_block.png",
-      "hardness": 3,
+      "hardness": 4,
       "tool": "pickaxe",
-      "tier": 1
-    },
-    "silver_block": {
-      "name": "Block of Silver",
-      "texture": "textures/silver_block.png",
-      "hardness": 3,
-      "tool": "pickaxe",
-      "tier": 1
-    },
-    "bronze_block": {
-      "name": "Block of Bronze",
-      "texture": "textures/bronze_block.png",
-      "hardness": 3,
-      "tool": "pickaxe",
-      "tier": 1
+      "tier": 3
     },
     "brass_block": {
       "name": "Block of Brass",
       "texture": "textures/brass_block.png",
-      "hardness": 3,
+      "hardness": 4,
       "tool": "pickaxe",
-      "tier": 1
+      "tier": 3
     }
   },
   "items": {
-    "raw_copper": {
-      "name": "Raw Copper",
-      "texture": "textures/raw_copper.png"
-    },
-    "raw_tin": {
-      "name": "Raw Tin",
-      "texture": "textures/raw_tin.png"
-    },
     "raw_zinc": {
       "name": "Raw Zinc",
       "texture": "textures/raw_zinc.png"
     },
-    "raw_silver": {
-      "name": "Raw Silver",
-      "texture": "textures/raw_silver.png"
-    },
-    "copper_ingot": {
-      "name": "Copper Ingot",
-      "texture": "textures/copper_ingot.png"
-    },
-    "tin_ingot": {
-      "name": "Tin Ingot",
-      "texture": "textures/tin_ingot.png"
-    },
     "zinc_ingot": {
       "name": "Zinc Ingot",
       "texture": "textures/zinc_ingot.png"
-    },
-    "silver_ingot": {
-      "name": "Silver Ingot",
-      "texture": "textures/silver_ingot.png"
-    },
-    "bronze_ingot": {
-      "name": "Bronze Ingot",
-      "texture": "textures/bronze_ingot.png"
     },
     "brass_ingot": {
       "name": "Brass Ingot",
@@ -119,274 +47,48 @@
   },
   "recipes": [
     {
-      "output": [
-        "deepvein_ores:copper_ingot",
-        2
-      ],
-      "inputs": [
-        [
-          "deepvein_ores:raw_copper",
-          2
-        ],
-        [
-          "COAL",
-          1
-        ]
-      ]
+      "output": ["deepvein_ores:brass_ingot", 4],
+      "inputs": [["COPPER_INGOT", 2], ["deepvein_ores:zinc_ingot", 2]]
     },
     {
-      "output": [
-        "deepvein_ores:tin_ingot",
-        2
-      ],
-      "inputs": [
-        [
-          "deepvein_ores:raw_tin",
-          2
-        ],
-        [
-          "COAL",
-          1
-        ]
-      ]
+      "output": ["deepvein_ores:zinc_block", 1],
+      "pattern": ["XXX", "XXX", "XXX"],
+      "key": { "X": "deepvein_ores:zinc_ingot" }
     },
     {
-      "output": [
-        "deepvein_ores:zinc_ingot",
-        2
-      ],
-      "inputs": [
-        [
-          "deepvein_ores:raw_zinc",
-          2
-        ],
-        [
-          "COAL",
-          1
-        ]
-      ]
+      "output": ["deepvein_ores:zinc_ingot", 9],
+      "inputs": [["deepvein_ores:zinc_block", 1]]
     },
     {
-      "output": [
-        "deepvein_ores:silver_ingot",
-        2
-      ],
-      "inputs": [
-        [
-          "deepvein_ores:raw_silver",
-          2
-        ],
-        [
-          "COAL",
-          1
-        ]
-      ]
+      "output": ["deepvein_ores:brass_block", 1],
+      "pattern": ["XXX", "XXX", "XXX"],
+      "key": { "X": "deepvein_ores:brass_ingot" }
     },
     {
-      "output": [
-        "deepvein_ores:bronze_ingot",
-        4
-      ],
-      "inputs": [
-        [
-          "deepvein_ores:copper_ingot",
-          3
-        ],
-        [
-          "deepvein_ores:tin_ingot",
-          1
-        ]
-      ]
-    },
-    {
-      "output": [
-        "deepvein_ores:brass_ingot",
-        4
-      ],
-      "inputs": [
-        [
-          "deepvein_ores:copper_ingot",
-          2
-        ],
-        [
-          "deepvein_ores:zinc_ingot",
-          2
-        ]
-      ]
-    },
-    {
-      "output": [
-        "deepvein_ores:copper_block",
-        1
-      ],
-      "inputs": [
-        [
-          "deepvein_ores:copper_ingot",
-          9
-        ]
-      ]
-    },
-    {
-      "output": [
-        "deepvein_ores:copper_ingot",
-        9
-      ],
-      "inputs": [
-        [
-          "deepvein_ores:copper_block",
-          1
-        ]
-      ]
-    },
-    {
-      "output": [
-        "deepvein_ores:tin_block",
-        1
-      ],
-      "inputs": [
-        [
-          "deepvein_ores:tin_ingot",
-          9
-        ]
-      ]
-    },
-    {
-      "output": [
-        "deepvein_ores:tin_ingot",
-        9
-      ],
-      "inputs": [
-        [
-          "deepvein_ores:tin_block",
-          1
-        ]
-      ]
-    },
-    {
-      "output": [
-        "deepvein_ores:zinc_block",
-        1
-      ],
-      "inputs": [
-        [
-          "deepvein_ores:zinc_ingot",
-          9
-        ]
-      ]
-    },
-    {
-      "output": [
-        "deepvein_ores:zinc_ingot",
-        9
-      ],
-      "inputs": [
-        [
-          "deepvein_ores:zinc_block",
-          1
-        ]
-      ]
-    },
-    {
-      "output": [
-        "deepvein_ores:silver_block",
-        1
-      ],
-      "inputs": [
-        [
-          "deepvein_ores:silver_ingot",
-          9
-        ]
-      ]
-    },
-    {
-      "output": [
-        "deepvein_ores:silver_ingot",
-        9
-      ],
-      "inputs": [
-        [
-          "deepvein_ores:silver_block",
-          1
-        ]
-      ]
-    },
-    {
-      "output": [
-        "deepvein_ores:bronze_block",
-        1
-      ],
-      "inputs": [
-        [
-          "deepvein_ores:bronze_ingot",
-          9
-        ]
-      ]
-    },
-    {
-      "output": [
-        "deepvein_ores:bronze_ingot",
-        9
-      ],
-      "inputs": [
-        [
-          "deepvein_ores:bronze_block",
-          1
-        ]
-      ]
-    },
-    {
-      "output": [
-        "deepvein_ores:brass_block",
-        1
-      ],
-      "inputs": [
-        [
-          "deepvein_ores:brass_ingot",
-          9
-        ]
-      ]
-    },
-    {
-      "output": [
-        "deepvein_ores:brass_ingot",
-        9
-      ],
-      "inputs": [
-        [
-          "deepvein_ores:brass_block",
-          1
-        ]
-      ]
+      "output": ["deepvein_ores:brass_ingot", 9],
+      "inputs": [["deepvein_ores:brass_block", 1]]
     }
+  ],
+  "smelting": [
+    { "input": "deepvein_ores:raw_zinc", "output": "deepvein_ores:zinc_ingot" }
   ],
   "ores": [
     {
-      "block": "deepvein_ores:copper_ore",
-      "veinsPerChunk": 9,
-      "minY": 24,
-      "maxY": 90,
-      "size": 6
-    },
-    {
-      "block": "deepvein_ores:tin_ore",
-      "veinsPerChunk": 7,
-      "minY": 12,
-      "maxY": 64,
-      "size": 5
-    },
-    {
       "block": "deepvein_ores:zinc_ore",
-      "veinsPerChunk": 6,
-      "minY": 12,
-      "maxY": 56,
+      "veinsPerChunk": 8,
+      "minY": 115,
+      "maxY": 195,
       "size": 5
     },
     {
-      "block": "deepvein_ores:silver_ore",
+      "block": "deepvein_ores:deep_zinc_ore",
       "veinsPerChunk": 3,
-      "minY": 4,
-      "maxY": 32,
+      "minY": 12,
+      "maxY": 44,
       "size": 4
     }
-  ]
+  ],
+  "achievements": {
+    "brass_tacks": { "name": "Brass Tacks", "hint": "Craft a Brass Ingot." }
+  }
 }

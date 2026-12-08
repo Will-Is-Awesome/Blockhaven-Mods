@@ -18,12 +18,12 @@ const defs = [];
 const def = (mod, name, fn) => defs.push({ mod, name, fn });
 
 // ===== Deepvein Ores =====
-const METALS = { copper: PAL.copper, tin: PAL.tin, zinc: PAL.zinc, silver: PAL.silver };
-for (const [m, pal] of Object.entries(METALS)) {
-  def('deepvein_ores', `${m}_ore`, (t) => metalOre(t, pal, { n: m === 'silver' ? 4 : 5 }));
-  def('deepvein_ores', `raw_${m}`, (t) => lump(t, PAL.stone, { flecks: pal, r: 8.5 }));
-}
-for (const [m, pal] of Object.entries({ ...METALS, bronze: PAL.bronze, brass: PAL.brass })) {
+// Zinc only (the game has copper, tin, silver and bronze); the deep form sits in Deepstone.
+const DEEPSTONE = [[44, 46, 54], [58, 60, 70], [72, 74, 84], [88, 90, 100], [104, 106, 116]];
+def('deepvein_ores', 'zinc_ore', (t) => metalOre(t, PAL.zinc, { n: 5 }));
+def('deepvein_ores', 'deep_zinc_ore', (t) => metalOre(t, PAL.zinc, { n: 5, base: DEEPSTONE }));
+def('deepvein_ores', 'raw_zinc', (t) => lump(t, PAL.stone, { flecks: PAL.zinc, r: 8.5 }));
+for (const [m, pal] of Object.entries({ zinc: PAL.zinc, brass: PAL.brass })) {
   def('deepvein_ores', `${m}_ingot`, (t) => ingot(t, pal));
   def('deepvein_ores', `${m}_block`, (t) => metalBlock(t, pal));
 }
@@ -397,15 +397,16 @@ def('compact_blocks', 'double_compressed_cobble', (t) => compressed(t, cobbleBas
 def('compact_blocks', 'compressed_dirt', (t) => compressed(t, (u) => soil(u), 1));
 def('compact_blocks', 'compressed_sand', (t) => compressed(t, (u) => grainy(u, PAL.sand), 1));
 def('compact_blocks', 'compressed_gravel', (t) => compressed(t, (u) => cobble(u, [[78, 74, 70], [98, 93, 88], [118, 112, 105], [138, 131, 122], [156, 149, 140]], { stones: 28 }), 1));
-def('compact_blocks', 'coal_block', (t) => {
-  const s = t.seed;
-  t.each((x, y, px, py) => {
-    const e = Math.min(x, y, N - 1 - x, N - 1 - y);
-    const f = fbm(px, py, 4, 3, s) * 0.5 + t.rnd() * 0.3 + (e < 2 ? -0.2 : 0) + (vnoiseFacet(px, py, s) ? 0.35 : 0);
-    t.set(x, y, t.grain(ramp(PAL.coal, f), 3));
-  });
-});
-function vnoiseFacet(px, py, s) { return fbm(px, py, 16, 1, s + 9) > 0.78; }
+// The 2.5 materials with no storage form of their own.
+const SLATE_COBBLE = [[60, 64, 70], [76, 80, 88], [92, 96, 104], [108, 112, 120], [124, 128, 136]];
+const DEEP_COBBLE = [[40, 42, 50], [54, 56, 66], [68, 70, 80], [84, 86, 96], [100, 102, 112]];
+const RED_SAND = [[150, 78, 38], [170, 94, 48], [188, 110, 60], [204, 128, 76], [218, 148, 96]];
+const BLACK_SAND = [[26, 26, 30], [38, 38, 43], [52, 52, 58], [68, 68, 74], [86, 86, 92]];
+const DARK_MORTAR = [[30, 31, 36], [40, 41, 46], [50, 51, 56]];
+def('compact_blocks', 'compressed_cobbled_slate', (t) => compressed(t, (u) => cobble(u, SLATE_COBBLE, { mortar: DARK_MORTAR, stones: 14 }), 1));
+def('compact_blocks', 'compressed_cobbled_deepstone', (t) => compressed(t, (u) => cobble(u, DEEP_COBBLE, { mortar: DARK_MORTAR, stones: 9 }), 1));
+def('compact_blocks', 'compressed_red_sand', (t) => compressed(t, (u) => grainy(u, RED_SAND), 1));
+def('compact_blocks', 'compressed_black_sand', (t) => compressed(t, (u) => grainy(u, BLACK_SAND), 1));
 
 // ===== Survivalist's Kit =====
 def('survivalist_kit', 'bandage', (t) => t.shape((px, py) => {

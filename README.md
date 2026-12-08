@@ -14,7 +14,7 @@ Players can install any of them straight from the launcher (0.3.0+): open **Brow
 
 | Mod | What it adds | Needs |
 | --- | --- | --- |
-| **Deepvein Ores** (`deepvein_ores`) | Copper, tin, zinc and silver ores; ingots; bronze and brass alloys; metal storage blocks | — |
+| **Deepvein Ores** (`deepvein_ores`) | Zinc ore and deep zinc ore, zinc ingots, brass from the game's copper and zinc, blocks of zinc and brass | game 2.5 |
 | **Forgewright Arsenal** (`forgewright`) | Copper and bronze tool sets and a silver sword, between stone and skyglass | Deepvein Ores |
 | **Hearthside Kitchen** (`hearthside_kitchen`) | Wild wheat, tomatoes and berry bushes. Plant them, let them grow, and cook bread, soup, stew, salad and tarts | Game 2.3 |
 | **Mason's Palette** (`masons_palette`) | Marble, slate, basalt and limestone underground, with polished and brick forms; stone bricks, mossy cobblestone, chiseled stone and sandstone | — |
@@ -24,7 +24,7 @@ Players can install any of them straight from the launcher (0.3.0+): open **Brow
 | **Runic Arcana** (`runic_arcana`) | Lumina crystals and an altar that turns gloom essence into lumina. Wands of blinking, growth and light; runes of mending and daybreak | Game 2.3 |
 | **Wayfarer Stones** (`wayfarer_stones`) | Waystones to travel between, and return scrolls | Game 2.3 |
 | **Brassworks Engineering** (`brassworks`) | A cobblestone generator, a coal-fired drill rig and a crop harvester | Deepvein Ores, game 2.3 |
-| **Compact Blocks** (`compact_blocks`) | Compressed cobblestone (single and double), dirt, sand, gravel; blocks of coal | — |
+| **Compact Blocks** (`compact_blocks`) | Compressed cobblestone (single and double), dirt, sand, gravel, cobbled slate, cobbled deepstone, red sand and black sand | game 2.5 |
 | **Feller & Vein** (`feller_and_vein`) | Chop down whole trees with an axe; sneak with a pickaxe to mine a whole ore vein | Game 2.3 |
 | **Cartographer** (`cartographer_hud`) | A live minimap with coordinates, biome and time. **M** changes its size or hides it | Game 2.3 |
 | **Survivalist's Kit** (`survivalist_kit`) | Bandages, medkits, trail rations, a bedroll, and campfires that cook meat and heal you | Game 2.3 |
