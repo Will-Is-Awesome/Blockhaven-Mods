@@ -2,19 +2,15 @@
   "schemaVersion": 1,
   "id": "lumen_lanterns",
   "name": "Lumen & Lantern",
-  "version": "1.0.0",
-  "description": "Copper and silver lanterns, paper lanterns, sea lamps, and glowcap mushrooms that light up caves.",
+  "version": "2.0.0",
+  "description": "Gold and iron lanterns in the game's lantern shape, paper lanterns in four flower colours, and sea lamps.",
   "authors": [
     "Haven Unbound contributors"
   ],
   "license": "MIT",
-  "gameVersions": ">=2.3.0",
-  "modApi": "^1.1.0",
-  "dependencies": {
-    "deepvein_ores": "^1.0.0"
-  },
+  "gameVersions": ">=2.5.0-snapshot.7",
+  "modApi": "^1.3.0",
   "entrypoints": {
-    "content": "content.json",
-    "main": "main.js"
+    "content": "content.json"
   }
 }

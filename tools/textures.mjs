@@ -220,7 +220,11 @@ def('timberwright', 'lattice', (t) => {
 });
 
 // ===== Lumen & Lantern =====
+// Gold and iron lanterns (the game has copper and silver ones), paper lanterns dyed with the game's
+// flowers, and the sea lamp; the game has the glowshroom.
 const GLOW = [[176, 108, 44], [214, 150, 66], [238, 192, 104], [250, 222, 156], [255, 242, 204]];
+const GOLD = [[110, 76, 14], [164, 120, 24], [206, 162, 40], [234, 200, 76], [250, 232, 150]];
+const IRON = [[58, 60, 64], [86, 88, 92], [116, 118, 122], [146, 148, 150], [178, 180, 182]];
 const lantern = (t, frame, glow = GLOW) => {
   t.each((x, y, px, py) => {
     const e = Math.min(x, y, N - 1 - x, N - 1 - y);
@@ -230,19 +234,22 @@ const lantern = (t, frame, glow = GLOW) => {
     t.set(x, y, t.grain(ramp(glow, 0.2 + g * 0.75 + (fbm(px, py, 4, 2, t.seed) - 0.5) * 0.2), 3));
   });
 };
-def('lumen_lanterns', 'copper_lantern', (t) => lantern(t, PAL.copper));
-def('lumen_lanterns', 'silver_lantern', (t) => lantern(t, PAL.silver, [[150, 180, 200], [190, 214, 228], [218, 234, 242], [236, 246, 250], [252, 254, 255]]));
-def('lumen_lanterns', 'paper_lantern', (t) => {
-  const RED = [[120, 30, 26], [168, 52, 38], [206, 86, 56], [232, 132, 90], [246, 186, 140]];
+def('lumen_lanterns', 'gold_lantern', (t) => lantern(t, GOLD));
+def('lumen_lanterns', 'iron_lantern', (t) => lantern(t, IRON, [[190, 120, 60], [226, 162, 84], [244, 204, 126], [252, 230, 176], [255, 246, 218]]));
+const paperLantern = (t, paper) => {
   t.each((x, y, px, py) => {
     const e = Math.min(y, N - 1 - y);
     if (e < 3) { t.set(x, y, t.grain(ramp(PAL.wood, 0.25), 4)); return; }
     const g = 1 - Math.abs(px - 16) / 18;
     let f = 0.35 + g * 0.5 + (fbm(px, py, 8, 2, t.seed, 2) - 0.5) * 0.15;
     if (y % 6 === 0) f -= 0.2;
-    t.set(x, y, t.grain(ramp(RED, f), 3));
+    t.set(x, y, t.grain(ramp(paper, f), 3));
   });
-});
+};
+def('lumen_lanterns', 'paper_lantern', (t) => paperLantern(t, [[120, 30, 26], [168, 52, 38], [206, 86, 56], [232, 132, 90], [246, 186, 140]]));
+def('lumen_lanterns', 'yellow_paper_lantern', (t) => paperLantern(t, [[132, 96, 18], [188, 144, 30], [226, 190, 52], [244, 218, 104], [252, 238, 170]]));
+def('lumen_lanterns', 'blue_paper_lantern', (t) => paperLantern(t, [[24, 38, 104], [40, 64, 156], [70, 100, 196], [116, 146, 224], [176, 196, 242]]));
+def('lumen_lanterns', 'violet_paper_lantern', (t) => paperLantern(t, [[62, 24, 96], [96, 44, 142], [132, 76, 182], [170, 120, 214], [210, 176, 238]]));
 def('lumen_lanterns', 'sea_lamp', (t) => {
   t.each((x, y, px, py) => {
     const dx = Math.abs(px - 16), dy = Math.abs(py - 16);
@@ -251,17 +258,6 @@ def('lumen_lanterns', 'sea_lamp', (t) => {
     if (x % 8 === 0 || y % 8 === 0) f -= 0.25;
     t.set(x, y, t.grain(ramp(PAL.sky, f), 3));
   });
-});
-def('lumen_lanterns', 'glowcap', (t) => {
-  const CAP = [[40, 84, 92], [60, 130, 132], [96, 186, 176], [160, 230, 210], [220, 252, 238]];
-  for (const [cx, base, h, r] of [[11, 31, 12, 5], [21, 31, 8, 4], [16, 31, 17, 6]]) {
-    for (let y = base; y > base - h; y--) for (let x = cx - 1; x <= cx; x++) t.put(x, y, t.grain(ramp(PAL.bone, 0.6 - (x - cx) * 0.2), 4));
-    const top = base - h;
-    for (let y = -r; y <= 1; y++) for (let x = -r - 1; x <= r + 1; x++) {
-      if ((x / (r + 1)) ** 2 + (y / r) ** 2 > 1) continue;
-      t.put(cx + x, top + y, t.grain(ramp(CAP, 0.35 - y * 0.08 + (t.rnd() < 0.12 ? 0.4 : 0)), 4));
-    }
-  }
 });
 
 // ===== Verdant Wilds =====

@@ -56,3 +56,27 @@ it, and what a later API version could add.
 - **API 1.3:** an item has `food` and `saturation` but no `returns`; a mod food is used up whole.
 - **Workaround (hearthside_kitchen):** the dishes need no Bowl in their recipes, so none is lost.
 - **Could add:** an item field `returns: "<name>"`, the item left in the slot when one is eaten.
+
+## Smelting: a mod cannot read the game's smelting list
+
+- **Wanted:** a campfire that cooks every raw food the game's furnace cooks, including any a later
+  game version adds (survivalist_kit).
+- **API 1.3:** `api.recipes.addSmelting` adds rows, but nothing reads the smelting table back
+  (neither the game's rows nor other mods'); `api.items.info` has `food` but says nothing of what
+  an item smelts into.
+- **Workaround (survivalist_kit):** `main.js` keeps `COOKING`, a copy of game 2.5's raw → cooked
+  foods (Raw Venison → Roast Venison, Potato → Baked Potato, Carrot → Roasted Carrot). A raw food a
+  later game adds is not cooked until the table is updated; the game test compares the table with
+  the game's smelting list.
+- **Could add:** `api.recipes.smeltResult(item)` returning `[id, count]` or `null` (the game has
+  `smeltResult` in `src/recipes.js`).
+
+## Smelting: no mod furnace or cooking block
+
+- **Wanted:** a campfire that cooks like a furnace (survivalist_kit).
+- **API 1.3:** smelting rows and fuels only work in the game's Furnace; a mod block cannot be made
+  a furnace, have slots, or burn fuel.
+- **Workaround (survivalist_kit):** right-clicking a campfire with a raw food of `COOKING` cooks up
+  to 8 at once in the `useItem` event (no fuel, no wait), as the 1.0 mod did for meat.
+- **Could add:** a block field `furnace: true` (or `station: "<kind>"` with smelting rows naming
+  the station) giving the block the Furnace's screen and timing.

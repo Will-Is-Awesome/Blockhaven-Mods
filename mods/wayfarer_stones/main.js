@@ -3,9 +3,11 @@
 // Placing a waystone names it after its biome. Right-click one to travel to the
 // selected destination; sneak + right-click to choose the next destination.
 // A return scroll takes you back to the last waystone you used or arrived at.
+// Travelling from one waystone to another earns Far Wanderer.
 export default function init(api) {
   const STONE = api.id('wayfarer_stones:waystone'), SCROLL = api.id('wayfarer_stones:return_scroll');
-  const pretty = (b) => b.split('_').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
+  // The game's own name for the biome (api.biomes.info), its key made readable if it has none.
+  const pretty = (b) => api.biomes.info(b)?.name ?? b.split('_').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
   const key = (s) => `${s.x},${s.y},${s.z}`;
   const load = () => api.storage.get('stones', []);
   const store = (list) => api.storage.set('stones', list);
@@ -58,6 +60,7 @@ export default function init(api) {
       here.target = key(others[i]);
       store(list);
       travel(others[i]);
+      if (!api.achievements.has('far_wanderer')) api.achievements.grant('far_wanderer');
       return;
     }
     if (e.item === SCROLL) {

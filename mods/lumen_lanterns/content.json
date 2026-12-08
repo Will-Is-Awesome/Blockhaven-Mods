@@ -1,134 +1,20 @@
 {
   "blocks": {
-    "copper_lantern": {
-      "name": "Copper Lantern",
-      "texture": "textures/copper_lantern.png",
-      "light": 15,
-      "hardness": 1.5,
-      "tool": "pickaxe",
-      "sound": "glass"
-    },
-    "silver_lantern": {
-      "name": "Silver Lantern",
-      "texture": "textures/silver_lantern.png",
-      "light": 15,
-      "hardness": 1.5,
-      "tool": "pickaxe",
-      "sound": "glass"
-    },
-    "paper_lantern": {
-      "name": "Paper Lantern",
-      "texture": "textures/paper_lantern.png",
-      "light": 12,
-      "hardness": 0.5,
-      "sound": "wood"
-    },
-    "sea_lamp": {
-      "name": "Sea Lamp",
-      "texture": "textures/sea_lamp.png",
-      "light": 15,
-      "hardness": 0.8,
-      "sound": "glass"
-    },
-    "glowcap": {
-      "name": "Glowcap",
-      "texture": "textures/glowcap.png",
-      "shape": "cross",
-      "light": 8
-    }
+    "gold_lantern": { "name": "Gold Lantern", "texture": "textures/gold_lantern.png", "light": 15, "transparent": true, "hardness": 1.5, "tool": "pickaxe", "sound": "glass" },
+    "iron_lantern": { "name": "Iron Lantern", "texture": "textures/iron_lantern.png", "light": 14, "transparent": true, "hardness": 1.5, "tool": "pickaxe", "sound": "glass" },
+    "paper_lantern": { "name": "Paper Lantern", "texture": "textures/paper_lantern.png", "light": 12, "hardness": 0.5, "sound": "wood" },
+    "yellow_paper_lantern": { "name": "Yellow Paper Lantern", "texture": "textures/yellow_paper_lantern.png", "light": 12, "hardness": 0.5, "sound": "wood" },
+    "blue_paper_lantern": { "name": "Blue Paper Lantern", "texture": "textures/blue_paper_lantern.png", "light": 12, "hardness": 0.5, "sound": "wood" },
+    "violet_paper_lantern": { "name": "Violet Paper Lantern", "texture": "textures/violet_paper_lantern.png", "light": 12, "hardness": 0.5, "sound": "wood" },
+    "sea_lamp": { "name": "Sea Lamp", "texture": "textures/sea_lamp.png", "light": 15, "hardness": 0.8, "sound": "glass" }
   },
   "recipes": [
-    {
-      "output": [
-        "lumen_lanterns:copper_lantern",
-        2
-      ],
-      "inputs": [
-        [
-          "deepvein_ores:copper_ingot",
-          2
-        ],
-        [
-          "TORCH",
-          2
-        ],
-        [
-          "GLASS",
-          1
-        ]
-      ]
-    },
-    {
-      "output": [
-        "lumen_lanterns:silver_lantern",
-        2
-      ],
-      "inputs": [
-        [
-          "deepvein_ores:silver_ingot",
-          2
-        ],
-        [
-          "SHARD",
-          1
-        ],
-        [
-          "GLASS",
-          1
-        ]
-      ]
-    },
-    {
-      "output": [
-        "lumen_lanterns:paper_lantern",
-        2
-      ],
-      "inputs": [
-        [
-          "STICK",
-          2
-        ],
-        [
-          "TORCH",
-          1
-        ],
-        [
-          "FLOWER_RED",
-          1
-        ]
-      ]
-    },
-    {
-      "output": [
-        "lumen_lanterns:sea_lamp",
-        2
-      ],
-      "inputs": [
-        [
-          "SHARD",
-          2
-        ],
-        [
-          "GLASS",
-          2
-        ]
-      ]
-    },
-    {
-      "output": [
-        "TORCH",
-        4
-      ],
-      "inputs": [
-        [
-          "lumen_lanterns:glowcap",
-          1
-        ],
-        [
-          "STICK",
-          1
-        ]
-      ]
-    }
+    { "output": ["lumen_lanterns:gold_lantern", 1], "pattern": [" X ", "XTX", " X "], "key": { "X": "GOLD_INGOT", "T": "TORCH" } },
+    { "output": ["lumen_lanterns:iron_lantern", 1], "pattern": [" X ", "XTX", " X "], "key": { "X": "IRON_INGOT", "T": "TORCH" } },
+    { "output": ["lumen_lanterns:paper_lantern", 2], "inputs": [["STICK", 2], ["TORCH", 1], ["FLOWER_RED", 1]] },
+    { "output": ["lumen_lanterns:yellow_paper_lantern", 2], "inputs": [["STICK", 2], ["TORCH", 1], ["FLOWER_YELLOW", 1]] },
+    { "output": ["lumen_lanterns:blue_paper_lantern", 2], "inputs": [["STICK", 2], ["TORCH", 1], ["FLOWER_BLUE", 1]] },
+    { "output": ["lumen_lanterns:violet_paper_lantern", 2], "inputs": [["STICK", 2], ["TORCH", 1], ["FLOWER_VIOLET", 1]] },
+    { "output": ["lumen_lanterns:sea_lamp", 2], "inputs": [["SHARD", 2], ["GLASS", 2]] }
   ]
 }
