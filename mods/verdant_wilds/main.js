@@ -35,17 +35,17 @@ export default function init(api) {
     return -1;
   };
 
-  // Two drifts per chunk, each 70% likely: a kind picked from the biome at the drift's centre,
+  // Two drifts per chunk, each 70% likely (every roll is seeded by the chunk's coordinates): a kind picked from the biome at the drift's centre,
   // then 14 tries around it, each landing only where that kind's biome and ground are.
   api.events.on('chunkGenerated', (c) => {
     for (let p = 0; p < 2; p++) {
-      if (c.random(p, 0, 0, 41) > 0.7) continue;
-      const cx = c.x0 + 2 + Math.floor(c.random(p, 1, 0, 42) * 12), cz = c.z0 + 2 + Math.floor(c.random(p, 2, 0, 43) * 12);
+      if (c.random(c.cx, p, c.cz, 41) > 0.7) continue;
+      const cx = c.x0 + 2 + Math.floor(c.random(c.cx, p, c.cz, 42) * 12), cz = c.z0 + 2 + Math.floor(c.random(c.cx, p, c.cz, 43) * 12);
       const here = byBiome.get(c.biome(cx, cz));
       if (!here) continue;
-      const kind = here[Math.floor(c.random(p, 3, 0, 44) * here.length)];
+      const kind = here[Math.floor(c.random(c.cx, p, c.cz, 44) * here.length)];
       for (let i = 0; i < 14; i++) {
-        const x = cx + Math.round((c.random(p, i, 1, 45) - 0.5) * 7), z = cz + Math.round((c.random(p, i, 2, 46) - 0.5) * 7);
+        const x = cx + Math.round((c.random(c.cx * 16 + i, p, c.cz, 45) - 0.5) * 7), z = cz + Math.round((c.random(c.cx * 16 + i, p, c.cz, 46) - 0.5) * 7);
         if (!kind.biomes.has(c.biome(x, z))) continue;
         const y = spot(c, kind, x, z);
         if (y > 0) c.setBlock(x, y + 1, z, kind.id);
