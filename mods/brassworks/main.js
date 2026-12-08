@@ -2,7 +2,8 @@
 //
 //   Cobblestone Generator - makes one cobblestone every 3 seconds.
 //   Drill Rig             - burns coal or charcoal (16 blocks each; a coal block 144) to mine the
-//                           shaft below it, down to the bottom of the world.
+//                           shaft below it, down to the bottom of the world (it stops at water,
+//                           unbreakable blocks and other Brassworks machines).
 //   Crop Harvester        - harvests ripe crops within 4 blocks (the game's and any mod's api.crops
 //                           crops) and replants them; unripe crops are left alone.
 //
@@ -67,10 +68,9 @@ export default function init(api) {
   let machines = null;
   let dirty = false;
 
-  // Buffers are kept by block/item name (ids are only stable within one installation); a 1.0 world's
-  // buffers are keyed by number.
+  // Buffers are kept by block/item name (ids are only stable within one installation).
   const name = (id) => api.world.nameOf(id);
-  const idOf = (n) => { if (/^\d+$/.test(n)) return +n; try { return api.id(n); } catch { return null; } };
+  const idOf = (n) => { try { return api.id(n); } catch { return null; } };
   const key = (x, y, z) => `${x},${y},${z}`;
   const held = (m) => Object.values(m.buf).reduce((a, n) => a + n, 0);
   const add = (m, id, n) => {
@@ -111,7 +111,8 @@ export default function init(api) {
 
   // The 1.0 rules: the drill mines the column below it; it goes through air and plants (cross
   // blocks) for free, and stops for good at the bottom of the world (below y 1), at water, and at a
-  // block nothing can break (hardness below 0: bedrock, lava and other fluids).
+  // block nothing can break (hardness below 0: bedrock, lava and other fluids). New in 2.0: it also
+  // stops at another Brassworks machine.
   function stepDrill(m, x, y, z) {
     if (m.done || m.fuel <= 0) return;
     // Skip through air without using fuel, up to a few blocks per step.
@@ -119,7 +120,8 @@ export default function init(api) {
       const ty = y - 1 - m.depth;
       const b = ty >= 1 ? api.world.getBlock(x, ty, z) : -1;
       const info = b > 0 ? api.blocks.info(b) : null;
-      if (b === -1 || b === WATER || (info && info.hardness < 0)) { m.done = true; dirty = true; return; }
+      // Another Brassworks machine stops it too: breaking one would lose what it holds.
+      if (b === -1 || b === WATER || (info && info.hardness < 0) || TYPES.has(b)) { m.done = true; dirty = true; return; }
       m.depth++; dirty = true;
       if (b === 0 || (info && info.shape === 'cross')) { if (b) api.world.breakBlock(x, ty, z, { drops: false }); continue; }
       const drops = keeps(b) ? api.blocks.drops(b) : [];

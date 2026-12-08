@@ -11,7 +11,7 @@
  * last stage. The pumpkin's last vine stage grows into a Pumpkin block, as in the game.
  */
 export const GAME_CROPS = { WHEAT_CROP: 3, CARROT_CROP: 3, POTATO_CROP: 3, TOMATO_CROP: 3, FLAX_CROP: 3, PUMPKIN_VINE: 2 };
-const GROWS_INTO = { PUMPKIN_VINE: 'PUMPKIN' };
+export const GROWS_INTO = { PUMPKIN_VINE: 'PUMPKIN' };
 /** Verdant Wilds 2.0 flowers the wand plants on grass when that mod is loaded. */
 export const VERDANT_FLOWERS = ['lavender', 'bluebell', 'marigold', 'snowdrop', 'heather', 'marsh_iris', 'fire_lily'];
 
