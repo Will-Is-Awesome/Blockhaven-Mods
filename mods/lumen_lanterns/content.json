@@ -15,6 +15,6 @@
     { "output": ["lumen_lanterns:yellow_paper_lantern", 2], "inputs": [["STICK", 2], ["TORCH", 1], ["FLOWER_YELLOW", 1]] },
     { "output": ["lumen_lanterns:blue_paper_lantern", 2], "inputs": [["STICK", 2], ["TORCH", 1], ["FLOWER_BLUE", 1]] },
     { "output": ["lumen_lanterns:violet_paper_lantern", 2], "inputs": [["STICK", 2], ["TORCH", 1], ["FLOWER_VIOLET", 1]] },
-    { "output": ["lumen_lanterns:sea_lamp", 2], "inputs": [["SHARD", 2], ["GLASS", 2]] }
+    { "output": ["lumen_lanterns:sea_lamp", 2], "inputs": [["TIN_INGOT", 1], ["TORCH", 1], ["GLASS", 2]] }
   ]
 }

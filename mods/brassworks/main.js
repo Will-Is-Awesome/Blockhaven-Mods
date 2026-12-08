@@ -112,7 +112,10 @@ export default function init(api) {
   // The 1.0 rules: the drill mines the column below it; it goes through air and plants (cross
   // blocks) for free, and stops for good at the bottom of the world (below y 1), at water, and at a
   // block nothing can break (hardness below 0: bedrock, lava and other fluids). New in 2.0: it also
-  // stops at another Brassworks machine.
+  // stops at any block of a mod that is not an ore (key not ending in _ore): another Brassworks
+  // machine, a waystone, an altar. api.world.breakBlock sends no blockBroken, so breaking such a
+  // block would lose what its mod keeps for it (a machine's contents, a waystone's entry).
+  const modBlockStops = (info) => !!info && typeof info.key === 'string' && info.key.includes(':') && !info.key.endsWith('_ore');
   function stepDrill(m, x, y, z) {
     if (m.done || m.fuel <= 0) return;
     // Skip through air without using fuel, up to a few blocks per step.
@@ -120,8 +123,7 @@ export default function init(api) {
       const ty = y - 1 - m.depth;
       const b = ty >= 1 ? api.world.getBlock(x, ty, z) : -1;
       const info = b > 0 ? api.blocks.info(b) : null;
-      // Another Brassworks machine stops it too: breaking one would lose what it holds.
-      if (b === -1 || b === WATER || (info && info.hardness < 0) || TYPES.has(b)) { m.done = true; dirty = true; return; }
+      if (b === -1 || b === WATER || (info && info.hardness < 0) || TYPES.has(b) || modBlockStops(info)) { m.done = true; dirty = true; return; }
       m.depth++; dirty = true;
       if (b === 0 || (info && info.shape === 'cross')) { if (b) api.world.breakBlock(x, ty, z, { drops: false }); continue; }
       const drops = keeps(b) ? api.blocks.drops(b) : [];

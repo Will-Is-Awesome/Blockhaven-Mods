@@ -54,7 +54,9 @@ installation, so a 2.4 installation keeps 1.0.0 and a 2.5 installation gets 2.0.
   Deepstone (y 12 to 44); both need a copper pickaxe. Smelt raw zinc into zinc ingots. Brass is 2 of
   the game's copper ingots and 2 zinc ingots, which makes 4. Brass makes Forgewright's brass gear and
   Brassworks' gears; silver gear, the builder's wand and the architect's wand use the game's own
-  silver and bronze ingots.
+  silver, bronze and copper ingots. Lift blocks, waystones, return scrolls, sea lamps and the
+  builder's wand are made from copper, tin or bronze, so they can be made before iron; only the
+  architect's wand and the wand of blinking need skyglass shards.
 - **Farming and food.** Find wild berry bushes in the forests. Plant berries on farmland: the bush
   grows in three stages, and breaking a ripe one gives berries. Flour comes from the game's wheat,
   and the dishes use the game's crops.
@@ -66,8 +68,9 @@ installation, so a 2.4 installation keeps 1.0.0 and a 2.5 installation gets 2.0.
 - **Machines.** Right-click a machine to collect what it made, or sneak + right-click to see its
   status. Fuel the drill rig by right-clicking it with coal or charcoal (16 blocks each) or a block
   of coal (144). It mines like a stone pickaxe and stops at water, at blocks it cannot break and at
-  other Brassworks machines. The crop harvester picks ripe crops within 4 blocks, the game's and other
-  mods', and replants them; unripe crops are left alone. A machine only works while its chunk is loaded.
+  any mod block that is not an ore (other Brassworks machines, waystones, altars). The crop
+  harvester picks ripe crops within 4 blocks, the game's and other mods', and replants them; unripe
+  crops are left alone. A machine only works while its chunk is loaded.
 - **Travel.** Each waystone is named after its biome. Right-click one to travel to its destination;
   sneak + right-click to change the destination. A return scroll takes you back to the last one you used.
 

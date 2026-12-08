@@ -3,7 +3,8 @@
 // Right-click a block face with a wand: every matching block on that face's plane
 // (connected to the one you clicked, within the wand's reach) gets a copy placed
 // in front of it, using blocks from your inventory in Survival. Works at any height
-// in the world, up to its top layer.
+// in the world, up to its top layer. It places only into empty cells (never over a plant) and does
+// not copy the blocks of other Haven Unbound mods that have a use of their own (NO_COPY below).
 export default function init(api) {
   const WANDS = new Map([[api.id('builders_wand:builders_wand'), 1], [api.id('builders_wand:architects_wand'), 2]]);
 
@@ -25,6 +26,16 @@ export default function init(api) {
     return multiForm.has(id);
   };
 
+  // Blocks of other Haven Unbound mods that act when right-clicked or keep their own records of
+  // where they stand (from blockPlaced): the wand never copies them. API 1.3 cannot tell such a
+  // block (it has no "interactive" fact) and blocks set by a script send no blockPlaced, so a copy
+  // would be a dead waystone or a machine that holds nothing. The wand's click on one of them is
+  // also that block's own click (every mod hears useItem), so the wand adds nothing to it.
+  const NO_COPY = new Set([
+    'wayfarer_stones:waystone', 'survivalist_kit:campfire', 'runic_arcana:arcane_altar',
+    'brassworks:cobble_generator', 'brassworks:drill_rig', 'brassworks:crop_harvester',
+  ]);
+
   api.events.on('useItem', (e) => {
     const radius = WANDS.get(e.item);
     if (radius === undefined) return;
@@ -32,6 +43,7 @@ export default function init(api) {
     const h = e.hit;
     if (!h) return;
     const info = api.blocks.info(h.id);
+    if (info && NO_COPY.has(info.key)) { api.ui.toast(`The wand does not copy a block with its own use (${info.name})`); return; }
     if (!info || info.shape !== 'cube' || info.hardness < 0 || isMultiForm(h.id)) { api.ui.toast('The wand can only copy full blocks'); return; }
     const [nx, ny, nz] = h.normal;
     // Two axes spanning the clicked face.
@@ -49,8 +61,9 @@ export default function init(api) {
       if (api.world.getBlock(sx, sy, sz) !== h.id) continue;
       const tx = sx + nx, ty = sy + ny, tz = sz + nz;
       if (ty < 0 || ty >= api.world.height || inPlayer(tx, ty, tz)) continue;
-      const cur = api.world.getBlock(tx, ty, tz);
-      if (cur !== 0 && api.blocks.info(cur)?.shape !== 'cross') continue;
+      // Only into air: a plant (flower, grass, crop, sapling) in the cell stays, as the wand cannot
+      // tell which plants the game lets a block replace and would lose the plant's drops.
+      if (api.world.getBlock(tx, ty, tz) !== 0) continue;
       spots.push([tx, ty, tz, Math.abs(a) + Math.abs(b)]);
     }
     spots.sort((p, q) => p[3] - q[3]); // nearest first, in case blocks run out

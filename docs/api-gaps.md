@@ -19,6 +19,7 @@ covers what it does instead.
 | [Screen: no way to draw on the screen or read a key](#screen-no-way-to-draw-on-the-screen-or-read-a-key) | cartographer_hud |
 | [Blocks: no way to tell which item places a block form](#blocks-no-way-to-tell-which-item-places-a-block-form) | builders_wand |
 | [Breaking: `api.world.breakBlock` drops ignore the held tool](#breaking-apiworldbreakblock-drops-ignore-the-held-tool) | feller_and_vein |
+| [Blocks: no way to tell a block with a use of its own; script placements and breaks send no events](#blocks-no-way-to-tell-a-block-with-a-use-of-its-own-script-placements-and-breaks-send-no-events) | builders_wand, brassworks, wayfarer_stones |
 
 ## Ores: no deep form
 
@@ -166,3 +167,25 @@ covers what it does instead.
   the pickaxe could not harvest the ore. No table of the game's ore tiers is kept.
 - **Could add:** a `{ tool: 'held' }` option for `breakBlock` that drops only what the held tool
   harvests and wears it as the player's breaking does.
+
+## Blocks: no way to tell a block with a use of its own; script placements and breaks send no events
+
+- **Wanted:** a builder's wand that copies any full block and a drill rig that mines any block,
+  without making a dead copy of another mod's waystone or machine, or breaking one and losing what
+  its mod keeps for it (builders_wand, brassworks); a waystone that knows when a destination stone
+  has gone (wayfarer_stones).
+- **API 1.3:** `api.blocks.info` says nothing about whether a block acts when right-clicked or is
+  tracked by its mod. `api.world.setBlock` sends no `blockPlaced` and `api.world.breakBlock` no
+  `blockBroken`, so a block one mod's script places or breaks is never seen by the mod that owns it.
+  Every mod hears every `useItem`, and `preventDefault` only stops the game's own action: a mod
+  cannot see that another mod has already handled the click. A script cannot look at a block in a
+  chunk that is not loaded.
+- **Workaround:** builders_wand keeps a list of the Haven Unbound blocks with a use of their own
+  (waystone, campfire, arcane altar, the three Brassworks machines) and does not copy them; it also
+  places only into empty cells, as it cannot tell which plants the game lets a block replace. The
+  drill rig stops at any mod block whose key does not end in `_ore`. A waystone checks that the
+  destination stone is still there before travelling, refuses with a message and forgets it when it
+  is gone; a stone in a chunk that is not loaded is travelled to as before.
+- **Could add:** an `interactive` (or `tracked`) flag in block definitions and `api.blocks.info`;
+  an option on `setBlock` and `breakBlock` to send `blockPlaced` and `blockBroken` as the player's
+  placing and breaking do; `defaultPrevented` on the `useItem` event.

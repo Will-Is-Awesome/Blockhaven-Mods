@@ -14,7 +14,7 @@
       "output": ["wayfarer_stones:waystone", 1],
       "pattern": [" S ", "CLC", "CCC"],
       "key": {
-        "S": "SHARD",
+        "S": "BRONZE_INGOT",
         "C": "COBBLE",
         "L": ["LOG", "BIRCH_LOG", "PINE_LOG", "REDWOOD_LOG", "ACACIA_LOG", "PALM_LOG", "MANGROVE_LOG", "MAPLE_LOG"]
       }
@@ -22,7 +22,7 @@
     {
       "output": ["wayfarer_stones:return_scroll", 2],
       "inputs": [
-        ["SHARD", 1],
+        ["COPPER_INGOT", 1],
         ["STICK", 2],
         [["LEAVES", "BIRCH_LEAVES", "PINE_LEAVES", "REDWOOD_LEAVES", "ACACIA_LEAVES", "PALM_LEAVES", "MANGROVE_LEAVES", "MAPLE_LEAVES"], 2]
       ]
