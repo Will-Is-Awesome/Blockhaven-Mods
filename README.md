@@ -15,7 +15,7 @@ Players can install any of them straight from the launcher (0.3.0+): open **Brow
 | Mod | What it adds | Needs |
 | --- | --- | --- |
 | **Deepvein Ores** (`deepvein_ores`) | Zinc ore and deep zinc ore, zinc ingots, brass from the game's copper and zinc, blocks of zinc and brass | game 2.5 |
-| **Forgewright Arsenal** (`forgewright`) | Copper and bronze tool sets and a silver sword, between stone and skyglass | Deepvein Ores |
+| **Forgewright Arsenal** (`forgewright`) | Brass and silver tools (pickaxe, axe, shovel, sword, hoe) and armor (helmet, chestplate, leggings, boots) | Deepvein Ores, game 2.5 |
 | **Hearthside Kitchen** (`hearthside_kitchen`) | Wild wheat, tomatoes and berry bushes. Plant them, let them grow, and cook bread, soup, stew, salad and tarts | Game 2.3 |
 | **Mason's Palette** (`masons_palette`) | Marble, slate, basalt and limestone underground, with polished and brick forms; stone bricks, mossy cobblestone, chiseled stone and sandstone | — |
 | **Timberwright** (`timberwright`) | Birch and pine planks, parquet, shingles, crates, bookshelves and lattice | — |
@@ -55,6 +55,33 @@ The mods share a few things at runtime, and each also works on its own:
   The Runic Arcana wand of growth and the Brassworks crop harvester use it. Any other crop mod can publish the same shape.
 - **Feller & Vein** treats every block whose key ends in `_ore` as ore, so ores from other mods can be vein-mined too.
 - **Verdant Wilds** uses Mason's Palette mossy cobblestone in its boulders when that mod is installed. The wand of growth plants Verdant Wilds flowers when that mod is installed.
+
+### Forgewright Arsenal: the numbers
+
+Brass tools are tier 4 (with the game's bronze), silver tools tier 5 (with iron). Each set differs from
+the game's sets and none beats skyglass. Brass is faster than bronze but wears sooner; silver is faster
+than iron and its sword hits harder, but it wears sooner still. Recipes use the game's tool and armor
+shapes with brass ingots (Deepvein Ores) or the game's silver ingots, and sticks.
+
+| Tools | Tier | Speed | Durability | Damage (tool / sword) |
+| --- | --- | --- | --- | --- |
+| Game bronze | 4 | 6 | 320 | 4 / 6 |
+| **Brass** | 4 | 6.5 | 280 | 4 / 6 |
+| Game iron | 5 | 7 | 480 | 4 / 6 |
+| **Silver** | 5 | 7.5 | 400 | 4 / 7 |
+| Game skyglass | 6 | 8 | 900 | 5 / 7 |
+
+Swords swing at speed 1, like the game's.
+
+| Armor (points / durability) | Helmet | Chestplate | Leggings | Boots | Total points |
+| --- | --- | --- | --- | --- | --- |
+| Game bronze | 2 / 140 | 4 / 210 | 3 / 182 | 1 / 154 | 10 |
+| **Brass** | 2 / 160 | 4 / 240 | 4 / 208 | 1 / 176 | 11 |
+| Game iron | 2 / 200 | 5 / 300 | 4 / 260 | 2 / 220 | 13 |
+| **Silver** | 3 / 180 | 5 / 270 | 4 / 234 | 2 / 198 | 14 |
+| Game skyglass | 3 / 340 | 6 / 510 | 5 / 442 | 2 / 374 | 16 |
+
+Achievement **Fully Fitted**: forge all four pieces of a brass or a silver armor set in Survival.
 
 ## Building
 

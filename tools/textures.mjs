@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { Tex, N } from './paint.mjs';
 import {
   PAL, stone, soil, grainy, metalOre, crystalOre, metalBlock, bricks, polished, veined, planks, cobble, moss, compressed,
-  blades, stem, leaf, blossom, berryDots, bush, tool, wand, ingot, lump, gear, dustPile, shard, sphere, bowl, toolUV,
+  blades, stem, leaf, blossom, berryDots, bush, tool, armorPiece, wand, ingot, lump, gear, dustPile, shard, sphere, bowl, toolUV,
   hex, tones, ramp, mix3, mul3, fbm, clamp,
 } from './styles.mjs';
 
@@ -29,10 +29,11 @@ for (const [m, pal] of Object.entries({ zinc: PAL.zinc, brass: PAL.brass })) {
 }
 
 // ===== Forgewright Arsenal =====
-for (const [m, pal] of Object.entries({ copper: PAL.copper, bronze: PAL.bronze })) {
-  for (const type of ['pickaxe', 'axe', 'shovel', 'sword']) def('forgewright', `${m}_${type}`, (t) => tool(t, type, pal));
+// Brass and silver (the game has copper, bronze, iron, skyglass and emberforged gear).
+for (const [m, pal] of Object.entries({ brass: PAL.brass, silver: PAL.silver })) {
+  for (const type of ['pickaxe', 'axe', 'shovel', 'sword', 'hoe']) def('forgewright', `${m}_${type}`, (t) => tool(t, type, pal));
+  ['helmet', 'chestplate', 'leggings', 'boots'].forEach((piece, slot) => def('forgewright', `${m}_${piece}`, (t) => armorPiece(t, slot, pal)));
 }
-def('forgewright', 'silver_sword', (t) => tool(t, 'sword', PAL.silver));
 
 // ===== Hearthside Kitchen =====
 const WHEAT = [[120, 98, 44], [158, 132, 62], [190, 164, 84], [214, 192, 112], [232, 216, 150]];

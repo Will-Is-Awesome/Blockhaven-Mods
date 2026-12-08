@@ -282,6 +282,12 @@ export function tool(t, type, pal) {
       if (u > 18.5 && u < 20.5 && Math.abs(v) < 1.3) return ramp(pal, 0.25);
       return handleAt(u, v, 20);
     }
+    if (type === 'hoe') {
+      // A narrow blade set across the top of the handle on one side, its edge turned down at the tip.
+      if (u > 23.2 && u < 26.4 && v > -10 && v < 1.6) return ramp(pal, 0.42 + (u - 23.2) * 0.07 - (v < -8 ? 0.1 : 0) + t.rnd() * 0.06);
+      if (v > -10 && v < -7.6 && u > 20.5 && u <= 23.2) return ramp(pal, 0.3 + (u - 20.5) * 0.05);
+      return handleAt(u, v, 25);
+    }
     // sword
     const half = 2.0 * Math.min(1, (33 - u) / 5);
     if (u > 11 && u < 33 && Math.abs(v) < half) return ramp(pal, (Math.abs(v) < 0.5 ? 0.7 : v < 0 ? 0.6 : 0.38) + t.rnd() * 0.05);
@@ -289,6 +295,28 @@ export function tool(t, type, pal) {
     if (u >= 2.5 && u < 9 && Math.abs(v) < 1.3) return ramp(PAL.handle, Math.floor(u) % 2 ? 0.3 : 0.55);
     if (Math.hypot(u - 1.5, v) < 1.8) return ramp(pal, 0.35);
     return null;
+  });
+}
+
+// A piece of armor, seen from the front: slot 0 helmet, 1 chestplate, 2 leggings, 3 boots.
+// Riveted bands across the plates; a lighter rim along the top edge.
+const ARMOR_OUTLINES = [
+  [[7, 9], [12, 6], [20, 6], [25, 9], [26, 20], [21, 20], [21, 14], [11, 14], [11, 20], [6, 20]],
+  [[4, 6], [11, 5], [13, 8], [19, 8], [21, 5], [28, 6], [27, 14], [24, 13], [24, 27], [8, 27], [8, 13], [5, 14]],
+  [[8, 5], [24, 5], [25, 27], [18, 27], [16.5, 12], [15.5, 12], [14, 27], [7, 27]],
+  [[6, 11], [13, 11], [13, 21], [15, 26], [4, 26], [5, 21], [19, 11], [26, 11], [27, 21], [28, 26], [17, 26], [19, 21]],
+];
+export function armorPiece(t, slot, pal) {
+  const boots = slot === 3;
+  const parts = boots ? [ARMOR_OUTLINES[3].slice(0, 6), ARMOR_OUTLINES[3].slice(6)] : [ARMOR_OUTLINES[slot]];
+  const top = Math.min(...ARMOR_OUTLINES[slot].map(([, y]) => y));
+  t.shape((px, py) => {
+    if (!parts.some((pts) => inPoly(px, py, pts))) return null;
+    const depth = py - top;
+    if (depth < 1.5) return ramp(pal, 0.85);                                   // rim
+    const band = slot === 1 ? (py > 16.5 && py < 18) || (py > 22.5 && py < 24) : slot === 2 ? py > 8 && py < 9.5 : slot === 0 ? py > 10 && py < 11.5 : py > 19 && py < 20.5;
+    if (band) return ramp(pal, (Math.floor(px) % 4 === 1 ? 0.8 : 0.3));       // band with rivets
+    return ramp(pal, 0.62 - depth * 0.012 - Math.abs(px - 16) * 0.012 + t.rnd() * 0.05);
   });
 }
 

@@ -1,91 +1,127 @@
 {
   "items": {
-    "copper_pickaxe": {
-      "name": "Copper Pickaxe",
-      "texture": "textures/copper_pickaxe.png",
+    "brass_pickaxe": {
+      "name": "Brass Pickaxe",
+      "texture": "textures/brass_pickaxe.png",
       "tool": {
         "type": "pickaxe",
-        "tier": 2,
-        "speed": 4.5,
-        "durability": 190,
-        "damage": 3
+        "tier": 4,
+        "speed": 6.5,
+        "durability": 280,
+        "damage": 4
       }
     },
-    "copper_axe": {
-      "name": "Copper Axe",
-      "texture": "textures/copper_axe.png",
+    "brass_axe": {
+      "name": "Brass Axe",
+      "texture": "textures/brass_axe.png",
       "tool": {
         "type": "axe",
-        "tier": 2,
-        "speed": 4.5,
-        "durability": 190,
-        "damage": 3
+        "tier": 4,
+        "speed": 6.5,
+        "durability": 280,
+        "damage": 4
       }
     },
-    "copper_shovel": {
-      "name": "Copper Shovel",
-      "texture": "textures/copper_shovel.png",
+    "brass_shovel": {
+      "name": "Brass Shovel",
+      "texture": "textures/brass_shovel.png",
       "tool": {
         "type": "shovel",
-        "tier": 2,
-        "speed": 4.5,
-        "durability": 190,
-        "damage": 3
+        "tier": 4,
+        "speed": 6.5,
+        "durability": 280,
+        "damage": 4
       }
     },
-    "copper_sword": {
-      "name": "Copper Sword",
-      "texture": "textures/copper_sword.png",
+    "brass_sword": {
+      "name": "Brass Sword",
+      "texture": "textures/brass_sword.png",
       "tool": {
         "type": "sword",
-        "tier": 2,
+        "tier": 4,
         "speed": 1,
-        "durability": 190,
-        "damage": 5
-      }
-    },
-    "bronze_pickaxe": {
-      "name": "Bronze Pickaxe",
-      "texture": "textures/bronze_pickaxe.png",
-      "tool": {
-        "type": "pickaxe",
-        "tier": 2,
-        "speed": 6,
-        "durability": 380,
-        "damage": 3
-      }
-    },
-    "bronze_axe": {
-      "name": "Bronze Axe",
-      "texture": "textures/bronze_axe.png",
-      "tool": {
-        "type": "axe",
-        "tier": 2,
-        "speed": 6,
-        "durability": 380,
-        "damage": 3
-      }
-    },
-    "bronze_shovel": {
-      "name": "Bronze Shovel",
-      "texture": "textures/bronze_shovel.png",
-      "tool": {
-        "type": "shovel",
-        "tier": 2,
-        "speed": 6,
-        "durability": 380,
-        "damage": 3
-      }
-    },
-    "bronze_sword": {
-      "name": "Bronze Sword",
-      "texture": "textures/bronze_sword.png",
-      "tool": {
-        "type": "sword",
-        "tier": 2,
-        "speed": 1,
-        "durability": 380,
+        "durability": 280,
         "damage": 6
+      }
+    },
+    "brass_hoe": {
+      "name": "Brass Hoe",
+      "texture": "textures/brass_hoe.png",
+      "tool": {
+        "type": "hoe",
+        "tier": 4,
+        "speed": 6.5,
+        "durability": 280,
+        "damage": 4
+      }
+    },
+    "brass_helmet": {
+      "name": "Brass Helmet",
+      "texture": "textures/brass_helmet.png",
+      "armor": {
+        "slot": "helmet",
+        "points": 2,
+        "durability": 160
+      }
+    },
+    "brass_chestplate": {
+      "name": "Brass Chestplate",
+      "texture": "textures/brass_chestplate.png",
+      "armor": {
+        "slot": "chestplate",
+        "points": 4,
+        "durability": 240
+      }
+    },
+    "brass_leggings": {
+      "name": "Brass Leggings",
+      "texture": "textures/brass_leggings.png",
+      "armor": {
+        "slot": "leggings",
+        "points": 4,
+        "durability": 208
+      }
+    },
+    "brass_boots": {
+      "name": "Brass Boots",
+      "texture": "textures/brass_boots.png",
+      "armor": {
+        "slot": "boots",
+        "points": 1,
+        "durability": 176
+      }
+    },
+    "silver_pickaxe": {
+      "name": "Silver Pickaxe",
+      "texture": "textures/silver_pickaxe.png",
+      "tool": {
+        "type": "pickaxe",
+        "tier": 5,
+        "speed": 7.5,
+        "durability": 400,
+        "damage": 4
+      }
+    },
+    "silver_axe": {
+      "name": "Silver Axe",
+      "texture": "textures/silver_axe.png",
+      "tool": {
+        "type": "axe",
+        "tier": 5,
+        "speed": 7.5,
+        "durability": 400,
+        "damage": 4
+      }
+    },
+    "silver_shovel": {
+      "name": "Silver Shovel",
+      "texture": "textures/silver_shovel.png",
+      "tool": {
+        "type": "shovel",
+        "tier": 5,
+        "speed": 7.5,
+        "durability": 400,
+        "damage": 4
       }
     },
     "silver_sword": {
@@ -93,157 +129,156 @@
       "texture": "textures/silver_sword.png",
       "tool": {
         "type": "sword",
-        "tier": 2,
+        "tier": 5,
         "speed": 1,
-        "durability": 260,
+        "durability": 400,
         "damage": 7
+      }
+    },
+    "silver_hoe": {
+      "name": "Silver Hoe",
+      "texture": "textures/silver_hoe.png",
+      "tool": {
+        "type": "hoe",
+        "tier": 5,
+        "speed": 7.5,
+        "durability": 400,
+        "damage": 4
+      }
+    },
+    "silver_helmet": {
+      "name": "Silver Helmet",
+      "texture": "textures/silver_helmet.png",
+      "armor": {
+        "slot": "helmet",
+        "points": 3,
+        "durability": 180
+      }
+    },
+    "silver_chestplate": {
+      "name": "Silver Chestplate",
+      "texture": "textures/silver_chestplate.png",
+      "armor": {
+        "slot": "chestplate",
+        "points": 5,
+        "durability": 270
+      }
+    },
+    "silver_leggings": {
+      "name": "Silver Leggings",
+      "texture": "textures/silver_leggings.png",
+      "armor": {
+        "slot": "leggings",
+        "points": 4,
+        "durability": 234
+      }
+    },
+    "silver_boots": {
+      "name": "Silver Boots",
+      "texture": "textures/silver_boots.png",
+      "armor": {
+        "slot": "boots",
+        "points": 2,
+        "durability": 198
       }
     }
   },
   "recipes": [
     {
-      "output": [
-        "forgewright:copper_pickaxe",
-        1
-      ],
-      "inputs": [
-        [
-          "deepvein_ores:copper_ingot",
-          3
-        ],
-        [
-          "STICK",
-          2
-        ]
-      ]
+      "output": ["forgewright:brass_pickaxe", 1],
+      "pattern": ["MMM", " S ", " S "],
+      "key": { "M": "deepvein_ores:brass_ingot", "S": "STICK" }
     },
     {
-      "output": [
-        "forgewright:copper_axe",
-        1
-      ],
-      "inputs": [
-        [
-          "deepvein_ores:copper_ingot",
-          3
-        ],
-        [
-          "STICK",
-          2
-        ]
-      ]
+      "output": ["forgewright:brass_axe", 1],
+      "pattern": ["MM", "MS", " S"],
+      "key": { "M": "deepvein_ores:brass_ingot", "S": "STICK" }
     },
     {
-      "output": [
-        "forgewright:copper_shovel",
-        1
-      ],
-      "inputs": [
-        [
-          "deepvein_ores:copper_ingot",
-          1
-        ],
-        [
-          "STICK",
-          2
-        ]
-      ]
+      "output": ["forgewright:brass_shovel", 1],
+      "pattern": ["M", "S", "S"],
+      "key": { "M": "deepvein_ores:brass_ingot", "S": "STICK" }
     },
     {
-      "output": [
-        "forgewright:copper_sword",
-        1
-      ],
-      "inputs": [
-        [
-          "deepvein_ores:copper_ingot",
-          2
-        ],
-        [
-          "STICK",
-          1
-        ]
-      ]
+      "output": ["forgewright:brass_sword", 1],
+      "pattern": ["M", "M", "S"],
+      "key": { "M": "deepvein_ores:brass_ingot", "S": "STICK" }
     },
     {
-      "output": [
-        "forgewright:bronze_pickaxe",
-        1
-      ],
-      "inputs": [
-        [
-          "deepvein_ores:bronze_ingot",
-          3
-        ],
-        [
-          "STICK",
-          2
-        ]
-      ]
+      "output": ["forgewright:brass_hoe", 1],
+      "pattern": ["MM", " S", " S"],
+      "key": { "M": "deepvein_ores:brass_ingot", "S": "STICK" }
     },
     {
-      "output": [
-        "forgewright:bronze_axe",
-        1
-      ],
-      "inputs": [
-        [
-          "deepvein_ores:bronze_ingot",
-          3
-        ],
-        [
-          "STICK",
-          2
-        ]
-      ]
+      "output": ["forgewright:brass_helmet", 1],
+      "pattern": ["MMM", "M M"],
+      "key": { "M": "deepvein_ores:brass_ingot" }
     },
     {
-      "output": [
-        "forgewright:bronze_shovel",
-        1
-      ],
-      "inputs": [
-        [
-          "deepvein_ores:bronze_ingot",
-          1
-        ],
-        [
-          "STICK",
-          2
-        ]
-      ]
+      "output": ["forgewright:brass_chestplate", 1],
+      "pattern": ["M M", "MMM", "MMM"],
+      "key": { "M": "deepvein_ores:brass_ingot" }
     },
     {
-      "output": [
-        "forgewright:bronze_sword",
-        1
-      ],
-      "inputs": [
-        [
-          "deepvein_ores:bronze_ingot",
-          2
-        ],
-        [
-          "STICK",
-          1
-        ]
-      ]
+      "output": ["forgewright:brass_leggings", 1],
+      "pattern": ["MMM", "M M", "M M"],
+      "key": { "M": "deepvein_ores:brass_ingot" }
     },
     {
-      "output": [
-        "forgewright:silver_sword",
-        1
-      ],
-      "inputs": [
-        [
-          "deepvein_ores:silver_ingot",
-          2
-        ],
-        [
-          "STICK",
-          1
-        ]
-      ]
+      "output": ["forgewright:brass_boots", 1],
+      "pattern": ["M M", "M M"],
+      "key": { "M": "deepvein_ores:brass_ingot" }
+    },
+    {
+      "output": ["forgewright:silver_pickaxe", 1],
+      "pattern": ["MMM", " S ", " S "],
+      "key": { "M": "SILVER_INGOT", "S": "STICK" }
+    },
+    {
+      "output": ["forgewright:silver_axe", 1],
+      "pattern": ["MM", "MS", " S"],
+      "key": { "M": "SILVER_INGOT", "S": "STICK" }
+    },
+    {
+      "output": ["forgewright:silver_shovel", 1],
+      "pattern": ["M", "S", "S"],
+      "key": { "M": "SILVER_INGOT", "S": "STICK" }
+    },
+    {
+      "output": ["forgewright:silver_sword", 1],
+      "pattern": ["M", "M", "S"],
+      "key": { "M": "SILVER_INGOT", "S": "STICK" }
+    },
+    {
+      "output": ["forgewright:silver_hoe", 1],
+      "pattern": ["MM", " S", " S"],
+      "key": { "M": "SILVER_INGOT", "S": "STICK" }
+    },
+    {
+      "output": ["forgewright:silver_helmet", 1],
+      "pattern": ["MMM", "M M"],
+      "key": { "M": "SILVER_INGOT" }
+    },
+    {
+      "output": ["forgewright:silver_chestplate", 1],
+      "pattern": ["M M", "MMM", "MMM"],
+      "key": { "M": "SILVER_INGOT" }
+    },
+    {
+      "output": ["forgewright:silver_leggings", 1],
+      "pattern": ["MMM", "M M", "M M"],
+      "key": { "M": "SILVER_INGOT" }
+    },
+    {
+      "output": ["forgewright:silver_boots", 1],
+      "pattern": ["M M", "M M"],
+      "key": { "M": "SILVER_INGOT" }
     }
-  ]
+  ],
+  "achievements": {
+    "full_kit": {
+      "name": "Fully Fitted",
+      "hint": "Forge all four pieces of a brass or a silver armor set."
+    }
+  }
 }
