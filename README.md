@@ -71,7 +71,7 @@ shapes with brass ingots (Deepvein Ores) or the game's silver ingots, and sticks
 | **Silver** | 5 | 7.5 | 400 | 4 / 7 |
 | Game skyglass | 6 | 8 | 900 | 5 / 7 |
 
-Swords swing at speed 1, like the game's.
+Swords swing at speed 1 and hoes do 1 damage, like the game's (the hoe otherwise has the tool numbers above).
 
 | Armor (points / durability) | Helmet | Chestplate | Leggings | Boots | Total points |
 | --- | --- | --- | --- | --- | --- |
