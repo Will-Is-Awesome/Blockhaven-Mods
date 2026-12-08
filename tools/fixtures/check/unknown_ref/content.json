@@ -1,0 +1,4 @@
+{
+  "items": { "widget": { "name": "Odd Widget", "texture": "#335577" } },
+  "recipes": [ { "output": "unknown_ref:widget", "pattern": ["U", "S"], "key": { "U": "UNKNOWN_THING", "S": "STICK" } } ]
+}

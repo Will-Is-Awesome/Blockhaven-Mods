@@ -1,0 +1,4 @@
+{
+  "blocks": { "gravel_lattice": { "name": "Gravel Lattice", "texture": "#8b8b80" } },
+  "recipes": [ { "output": ["clean:gravel_lattice", 5], "pattern": ["G G", " G ", "G G"], "key": { "G": "GRAVEL" } } ]
+}

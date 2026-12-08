@@ -1,0 +1,4 @@
+{
+  "items": { "grit_a": { "name": "Grit Pellet A", "texture": "#777766" } },
+  "recipes": [ { "output": "pair_a:grit_a", "inputs": [["GRAVEL", 2], ["SHARD", 1]] } ]
+}
