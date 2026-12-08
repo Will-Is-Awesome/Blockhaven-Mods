@@ -1,124 +1,207 @@
 {
   "blocks": {
-    "marble": {
-      "name": "Marble",
-      "texture": "textures/marble.png",
+    "chiseled_stone": {
+      "name": "Chiseled Stone",
+      "texture": "textures/chiseled_stone.png",
       "hardness": 1.5,
       "tool": "pickaxe",
       "tier": 1
     },
-    "polished_marble": {
-      "name": "Polished Marble",
-      "texture": "textures/polished_marble.png",
+    "stone_tiles": {
+      "name": "Stone Tiles",
+      "texture": "textures/stone_tiles.png",
       "hardness": 1.5,
       "tool": "pickaxe",
       "tier": 1
     },
-    "marble_bricks": {
-      "name": "Marble Bricks",
-      "texture": "textures/marble_bricks.png",
+    "stone_pillar": {
+      "name": "Stone Pillar",
+      "textures": {
+        "side": "textures/stone_pillar.png",
+        "top": "textures/stone_pillar_top.png"
+      },
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 1
+    },
+    "chiseled_slate": {
+      "name": "Chiseled Slate",
+      "texture": "textures/chiseled_slate.png",
       "hardness": 1.8,
       "tool": "pickaxe",
       "tier": 1
     },
-    "slate": {
-      "name": "Slate",
-      "texture": "textures/slate.png",
-      "hardness": 1.5,
-      "tool": "pickaxe",
-      "tier": 1
-    },
-    "polished_slate": {
-      "name": "Polished Slate",
-      "texture": "textures/polished_slate.png",
-      "hardness": 1.5,
-      "tool": "pickaxe",
-      "tier": 1
-    },
-    "slate_bricks": {
-      "name": "Slate Bricks",
-      "texture": "textures/slate_bricks.png",
+    "slate_tiles": {
+      "name": "Slate Tiles",
+      "texture": "textures/slate_tiles.png",
       "hardness": 1.8,
       "tool": "pickaxe",
       "tier": 1
     },
-    "basalt": {
-      "name": "Basalt",
-      "texture": "textures/basalt.png",
-      "hardness": 1.5,
-      "tool": "pickaxe",
-      "tier": 1
-    },
-    "polished_basalt": {
-      "name": "Polished Basalt",
-      "texture": "textures/polished_basalt.png",
-      "hardness": 1.5,
-      "tool": "pickaxe",
-      "tier": 1
-    },
-    "basalt_bricks": {
-      "name": "Basalt Bricks",
-      "texture": "textures/basalt_bricks.png",
+    "slate_pillar": {
+      "name": "Slate Pillar",
+      "textures": {
+        "side": "textures/slate_pillar.png",
+        "top": "textures/slate_pillar_top.png"
+      },
       "hardness": 1.8,
       "tool": "pickaxe",
       "tier": 1
     },
-    "limestone": {
-      "name": "Limestone",
-      "texture": "textures/limestone.png",
-      "hardness": 1.5,
-      "tool": "pickaxe",
-      "tier": 1
-    },
-    "polished_limestone": {
-      "name": "Polished Limestone",
-      "texture": "textures/polished_limestone.png",
-      "hardness": 1.5,
-      "tool": "pickaxe",
-      "tier": 1
-    },
-    "limestone_bricks": {
-      "name": "Limestone Bricks",
-      "texture": "textures/limestone_bricks.png",
+    "chiseled_granite": {
+      "name": "Chiseled Granite",
+      "texture": "textures/chiseled_granite.png",
       "hardness": 1.8,
       "tool": "pickaxe",
       "tier": 1
     },
-    "stone_bricks": {
-      "name": "Stone Bricks",
-      "texture": "textures/stone_bricks.png",
+    "granite_tiles": {
+      "name": "Granite Tiles",
+      "texture": "textures/granite_tiles.png",
       "hardness": 1.8,
       "tool": "pickaxe",
       "tier": 1
     },
-    "mossy_cobble": {
-      "name": "Mossy Cobblestone",
-      "texture": "textures/mossy_cobble.png",
+    "granite_pillar": {
+      "name": "Granite Pillar",
+      "textures": {
+        "side": "textures/granite_pillar.png",
+        "top": "textures/granite_pillar_top.png"
+      },
+      "hardness": 1.8,
+      "tool": "pickaxe",
+      "tier": 1
+    },
+    "chiseled_marble": {
+      "name": "Chiseled Marble",
+      "texture": "textures/chiseled_marble.png",
+      "hardness": 1.8,
+      "tool": "pickaxe",
+      "tier": 1
+    },
+    "marble_tiles": {
+      "name": "Marble Tiles",
+      "texture": "textures/marble_tiles.png",
+      "hardness": 1.8,
+      "tool": "pickaxe",
+      "tier": 1
+    },
+    "marble_pillar": {
+      "name": "Marble Pillar",
+      "textures": {
+        "side": "textures/marble_pillar.png",
+        "top": "textures/marble_pillar_top.png"
+      },
+      "hardness": 1.8,
+      "tool": "pickaxe",
+      "tier": 1
+    },
+    "chiseled_basalt": {
+      "name": "Chiseled Basalt",
+      "texture": "textures/chiseled_basalt.png",
       "hardness": 2,
       "tool": "pickaxe",
       "tier": 1
     },
-    "chiseled_stone": {
-      "name": "Chiseled Stone",
-      "texture": "textures/chiseled_stone.png",
+    "basalt_tiles": {
+      "name": "Basalt Tiles",
+      "texture": "textures/basalt_tiles.png",
+      "hardness": 2,
+      "tool": "pickaxe",
+      "tier": 1
+    },
+    "basalt_pillar": {
+      "name": "Basalt Pillar",
+      "textures": {
+        "side": "textures/basalt_pillar.png",
+        "top": "textures/basalt_pillar_top.png"
+      },
+      "hardness": 2,
+      "tool": "pickaxe",
+      "tier": 1
+    },
+    "stone_tile_slab": {
+      "name": "Stone Tile Slab",
+      "shape": "slab",
+      "texture": "textures/stone_tiles.png",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 1,
+      "full": "masons_palette:stone_tiles"
+    },
+    "stone_tile_stairs": {
+      "name": "Stone Tile Stairs",
+      "shape": "stairs",
+      "texture": "textures/stone_tiles.png",
+      "hardness": 1.5,
+      "tool": "pickaxe",
+      "tier": 1
+    },
+    "slate_tile_slab": {
+      "name": "Slate Tile Slab",
+      "shape": "slab",
+      "texture": "textures/slate_tiles.png",
+      "hardness": 1.8,
+      "tool": "pickaxe",
+      "tier": 1,
+      "full": "masons_palette:slate_tiles"
+    },
+    "slate_tile_stairs": {
+      "name": "Slate Tile Stairs",
+      "shape": "stairs",
+      "texture": "textures/slate_tiles.png",
       "hardness": 1.8,
       "tool": "pickaxe",
       "tier": 1
     },
-    "sandstone": {
-      "name": "Sandstone",
-      "textures": {
-        "side": "textures/sandstone.png",
-        "top": "textures/sandstone_top.png"
-      },
-      "hardness": 0.9,
+    "granite_tile_slab": {
+      "name": "Granite Tile Slab",
+      "shape": "slab",
+      "texture": "textures/granite_tiles.png",
+      "hardness": 1.8,
+      "tool": "pickaxe",
+      "tier": 1,
+      "full": "masons_palette:granite_tiles"
+    },
+    "granite_tile_stairs": {
+      "name": "Granite Tile Stairs",
+      "shape": "stairs",
+      "texture": "textures/granite_tiles.png",
+      "hardness": 1.8,
       "tool": "pickaxe",
       "tier": 1
     },
-    "sandstone_bricks": {
-      "name": "Sandstone Bricks",
-      "texture": "textures/sandstone_bricks.png",
-      "hardness": 1,
+    "marble_tile_slab": {
+      "name": "Marble Tile Slab",
+      "shape": "slab",
+      "texture": "textures/marble_tiles.png",
+      "hardness": 1.8,
+      "tool": "pickaxe",
+      "tier": 1,
+      "full": "masons_palette:marble_tiles"
+    },
+    "marble_tile_stairs": {
+      "name": "Marble Tile Stairs",
+      "shape": "stairs",
+      "texture": "textures/marble_tiles.png",
+      "hardness": 1.8,
+      "tool": "pickaxe",
+      "tier": 1
+    },
+    "basalt_tile_slab": {
+      "name": "Basalt Tile Slab",
+      "shape": "slab",
+      "texture": "textures/basalt_tiles.png",
+      "hardness": 2,
+      "tool": "pickaxe",
+      "tier": 1,
+      "full": "masons_palette:basalt_tiles"
+    },
+    "basalt_tile_stairs": {
+      "name": "Basalt Tile Stairs",
+      "shape": "stairs",
+      "texture": "textures/basalt_tiles.png",
+      "hardness": 2,
       "tool": "pickaxe",
       "tier": 1
     }
@@ -126,200 +209,344 @@
   "recipes": [
     {
       "output": [
-        "masons_palette:polished_marble",
-        4
-      ],
-      "inputs": [
-        [
-          "masons_palette:marble",
-          4
-        ]
-      ]
-    },
-    {
-      "output": [
-        "masons_palette:marble_bricks",
-        4
-      ],
-      "inputs": [
-        [
-          "masons_palette:polished_marble",
-          4
-        ]
-      ]
-    },
-    {
-      "output": [
-        "masons_palette:polished_slate",
-        4
-      ],
-      "inputs": [
-        [
-          "masons_palette:slate",
-          4
-        ]
-      ]
-    },
-    {
-      "output": [
-        "masons_palette:slate_bricks",
-        4
-      ],
-      "inputs": [
-        [
-          "masons_palette:polished_slate",
-          4
-        ]
-      ]
-    },
-    {
-      "output": [
-        "masons_palette:polished_basalt",
-        4
-      ],
-      "inputs": [
-        [
-          "masons_palette:basalt",
-          4
-        ]
-      ]
-    },
-    {
-      "output": [
-        "masons_palette:basalt_bricks",
-        4
-      ],
-      "inputs": [
-        [
-          "masons_palette:polished_basalt",
-          4
-        ]
-      ]
-    },
-    {
-      "output": [
-        "masons_palette:polished_limestone",
-        4
-      ],
-      "inputs": [
-        [
-          "masons_palette:limestone",
-          4
-        ]
-      ]
-    },
-    {
-      "output": [
-        "masons_palette:limestone_bricks",
-        4
-      ],
-      "inputs": [
-        [
-          "masons_palette:polished_limestone",
-          4
-        ]
-      ]
-    },
-    {
-      "output": [
-        "masons_palette:stone_bricks",
-        4
-      ],
-      "inputs": [
-        [
-          "STONE",
-          4
-        ]
-      ]
-    },
-    {
-      "output": [
-        "masons_palette:mossy_cobble",
-        4
-      ],
-      "inputs": [
-        [
-          "COBBLE",
-          4
-        ],
-        [
-          [
-            "LEAVES",
-            "BIRCH_LEAVES",
-            "PINE_LEAVES"
-          ],
-          1
-        ]
-      ]
-    },
-    {
-      "output": [
         "masons_palette:chiseled_stone",
-        1
+        2
       ],
-      "inputs": [
-        [
-          "masons_palette:stone_bricks",
-          2
-        ]
-      ]
+      "pattern": [
+        "K",
+        "K"
+      ],
+      "key": {
+        "K": "STONE_BRICKS"
+      }
     },
     {
       "output": [
-        "masons_palette:sandstone",
-        1
-      ],
-      "inputs": [
-        [
-          [
-            "SAND",
-            "RED_SAND"
-          ],
-          4
-        ]
-      ]
-    },
-    {
-      "output": [
-        "masons_palette:sandstone_bricks",
+        "masons_palette:stone_tiles",
         4
       ],
-      "inputs": [
-        [
-          "masons_palette:sandstone",
-          4
-        ]
-      ]
+      "pattern": [
+        "PK",
+        "KP"
+      ],
+      "key": {
+        "P": "POLISHED_STONE",
+        "K": "STONE_BRICKS"
+      }
+    },
+    {
+      "output": [
+        "masons_palette:stone_pillar",
+        3
+      ],
+      "pattern": [
+        "P",
+        "P",
+        "P"
+      ],
+      "key": {
+        "P": "POLISHED_STONE"
+      }
+    },
+    {
+      "output": [
+        "masons_palette:stone_tile_slab",
+        6
+      ],
+      "pattern": [
+        "TTT"
+      ],
+      "key": {
+        "T": "masons_palette:stone_tiles"
+      }
+    },
+    {
+      "output": [
+        "masons_palette:stone_tile_stairs",
+        4
+      ],
+      "pattern": [
+        "T  ",
+        "TT ",
+        "TTT"
+      ],
+      "key": {
+        "T": "masons_palette:stone_tiles"
+      }
+    },
+    {
+      "output": [
+        "masons_palette:chiseled_slate",
+        2
+      ],
+      "pattern": [
+        "K",
+        "K"
+      ],
+      "key": {
+        "K": "SLATE_BRICKS"
+      }
+    },
+    {
+      "output": [
+        "masons_palette:slate_tiles",
+        4
+      ],
+      "pattern": [
+        "PK",
+        "KP"
+      ],
+      "key": {
+        "P": "POLISHED_SLATE",
+        "K": "SLATE_BRICKS"
+      }
+    },
+    {
+      "output": [
+        "masons_palette:slate_pillar",
+        3
+      ],
+      "pattern": [
+        "P",
+        "P",
+        "P"
+      ],
+      "key": {
+        "P": "POLISHED_SLATE"
+      }
+    },
+    {
+      "output": [
+        "masons_palette:slate_tile_slab",
+        6
+      ],
+      "pattern": [
+        "TTT"
+      ],
+      "key": {
+        "T": "masons_palette:slate_tiles"
+      }
+    },
+    {
+      "output": [
+        "masons_palette:slate_tile_stairs",
+        4
+      ],
+      "pattern": [
+        "T  ",
+        "TT ",
+        "TTT"
+      ],
+      "key": {
+        "T": "masons_palette:slate_tiles"
+      }
+    },
+    {
+      "output": [
+        "masons_palette:chiseled_granite",
+        2
+      ],
+      "pattern": [
+        "K",
+        "K"
+      ],
+      "key": {
+        "K": "GRANITE_BRICKS"
+      }
+    },
+    {
+      "output": [
+        "masons_palette:granite_tiles",
+        4
+      ],
+      "pattern": [
+        "PK",
+        "KP"
+      ],
+      "key": {
+        "P": "POLISHED_GRANITE",
+        "K": "GRANITE_BRICKS"
+      }
+    },
+    {
+      "output": [
+        "masons_palette:granite_pillar",
+        3
+      ],
+      "pattern": [
+        "P",
+        "P",
+        "P"
+      ],
+      "key": {
+        "P": "POLISHED_GRANITE"
+      }
+    },
+    {
+      "output": [
+        "masons_palette:granite_tile_slab",
+        6
+      ],
+      "pattern": [
+        "TTT"
+      ],
+      "key": {
+        "T": "masons_palette:granite_tiles"
+      }
+    },
+    {
+      "output": [
+        "masons_palette:granite_tile_stairs",
+        4
+      ],
+      "pattern": [
+        "T  ",
+        "TT ",
+        "TTT"
+      ],
+      "key": {
+        "T": "masons_palette:granite_tiles"
+      }
+    },
+    {
+      "output": [
+        "masons_palette:chiseled_marble",
+        2
+      ],
+      "pattern": [
+        "K",
+        "K"
+      ],
+      "key": {
+        "K": "MARBLE_BRICKS"
+      }
+    },
+    {
+      "output": [
+        "masons_palette:marble_tiles",
+        4
+      ],
+      "pattern": [
+        "PK",
+        "KP"
+      ],
+      "key": {
+        "P": "POLISHED_MARBLE",
+        "K": "MARBLE_BRICKS"
+      }
+    },
+    {
+      "output": [
+        "masons_palette:marble_pillar",
+        3
+      ],
+      "pattern": [
+        "P",
+        "P",
+        "P"
+      ],
+      "key": {
+        "P": "POLISHED_MARBLE"
+      }
+    },
+    {
+      "output": [
+        "masons_palette:marble_tile_slab",
+        6
+      ],
+      "pattern": [
+        "TTT"
+      ],
+      "key": {
+        "T": "masons_palette:marble_tiles"
+      }
+    },
+    {
+      "output": [
+        "masons_palette:marble_tile_stairs",
+        4
+      ],
+      "pattern": [
+        "T  ",
+        "TT ",
+        "TTT"
+      ],
+      "key": {
+        "T": "masons_palette:marble_tiles"
+      }
+    },
+    {
+      "output": [
+        "masons_palette:chiseled_basalt",
+        2
+      ],
+      "pattern": [
+        "K",
+        "K"
+      ],
+      "key": {
+        "K": "BASALT_BRICKS"
+      }
+    },
+    {
+      "output": [
+        "masons_palette:basalt_tiles",
+        4
+      ],
+      "pattern": [
+        "PK",
+        "KP"
+      ],
+      "key": {
+        "P": "POLISHED_BASALT",
+        "K": "BASALT_BRICKS"
+      }
+    },
+    {
+      "output": [
+        "masons_palette:basalt_pillar",
+        3
+      ],
+      "pattern": [
+        "P",
+        "P",
+        "P"
+      ],
+      "key": {
+        "P": "POLISHED_BASALT"
+      }
+    },
+    {
+      "output": [
+        "masons_palette:basalt_tile_slab",
+        6
+      ],
+      "pattern": [
+        "TTT"
+      ],
+      "key": {
+        "T": "masons_palette:basalt_tiles"
+      }
+    },
+    {
+      "output": [
+        "masons_palette:basalt_tile_stairs",
+        4
+      ],
+      "pattern": [
+        "T  ",
+        "TT ",
+        "TTT"
+      ],
+      "key": {
+        "T": "masons_palette:basalt_tiles"
+      }
     }
   ],
-  "ores": [
-    {
-      "block": "masons_palette:marble",
-      "veinsPerChunk": 2,
-      "minY": 30,
-      "maxY": 90,
-      "size": 28
-    },
-    {
-      "block": "masons_palette:slate",
-      "veinsPerChunk": 2,
-      "minY": 10,
-      "maxY": 50,
-      "size": 28
-    },
-    {
-      "block": "masons_palette:basalt",
-      "veinsPerChunk": 2,
-      "minY": 4,
-      "maxY": 30,
-      "size": 24
-    },
-    {
-      "block": "masons_palette:limestone",
-      "veinsPerChunk": 2,
-      "minY": 40,
-      "maxY": 100,
-      "size": 28
+  "achievements": {
+    "raised_in_stone": {
+      "name": "Raised in Stone",
+      "hint": "Craft a stone pillar."
     }
-  ]
+  }
 }

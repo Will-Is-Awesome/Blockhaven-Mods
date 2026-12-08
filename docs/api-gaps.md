@@ -24,3 +24,14 @@ it, and what a later API version could add.
   `main.js` keeps the pieces forged per set in `api.storage`. Its hint says "Forge", not "Wear".
 - **Could add:** `api.player.armor()` returning the four worn stacks (or `null`s), and an
   `armorChanged` event with the same.
+
+## Blocks: no orientation for a full block
+
+- **Wanted:** pillars that lie along the axis they are placed against, as log-like blocks do
+  (masons_palette's stone, slate, granite, marble and basalt pillars).
+- **API 1.3:** a cube block has one set of faces (`all`, `top`, `side`, `bottom`); only slabs and
+  stairs get placed forms, and a mod cannot add axis forms or choose the form when it is placed.
+- **Workaround (masons_palette):** pillars always stand upright: the fluted side on the four sides,
+  the round end on the top and bottom.
+- **Could add:** a `shape: "pillar"` (or `axis: true`) that registers `~x` and `~z` forms with the
+  top texture turned to face the clicked side, placed like stairs pick their facing.

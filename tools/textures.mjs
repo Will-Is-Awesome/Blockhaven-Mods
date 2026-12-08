@@ -8,7 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Tex, N } from './paint.mjs';
 import {
-  PAL, stone, soil, grainy, metalOre, crystalOre, metalBlock, bricks, polished, veined, planks, cobble, moss, compressed,
+  PAL, stone, soil, grainy, metalOre, crystalOre, metalBlock, bricks, polished, planks, cobble, compressed,
   blades, stem, leaf, blossom, berryDots, bush, tool, armorPiece, wand, ingot, lump, gear, dustPile, shard, sphere, bowl, toolUV,
   hex, tones, ramp, mix3, mul3, fbm, clamp,
 } from './styles.mjs';
@@ -117,40 +117,74 @@ def('hearthside_kitchen', 'berry_tart', (t) => t.shape((px, py) => {
 }));
 
 // ===== Mason's Palette =====
-const STONES = {
-  marble: { pal: [[188, 184, 176], [206, 202, 194], [222, 219, 212], [234, 232, 226], [244, 243, 240]], vein: [130, 128, 130] },
-  slate: { pal: [[46, 52, 60], [60, 66, 74], [74, 80, 88], [88, 94, 102], [104, 110, 118]], bands: true },
-  basalt: { pal: [[30, 30, 34], [42, 42, 46], [56, 55, 58], [70, 68, 70], [86, 84, 84]] },
-  limestone: { pal: [[170, 160, 132], [186, 176, 148], [200, 190, 162], [212, 204, 178], [224, 218, 196]], bands: true },
+// Chiseled, tile and pillar forms of five of the game's stones (the game has the raw, polished and
+// brick forms and their slabs and stairs). Colours follow each game stone; the patterns are our own.
+const FAMS = {
+  stone: { pal: PAL.stone, vein: null },
+  slate: { pal: [[40, 46, 58], [52, 59, 72], [64, 72, 86], [78, 87, 100], [96, 104, 116]], vein: null },
+  granite: { pal: [[132, 96, 90], [152, 112, 104], [170, 128, 118], [186, 144, 132], [200, 162, 150]], speck: true },
+  marble: { pal: [[200, 199, 196], [214, 213, 210], [226, 225, 222], [236, 236, 233], [246, 246, 244]], vein: [150, 148, 150] },
+  basalt: { pal: [[28, 28, 32], [40, 40, 44], [52, 52, 57], [66, 66, 71], [82, 82, 87]], vein: null },
 };
-for (const [k, s] of Object.entries(STONES)) {
-  def('masons_palette', k, (t) => (s.vein ? veined(t, s.pal, s.vein) : s.bands ? veined(t, s.pal, null, { bands: true }) : stone(t, s.pal, { cracks: 6, strata: 0.02 })));
-  def('masons_palette', `polished_${k}`, (t) => polished(t, s.pal));
-  def('masons_palette', `${k}_bricks`, (t) => bricks(t, s.pal, s.pal.map((c) => mul3(c, 0.6)), { w: 16, h: 8 }));
-}
-def('masons_palette', 'stone_bricks', (t) => bricks(t, PAL.stone, [[60, 59, 57], [74, 72, 69], [88, 86, 82]], { w: 16, h: 8 }));
-def('masons_palette', 'mossy_cobble', (t) => { cobble(t); moss(t, 0.45); });
-def('masons_palette', 'chiseled_stone', (t) => {
-  polished(t, PAL.stone);
-  t.each((x, y) => {
-    const dx = Math.abs(x + 0.5 - 16), dy = Math.abs(y + 0.5 - 16);
-    const ring = Math.max(dx, dy);
-    if (ring > 9.5 && ring < 11) t.scale(x, y, 0.72);
-    else if (ring > 11 && ring < 12) t.scale(x, y, 1.08);
-    if (dx + dy < 6.5 && dx + dy > 5) t.scale(x, y, 0.75);
-    if (dx + dy < 2.5) t.scale(x, y, 0.8);
+// A dressed surface in the family's colours (flecks for granite, veins for marble).
+const dressed = (t, s) => {
+  polished(t, s.pal, { border: false });
+  if (s.vein) {
+    t.each((x, y, px, py) => {
+      const w = fbm(px, py, 2, 4, t.seed + 9), v = Math.abs(Math.sin((px * 0.22 + py * 0.17 + w * 7) * 1.3));
+      if (v < 0.07) t.tint(x, y, s.vein, 0.45 * (1 - v / 0.07));
+    });
+  }
+  if (s.speck) for (let k = 0; k < 40; k++) t.set(t.ri(N), t.ri(N), ramp(s.pal, t.rnd() < 0.5 ? 0.05 : 0.95));
+};
+for (const [k, s] of Object.entries(FAMS)) {
+  // Chiseled: a sunk frame round a raised diamond with a sunk centre.
+  def('masons_palette', `chiseled_${k}`, (t) => {
+    dressed(t, s);
+    t.each((x, y) => {
+      const dx = Math.abs(x + 0.5 - 16), dy = Math.abs(y + 0.5 - 16), ring = Math.max(dx, dy), d = dx + dy;
+      if (ring > 14.5) t.scale(x, y, 0.7);
+      else if (ring > 10.5 && ring < 12) t.scale(x, y, 0.72);
+      else if (ring > 12 && ring < 13) t.scale(x, y, 1.1);
+      if (d < 8.5 && d > 7) t.scale(x, y, 0.74);
+      else if (d < 7 && d > 6) t.scale(x, y, 1.1);
+      if (d < 2.5) t.scale(x, y, 0.78);
+    });
   });
-});
-const SANDSTONE = [[160, 136, 92], [180, 156, 110], [196, 174, 128], [210, 190, 146], [222, 206, 166]];
-def('masons_palette', 'sandstone', (t) => veined(t, SANDSTONE, null, { bands: true }));
-def('masons_palette', 'sandstone_top', (t) => grainy(t, SANDSTONE, { ripple: 0.02, grain: 0.4 }));
-def('masons_palette', 'sandstone_bricks', (t) => bricks(t, SANDSTONE, SANDSTONE.map((c) => mul3(c, 0.65)), { w: 16, h: 8 }));
+  // Tiles: four square tiles a side, each a slightly different tone, with thin grout.
+  def('masons_palette', `${k}_tiles`, (t) => {
+    dressed(t, s);
+    const tone = Array.from({ length: 16 }, () => 0.9 + t.rnd() * 0.2);
+    t.each((x, y) => {
+      const tx = x % 8, ty = y % 8;
+      if (tx === 7 || ty === 7) { t.scale(x, y, 0.62); return; }
+      t.scale(x, y, tone[Math.floor(y / 8) * 4 + Math.floor(x / 8)] * (tx === 0 || ty === 0 ? 1.08 : tx === 6 || ty === 6 ? 0.9 : 1));
+    });
+  });
+  // Pillar side: a shaft with vertical flutes between a capital and a base band.
+  def('masons_palette', `${k}_pillar`, (t) => {
+    dressed(t, s);
+    t.each((x, y) => {
+      if (y < 4 || y > 27) { t.scale(x, y, y === 3 || y === 28 ? 0.7 : y === 0 || y === 31 ? 0.8 : 1.08); return; }
+      const fl = x % 6;
+      t.scale(x, y, x === 0 || x === 31 ? 0.75 : fl === 0 ? 0.68 : fl === 1 ? 0.85 : fl === 4 ? 1.1 : 1);
+    });
+  });
+  // Pillar top: the shaft's round end in a square frame.
+  def('masons_palette', `${k}_pillar_top`, (t) => {
+    dressed(t, s);
+    t.each((x, y) => {
+      const r = Math.hypot(x + 0.5 - 16, y + 0.5 - 16), e = Math.min(x, y, N - 1 - x, N - 1 - y);
+      if (e === 0) t.scale(x, y, 0.72);
+      if (r > 12 && r < 13.2) t.scale(x, y, 0.7);
+      else if (r < 12 && r > 11) t.scale(x, y, 1.1);
+      else if (r < 6.5 && r > 5.5) t.scale(x, y, 0.82);
+    });
+  });
+}
 
 // ===== Timberwright =====
-const BIRCH_P = [[168, 146, 104], [188, 166, 122], [204, 184, 140], [218, 200, 158], [230, 216, 178]];
 const PINE_P = [[78, 52, 34], [98, 68, 44], [118, 84, 56], [136, 100, 68], [152, 116, 82]];
-def('timberwright', 'birch_planks', (t) => planks(t, BIRCH_P));
-def('timberwright', 'pine_planks', (t) => planks(t, PINE_P));
 def('timberwright', 'parquet', (t) => {
   const s = t.seed;
   t.each((x, y, px, py) => {
@@ -194,6 +228,7 @@ def('timberwright', 'bookshelf', (t) => {
     }
   }
 });
+def('timberwright', 'bookshelf_top', (t) => planks(t, PAL.planks, { boards: 4 }));
 def('timberwright', 'lattice', (t) => {
   t.clear();
   t.each((x, y, px, py) => {
@@ -325,8 +360,10 @@ def('runic_arcana', 'wisp_light', (t) => {
     else if (d < 5.4 && (x + y) % 2 === 0) t.set(x, y, ramp(GLOW, 0.4));
   });
 });
+// The slate grey the runes and waystones are cut from.
+const RUNE_SLATE = [[46, 52, 60], [60, 66, 74], [74, 80, 88], [88, 94, 102], [104, 110, 118]];
 const rune = (t, glyph, ink) => {
-  const SLATE = STONES.slate.pal;
+  const SLATE = RUNE_SLATE;
   t.shape((px, py) => {
     const dx = px - 16, dy = py - 16;
     if (Math.abs(dx) > 11 || Math.abs(dy) > 13 || Math.abs(dx) + Math.abs(dy) > 21) return null;
@@ -337,7 +374,7 @@ const rune = (t, glyph, ink) => {
 def('runic_arcana', 'rune_healing', (t) => rune(t, (dx, dy) => (Math.abs(dx) < 1.3 && Math.abs(dy) < 7) || (Math.abs(dy) < 1.3 && Math.abs(dx) < 6), [[120, 30, 40], [190, 70, 70], [240, 140, 130]]));
 def('runic_arcana', 'rune_daybreak', (t) => rune(t, (dx, dy) => { const r = Math.hypot(dx, dy + 2); return (r < 4) || (dy < 7 && dy > 5.5 && Math.abs(dx) < 8) || (r > 6 && r < 7.4 && dy < 0 && Math.abs(dx) < 7 && Math.abs(Math.atan2(dy + 2, dx) * 6 % 1) < 0.35); }, GLOW));
 def('runic_arcana', 'altar_top', (t) => {
-  polished(t, STONES.slate.pal);
+  polished(t, RUNE_SLATE);
   t.each((x, y, px, py) => {
     const r = Math.hypot(px - 16, py - 16);
     if (r > 10 && r < 11.5) t.set(x, y, ramp(PAL.lumina, 0.6 + t.rnd() * 0.2));
@@ -347,7 +384,7 @@ def('runic_arcana', 'altar_top', (t) => {
   });
 });
 def('runic_arcana', 'altar_side', (t) => {
-  bricks(t, STONES.slate.pal, STONES.slate.pal.map((c) => mul3(c, 0.6)), { w: 16, h: 8 });
+  bricks(t, RUNE_SLATE, RUNE_SLATE.map((c) => mul3(c, 0.6)), { w: 16, h: 8 });
   for (let x = 2; x < 30; x++) if (x % 4 !== 3) t.set(x, 3, ramp(PAL.lumina, 0.55 + (x % 4) * 0.1));
 });
 

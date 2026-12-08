@@ -1,19 +1,5 @@
 {
   "blocks": {
-    "birch_planks": {
-      "name": "Birch Planks",
-      "texture": "textures/birch_planks.png",
-      "hardness": 2,
-      "tool": "axe",
-      "sound": "wood"
-    },
-    "pine_planks": {
-      "name": "Pine Planks",
-      "texture": "textures/pine_planks.png",
-      "hardness": 2,
-      "tool": "axe",
-      "sound": "wood"
-    },
     "parquet": {
       "name": "Parquet Floor",
       "texture": "textures/parquet.png",
@@ -23,6 +9,23 @@
     },
     "shingles": {
       "name": "Roof Shingles",
+      "texture": "textures/shingles.png",
+      "hardness": 2,
+      "tool": "axe",
+      "sound": "wood"
+    },
+    "shingle_slab": {
+      "name": "Roof Shingle Slab",
+      "shape": "slab",
+      "texture": "textures/shingles.png",
+      "hardness": 2,
+      "tool": "axe",
+      "sound": "wood",
+      "full": "timberwright:shingles"
+    },
+    "shingle_stairs": {
+      "name": "Roof Shingle Stairs",
+      "shape": "stairs",
       "texture": "textures/shingles.png",
       "hardness": 2,
       "tool": "axe",
@@ -39,7 +42,7 @@
       "name": "Bookshelf",
       "textures": {
         "side": "textures/bookshelf.png",
-        "top": "textures/birch_planks.png"
+        "top": "textures/bookshelf_top.png"
       },
       "hardness": 1.5,
       "tool": "axe",
@@ -57,111 +60,164 @@
   "recipes": [
     {
       "output": [
-        "timberwright:birch_planks",
-        4
-      ],
-      "inputs": [
-        [
-          "BIRCH_LOG",
-          1
-        ]
-      ]
-    },
-    {
-      "output": [
-        "timberwright:pine_planks",
-        4
-      ],
-      "inputs": [
-        [
-          "PINE_LOG",
-          1
-        ]
-      ]
-    },
-    {
-      "output": [
         "timberwright:parquet",
         4
       ],
-      "inputs": [
-        [
+      "pattern": [
+        "PP ",
+        " PP"
+      ],
+      "key": {
+        "P": [
           "PLANKS",
-          2
-        ],
-        [
-          "timberwright:birch_planks",
-          2
+          "BIRCH_PLANKS",
+          "PINE_PLANKS",
+          "REDWOOD_PLANKS",
+          "ACACIA_PLANKS",
+          "PALM_PLANKS",
+          "MANGROVE_PLANKS",
+          "MAPLE_PLANKS"
         ]
-      ]
+      }
     },
     {
       "output": [
         "timberwright:shingles",
         4
       ],
-      "inputs": [
-        [
-          "timberwright:pine_planks",
-          3
+      "pattern": [
+        "PP",
+        "PC"
+      ],
+      "key": {
+        "P": [
+          "PLANKS",
+          "BIRCH_PLANKS",
+          "PINE_PLANKS",
+          "REDWOOD_PLANKS",
+          "ACACIA_PLANKS",
+          "PALM_PLANKS",
+          "MANGROVE_PLANKS",
+          "MAPLE_PLANKS"
         ],
-        [
+        "C": [
           "COAL",
-          1
+          "CHARCOAL"
         ]
-      ]
+      }
+    },
+    {
+      "output": [
+        "timberwright:shingle_slab",
+        6
+      ],
+      "pattern": [
+        "QQQ"
+      ],
+      "key": {
+        "Q": "timberwright:shingles"
+      }
+    },
+    {
+      "output": [
+        "timberwright:shingle_stairs",
+        4
+      ],
+      "pattern": [
+        "Q  ",
+        "QQ ",
+        "QQQ"
+      ],
+      "key": {
+        "Q": "timberwright:shingles"
+      }
     },
     {
       "output": [
         "timberwright:crate",
         1
       ],
-      "inputs": [
-        [
-          [
-            "PLANKS",
-            "timberwright:birch_planks",
-            "timberwright:pine_planks"
-          ],
-          6
+      "pattern": [
+        "PSP",
+        "P P",
+        "PSP"
+      ],
+      "key": {
+        "P": [
+          "PLANKS",
+          "BIRCH_PLANKS",
+          "PINE_PLANKS",
+          "REDWOOD_PLANKS",
+          "ACACIA_PLANKS",
+          "PALM_PLANKS",
+          "MANGROVE_PLANKS",
+          "MAPLE_PLANKS"
         ],
-        [
-          "STICK",
-          2
-        ]
-      ]
+        "S": "STICK"
+      }
     },
     {
       "output": [
         "timberwright:bookshelf",
         1
       ],
-      "inputs": [
-        [
-          [
-            "PLANKS",
-            "timberwright:birch_planks",
-            "timberwright:pine_planks"
-          ],
-          6
+      "pattern": [
+        "PPP",
+        "LLL",
+        "PPP"
+      ],
+      "key": {
+        "P": [
+          "PLANKS",
+          "BIRCH_PLANKS",
+          "PINE_PLANKS",
+          "REDWOOD_PLANKS",
+          "ACACIA_PLANKS",
+          "PALM_PLANKS",
+          "MANGROVE_PLANKS",
+          "MAPLE_PLANKS"
         ],
-        [
+        "L": [
           "LEAVES",
-          2
+          "BIRCH_LEAVES",
+          "PINE_LEAVES",
+          "REDWOOD_LEAVES",
+          "ACACIA_LEAVES",
+          "PALM_LEAVES",
+          "MANGROVE_LEAVES",
+          "MAPLE_LEAVES"
         ]
-      ]
+      }
     },
     {
       "output": [
         "timberwright:lattice",
         4
       ],
-      "inputs": [
-        [
-          "STICK",
-          6
+      "pattern": [
+        "S S",
+        " P ",
+        "S S"
+      ],
+      "key": {
+        "S": "STICK",
+        "P": [
+          "PLANKS",
+          "BIRCH_PLANKS",
+          "PINE_PLANKS",
+          "REDWOOD_PLANKS",
+          "ACACIA_PLANKS",
+          "PALM_PLANKS",
+          "MANGROVE_PLANKS",
+          "MAPLE_PLANKS"
         ]
-      ]
+      }
     }
-  ]
+  ],
+  "achievements": {
+    "raise_the_roof": {
+      "name": "Raise the Roof",
+      "hint": "Craft Roof Shingle Stairs."
+    }
+  }
 }
