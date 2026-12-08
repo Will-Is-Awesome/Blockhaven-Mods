@@ -11,6 +11,7 @@
   "gameVersions": ">=2.5.0-snapshot.7",
   "modApi": "^1.3.0",
   "entrypoints": {
-    "content": "content.json"
+    "content": "content.json",
+    "main": "main.js"
   }
 }

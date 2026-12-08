@@ -10,18 +10,21 @@
 //   (b) a block or item named like a game block or item (case-insensitive), or whose key is in
 //       GAME_HAS (things the game now has itself);
 //   (c) window.game, globalThis. or an import in a main.js;
-//   (d) a manifest that breaks the first Global Constraint of the 2.0 plan;
+//   (d) a manifest that breaks the first Global Constraint of the 2.0 plan (any 2.x.y version);
 //   (e) a recipe, smelting or fuel naming a block or item that neither the game nor a declared
 //       dependency has.
 // --mods defaults to the mods/ folder of this repository.
+// Blocks, items, crops, recipes, smelting and fuels are read from each mod's content.json only:
+// things a main.js registers with api.blocks/items/recipes are not seen (apart from the key of a
+// register('key') call, for the name checks), so the mods keep all of those in content.json.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 
-/** The manifest every 2.0.0 mod has (plan, Global Constraints, first rule). */
-export const MANIFEST = { version: '2.0.0', gameVersions: '>=2.5.0-snapshot.7', modApi: '^1.3.0', havenDependency: '^2.0.0' };
+/** The manifest every 2.x mod has (plan, Global Constraints, first rule); `version` is any 2.x.y. */
+export const MANIFEST = { version: /^2\.\d+\.\d+$/, gameVersions: '>=2.5.0-snapshot.7', modApi: '^1.3.0', havenDependency: '^2.0.0' };
 
 /**
  * Mod keys whose thing the game now has itself, from the "covered by the game" rows of
@@ -133,7 +136,8 @@ export async function check({ game, mods, ids = [] }) {
   for (const id of live) {
     const m = man[id];
     // (d) the manifest
-    for (const f of ['version', 'gameVersions', 'modApi']) if (m[f] !== MANIFEST[f]) say(id, `manifest ${f} is ${JSON.stringify(m[f])}, should be "${MANIFEST[f]}"`);
+    if (typeof m.version !== 'string' || !MANIFEST.version.test(m.version)) say(id, `manifest version is ${JSON.stringify(m.version)}, should be a 2.x.y version`);
+    for (const f of ['gameVersions', 'modApi']) if (m[f] !== MANIFEST[f]) say(id, `manifest ${f} is ${JSON.stringify(m[f])}, should be "${MANIFEST[f]}"`);
     for (const sec of ['dependencies', 'optionalDependencies']) {
       for (const [dep, range] of Object.entries(m[sec] || {})) {
         if (haven.has(dep) && range !== MANIFEST.havenDependency) say(id, `manifest ${sec}.${dep} is ${JSON.stringify(range)}, should be "${MANIFEST.havenDependency}"`);

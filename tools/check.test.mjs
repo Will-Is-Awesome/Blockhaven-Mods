@@ -1,7 +1,9 @@
-// node --test tools/   (the game checkout: BLOCKHAVEN_GAME, default /home/user/Minecraft-2)
+// node --test tools/*.test.mjs   (the game checkout: BLOCKHAVEN_GAME, default /home/user/Minecraft-2)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -65,4 +67,24 @@ test('with no ids it checks the 2.x mods of the folder', () => {
   assert.equal(r.code, 1);
   for (const id of ['table_twin', 'pair_a', 'marble_mod', 'window_mod', 'old_api', 'unknown_ref']) assert.ok(r.lines.some((l) => l.startsWith(`${id}: `)), id);
   assert.ok(!r.lines.some((l) => l.startsWith('clean: ')), r.lines.join('\n'));
+});
+
+test('any 2.x.y version passes the manifest check; 1.x and 3.x do not', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'check-version-'));
+  try {
+    const mf = path.join(FIXTURES, 'clean', 'blockhaven.mod.json');
+    const results = {};
+    for (const v of ['2.0.1', '2.3.0', '1.0.0', '3.0.0']) {
+      const dir = path.join(tmp, v.replaceAll('.', '_'), 'clean');
+      fs.cpSync(path.join(FIXTURES, 'clean'), dir, { recursive: true });
+      fs.writeFileSync(path.join(dir, 'blockhaven.mod.json'), JSON.stringify({ ...JSON.parse(fs.readFileSync(mf, 'utf8')), version: v }));
+      const r = spawnSync(process.execPath, [path.join(HERE, 'check.mjs'), '--game', GAME, '--mods', path.dirname(dir), 'clean'], { encoding: 'utf8' });
+      results[v] = { code: r.status, out: r.stdout };
+    }
+    assert.equal(results['2.0.1'].code, 0, results['2.0.1'].out);
+    assert.equal(results['2.3.0'].code, 0, results['2.3.0'].out);
+    assert.equal(results['1.0.0'].code, 1, results['1.0.0'].out);
+    assert.ok(results['1.0.0'].out.includes('version'), results['1.0.0'].out);
+    assert.equal(results['3.0.0'].code, 1, results['3.0.0'].out);
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 });

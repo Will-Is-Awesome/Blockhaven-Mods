@@ -12,49 +12,75 @@ Players can install any of them straight from the launcher (0.3.0+): open **Brow
 
 ## The mods
 
+Version 2.0.0 of each mod, for game 2.5 (mod API 1.3). It uses the game's own blocks and items by
+their names and adds nothing the game already has.
+
 | Mod | What it adds | Needs |
 | --- | --- | --- |
-| **Deepvein Ores** (`deepvein_ores`) | Zinc ore and deep zinc ore, zinc ingots, brass from the game's copper and zinc, blocks of zinc and brass | game 2.5 |
-| **Forgewright Arsenal** (`forgewright`) | Brass and silver tools (pickaxe, axe, shovel, sword, hoe) and armor (helmet, chestplate, leggings, boots) | Deepvein Ores, game 2.5 |
-| **Hearthside Kitchen** (`hearthside_kitchen`) | Wild wheat, tomatoes and berry bushes. Plant them, let them grow, and cook bread, soup, stew, salad and tarts | Game 2.3 |
-| **Mason's Palette** (`masons_palette`) | Marble, slate, basalt and limestone underground, with polished and brick forms; stone bricks, mossy cobblestone, chiseled stone and sandstone | — |
-| **Timberwright** (`timberwright`) | Birch and pine planks, parquet, shingles, crates, bookshelves and lattice | — |
-| **Lumen & Lantern** (`lumen_lanterns`) | Copper, silver and paper lanterns, sea lamps, and glowcap mushrooms in caves | Deepvein Ores, game 2.3 |
-| **Verdant Wilds** (`verdant_wilds`) | Lavender, bluebells, ferns, cattails, marigolds and snowdrops by biome; mossy boulders, fallen logs and moss blocks | Game 2.3 |
-| **Runic Arcana** (`runic_arcana`) | Lumina crystals and an altar that turns gloom essence into lumina. Wands of blinking, growth and light; runes of mending and daybreak | Game 2.3 |
-| **Wayfarer Stones** (`wayfarer_stones`) | Waystones to travel between, and return scrolls | Game 2.3 |
-| **Brassworks Engineering** (`brassworks`) | A cobblestone generator, a coal-fired drill rig and a crop harvester | Deepvein Ores, game 2.3 |
-| **Compact Blocks** (`compact_blocks`) | Compressed cobblestone (single and double), dirt, sand, gravel, cobbled slate, cobbled deepstone, red sand and black sand | game 2.5 |
-| **Feller & Vein** (`feller_and_vein`) | Chop down whole trees with an axe; sneak with a pickaxe to mine a whole ore vein | Game 2.3 |
-| **Cartographer** (`cartographer_hud`) | A live minimap with coordinates, biome and time. **M** changes its size or hides it | Game 2.3 |
-| **Survivalist's Kit** (`survivalist_kit`) | Bandages, medkits, trail rations, a bedroll, and campfires that cook meat and heal you | Game 2.3 |
-| **Builder's Wand** (`builders_wand`) | Extend a block face by 3×3 (builder's wand) or 5×5 (architect's wand) at once | Deepvein Ores, game 2.3 |
-| **Lift Blocks** (`lift_blocks`) | Jump on a lift block to rise to the next one; sneak to go down | Game 2.3 |
+| **Deepvein Ores** (`deepvein_ores`) | Zinc ore and deep zinc ore, raw zinc and zinc ingots, brass from the game's copper and zinc, blocks of zinc and brass | — |
+| **Forgewright Arsenal** (`forgewright`) | Brass and silver tools (pickaxe, axe, shovel, sword, hoe) and armor (helmet, chestplate, leggings, boots) | Deepvein Ores |
+| **Hearthside Kitchen** (`hearthside_kitchen`) | Berry bushes, wild in the forests and grown on farmland; flour from the game's wheat; hearty stew, garden salad, berry tart, carrot cake, potato dumplings and pumpkin loaf | — |
+| **Mason's Palette** (`masons_palette`) | Chiseled, tile and pillar forms of the game's stone, slate, granite, marble and basalt, with tile slabs and stairs | — |
+| **Timberwright** (`timberwright`) | Parquet floors, roof shingles with slabs and stairs, crates, bookshelves and lattice, from any wood | — |
+| **Lumen & Lantern** (`lumen_lanterns`) | Gold and iron lanterns, paper lanterns in red, yellow, blue and violet, and sea lamps | — |
+| **Verdant Wilds** (`verdant_wilds`) | Lavender, bluebells, marigolds, snowdrops, heather, marsh irises and fire lilies, each in its own biomes | — |
+| **Runic Arcana** (`runic_arcana`) | Lumina ore deep underground and an altar that turns gloom essence into lumina. Wands of blinking, growth and light; runes of mending and daybreak | Verdant Wilds (optional) |
+| **Wayfarer Stones** (`wayfarer_stones`) | Waystones named after their biome to travel between, and return scrolls | — |
+| **Brassworks Engineering** (`brassworks`) | A cobblestone generator, a drill rig that digs to the bottom of the world, and a crop harvester | Deepvein Ores |
+| **Compact Blocks** (`compact_blocks`) | Compressed cobblestone (single and double), dirt, sand, gravel, cobbled slate, cobbled deepstone, red sand and black sand | — |
+| **Feller & Vein** (`feller_and_vein`) | Chop down a whole tree of any wood with an axe; sneak with a pickaxe that can harvest the ore to mine a whole vein | — |
+| **Cartographer** (`cartographer_hud`) | A live minimap with coordinates, biome (the underground biome when you are below ground) and time. **M** changes its size or hides it | — |
+| **Survivalist's Kit** (`survivalist_kit`) | Bandages, medkits, trail rations, a bedroll, and campfires that cook the game's raw foods and heal you | — |
+| **Builder's Wand** (`builders_wand`) | Extend a block face by 3×3 (builder's wand) or 5×5 (architect's wand) at once, at any height | — |
+| **Lift Blocks** (`lift_blocks`) | Jump on a lift block to rise to the next one in the column; sneak to go down | — |
 
-"Game 2.3" means the mod uses mod API 1.1 (game version 2.3.0 or newer). The
-others only need mod API 1.0 (game 2.2.0). The launcher checks this for you.
+Every 2.0.0 mod needs game 2.5.0-snapshot.7 or newer (mod API 1.3); "Needs" lists only other mods.
+Each mod registers one or two achievements for its own content (16 in all; Lumen & Lantern and
+Cartographer have none). Cartographer draws its panel on the page itself, because mod API 1.3 has no
+way to draw on the screen or read a key: see [docs/api-gaps.md](docs/api-gaps.md) for that and the other
+things the API cannot do yet.
+
+### Versions
+
+- **2.0.0** is for game 2.5 (mod API 1.3), the mods as described here.
+- **1.0.0** is for game 2.3 and 2.4 (mod API 1.1). It stays published unchanged in `repository/`.
+
+Both versions are in the catalog. The launcher picks the version that fits the game version of each
+installation, so a 2.4 installation keeps 1.0.0 and a 2.5 installation gets 2.0.0.
 
 ### How things fit together
 
-- **Metals.** Smelt two raw ore with one coal to get two ingots. Bronze is 3 copper and 1 tin, which makes 4. Brass is 2 copper and 2 zinc, which makes 4. Bronze makes the better tools and the builder's wand. Brass makes gears for machines. Silver makes lanterns, the silver sword and the architect's wand.
-- **Farming.** Break tall grass for a chance at seeds, or find wild patches. Plant seeds on grass or dirt, and crops ripen in three stages. Right-click a ripe berry bush to pick it without uprooting it.
-- **Magic.** Lumina ore is deep underground (y 4–28) and needs a stone pickaxe. Each charge of a wand costs a lumina shard; the wand of light gets two lights per shard. The arcane altar turns one gloom essence (dropped by night creatures) into four shards.
-- **Machines.** Right-click a machine to collect what it made, or sneak + right-click to see its status. Fuel the drill rig by right-clicking it with coal: each coal digs 16 blocks. A machine only works while its chunk is loaded.
-- **Travel.** Each waystone is named after its biome. Right-click one to travel to its destination; sneak + right-click to change the destination.
+- **Metals.** Zinc ore sits with the game's copper and tin (y 115 to 195), deep zinc ore in the
+  Deepstone (y 12 to 44); both need a copper pickaxe. Smelt raw zinc into zinc ingots. Brass is 2 of
+  the game's copper ingots and 2 zinc ingots, which makes 4. Brass makes Forgewright's brass gear and
+  Brassworks' gears; silver gear, the builder's wand and the architect's wand use the game's own
+  silver and bronze ingots.
+- **Farming and food.** Find wild berry bushes in the forests. Plant berries on farmland: the bush
+  grows in three stages, and breaking a ripe one gives berries. Flour comes from the game's wheat,
+  and the dishes use the game's crops.
+- **Magic.** Lumina ore is deep underground (y 8 to 36) and needs a stone pickaxe. Each charge of a
+  wand costs a lumina shard, spent only when the wand does something; the wand of light gets two
+  lights per shard. The wand of growth moves the game's crops and other mods' crops one stage on, and
+  plants Verdant Wilds flowers on grass when that mod is installed. The arcane altar turns one gloom
+  essence (dropped by night creatures) into four lumina shards.
+- **Machines.** Right-click a machine to collect what it made, or sneak + right-click to see its
+  status. Fuel the drill rig by right-clicking it with coal or charcoal (16 blocks each) or a block
+  of coal (144). It mines like a stone pickaxe and stops at water, at blocks it cannot break and at
+  other Brassworks machines. The crop harvester picks ripe crops within 4 blocks, the game's and other
+  mods', and replants them; unripe crops are left alone. A machine only works while its chunk is loaded.
+- **Travel.** Each waystone is named after its biome. Right-click one to travel to its destination;
+  sneak + right-click to change the destination. A return scroll takes you back to the last one you used.
 
 ### Mods working together
 
-The mods share a few things at runtime, and each also works on its own:
+Each mod also works on its own. Mods only share content by name (`othermod:key`), through the mod API:
 
-- **Hearthside Kitchen** publishes `globalThis.havenCrops`:
-  - `next`: maps each growing stage to the stage after it.
-  - `ripe`: maps each ripe crop to what it resets to.
-  - `harvest(ripeId)`: what a harvest yields.
-  - `track(x, y, z)`: tells the growth timer about a crop placed by another mod.
-
-  The Runic Arcana wand of growth and the Brassworks crop harvester use it. Any other crop mod can publish the same shape.
-- **Feller & Vein** treats every block whose key ends in `_ore` as ore, so ores from other mods can be vein-mined too.
-- **Verdant Wilds** uses Mason's Palette mossy cobblestone in its boulders when that mod is installed. The wand of growth plants Verdant Wilds flowers when that mod is installed.
+- **Forgewright Arsenal** and **Brassworks Engineering** use Deepvein Ores' brass ingots.
+- **Runic Arcana**'s wand of growth and **Brassworks**' crop harvester read every crop by its block
+  names: the game's and any mod's `api.crops` crop, such as Hearthside Kitchen's berry bush.
+- **Runic Arcana**'s wand of growth plants Verdant Wilds flowers when that mod is installed.
+- **Feller & Vein** treats every block whose key ends in `_ore` as ore, so ores from other mods, such
+  as zinc ore, can be vein-mined too.
 
 ### Forgewright Arsenal: the numbers
 
@@ -97,6 +123,14 @@ node tools/build.mjs --bhmod ../path/to/Minecraft-2-Modding-Support
 
 Each mod becomes `dist/<id>-<version>.bhmod`.
 
+To check the 2.x mods against the game and each other (recipe clashes, things the game already has,
+scripts that reach outside the mod API, manifests), with a game checkout:
+
+```bash
+node tools/check.mjs --game ../Minecraft-2
+node --test tools/*.test.mjs          # the check script's own tests
+```
+
 ### Publishing to the launcher
 
 ```bash
@@ -113,7 +147,7 @@ folder into a profile's `mods` folder.
 
 ## Textures
 
-All 117 textures are 32×32 and generated by code in the same style as the game's
+All 113 textures are 32×32 and generated by code in the same style as the game's
 own art:
 - tileable noise mapped through muted color ramps
 - per-pixel grain
@@ -131,7 +165,6 @@ The script uses three files:
 - `tools/styles.mjs`: the material palettes and painters for surfaces, plants and items.
 - `tools/textures.mjs`: says which texture each mod gets.
 
-The whole set uses 117 of the 144 texture slots the game allows mods in one session.
 
 ## License
 

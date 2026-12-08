@@ -7,12 +7,23 @@
     {
       "id": "brassworks",
       "name": "Brassworks Engineering",
-      "description": "Brass machines: a cobblestone generator, a coal-fired drill rig that mines a shaft below it, and a crop harvester that replants.",
+      "description": "Brass machines: a cobblestone generator, a coal-fired drill rig that mines a shaft to the bottom of the world, and a crop harvester that picks and replants ripe crops.",
       "authors": [
         "Haven Unbound contributors"
       ],
       "license": "MIT",
       "versions": [
+        {
+          "version": "2.0.0",
+          "gameVersions": ">=2.5.0-snapshot.7",
+          "modApi": "^1.3.0",
+          "dependencies": {
+            "deepvein_ores": "^2.0.0"
+          },
+          "url": "mods/brassworks/brassworks-2.0.0.bhmod",
+          "sha256": "f4de8ed44a68fadf1e269d1b11eb96b900a9684f125f6fd9738dc41ce5fb22b2",
+          "size": 16564
+        },
         {
           "version": "1.0.0",
           "gameVersions": ">=2.3.0",
@@ -32,12 +43,20 @@
     {
       "id": "builders_wand",
       "name": "Builder's Wand",
-      "description": "Right-click a block face to extend it: the bronze wand places up to 9 blocks at once, the architect's wand up to 25.",
+      "description": "Right-click a block face to extend it: the builder's wand places up to 9 blocks at once, the architect's wand up to 25.",
       "authors": [
         "Haven Unbound contributors"
       ],
       "license": "MIT",
       "versions": [
+        {
+          "version": "2.0.0",
+          "gameVersions": ">=2.5.0-snapshot.7",
+          "modApi": "^1.3.0",
+          "url": "mods/builders_wand/builders_wand-2.0.0.bhmod",
+          "sha256": "3d820aee3350c9e856bf250ee5390f7d79efc8948c942c0abc5a332bad3f9ec4",
+          "size": 3807
+        },
         {
           "version": "1.0.0",
           "gameVersions": ">=2.3.0",
@@ -61,6 +80,14 @@
       "license": "MIT",
       "versions": [
         {
+          "version": "2.0.0",
+          "gameVersions": ">=2.5.0-snapshot.7",
+          "modApi": "^1.3.0",
+          "url": "mods/cartographer_hud/cartographer_hud-2.0.0.bhmod",
+          "sha256": "f876e6748b69acf7c50c6a625f50cc0466c9ea8283473ff1f6d531d3a1fd0f95",
+          "size": 3507
+        },
+        {
           "version": "1.0.0",
           "gameVersions": ">=2.3.0",
           "modApi": "^1.1.0",
@@ -73,12 +100,20 @@
     {
       "id": "compact_blocks",
       "name": "Compact Blocks",
-      "description": "Pack nine blocks into one: compressed cobblestone (twice over), dirt, sand and gravel, and blocks of coal.",
+      "description": "Pack nine blocks into one: compressed cobblestone (twice over), dirt, sand and gravel, and compressed cobbled slate, cobbled deepstone, red sand and black sand.",
       "authors": [
         "Haven Unbound contributors"
       ],
       "license": "MIT",
       "versions": [
+        {
+          "version": "2.0.0",
+          "gameVersions": ">=2.5.0-snapshot.7",
+          "modApi": "^1.3.0",
+          "url": "mods/compact_blocks/compact_blocks-2.0.0.bhmod",
+          "sha256": "8ac939f6e1c824fef2f56f02a3dfde298b0075cbdcfc64800e60f5b44a53bf3f",
+          "size": 15000
+        },
         {
           "version": "1.0.0",
           "gameVersions": ">=2.2.0",
@@ -92,12 +127,20 @@
     {
       "id": "deepvein_ores",
       "name": "Deepvein Ores",
-      "description": "Copper, tin, zinc and silver ores, ingots, bronze and brass alloys, and metal storage blocks. The material base for several Haven Unbound mods.",
+      "description": "Zinc ore (and its deep form), raw zinc and zinc ingots, brass from the game's copper and zinc, and blocks of zinc and brass. The brass and zinc base for several Haven Unbound mods.",
       "authors": [
         "Haven Unbound contributors"
       ],
       "license": "MIT",
       "versions": [
+        {
+          "version": "2.0.0",
+          "gameVersions": ">=2.5.0-snapshot.7",
+          "modApi": "^1.3.0",
+          "url": "mods/deepvein_ores/deepvein_ores-2.0.0.bhmod",
+          "sha256": "29048aa3287b8f79122267a74d3e3d574107fe8091c38e58dba8365ef9165441",
+          "size": 14575
+        },
         {
           "version": "1.0.0",
           "gameVersions": ">=2.2.0",
@@ -111,12 +154,20 @@
     {
       "id": "feller_and_vein",
       "name": "Feller & Vein",
-      "description": "Chop a whole tree by cutting its trunk with an axe, and mine a whole ore vein by sneaking with a pickaxe. Sneak to chop a single log.",
+      "description": "Chop a whole tree of any wood by cutting its trunk with an axe, and mine a whole ore vein by sneaking with a pickaxe that can harvest it. Sneak to chop a single log.",
       "authors": [
         "Haven Unbound contributors"
       ],
       "license": "MIT",
       "versions": [
+        {
+          "version": "2.0.0",
+          "gameVersions": ">=2.5.0-snapshot.7",
+          "modApi": "^1.3.0",
+          "url": "mods/feller_and_vein/feller_and_vein-2.0.0.bhmod",
+          "sha256": "5275a4d263fcb93097070d29a703a3c2c932f7e76c3952941724169f6fcbb695",
+          "size": 3134
+        },
         {
           "version": "1.0.0",
           "gameVersions": ">=2.3.0",
@@ -130,12 +181,23 @@
     {
       "id": "forgewright",
       "name": "Forgewright Arsenal",
-      "description": "Copper and bronze tool sets and a silver sword, slotting between stone and skyglass.",
+      "description": "Brass and silver gear the game lacks: a pickaxe, axe, shovel, sword and hoe of each, and a helmet, chestplate, leggings and boots of each. Brass needs Deepvein Ores; silver uses the game's silver ingot.",
       "authors": [
         "Haven Unbound contributors"
       ],
       "license": "MIT",
       "versions": [
+        {
+          "version": "2.0.0",
+          "gameVersions": ">=2.5.0-snapshot.7",
+          "modApi": "^1.3.0",
+          "dependencies": {
+            "deepvein_ores": "^2.0.0"
+          },
+          "url": "mods/forgewright/forgewright-2.0.0.bhmod",
+          "sha256": "64e0e99e522e304d15134ab43b804fa828f766765392e191ea5b489830185aad",
+          "size": 21091
+        },
         {
           "version": "1.0.0",
           "gameVersions": ">=2.2.0",
@@ -152,12 +214,20 @@
     {
       "id": "hearthside_kitchen",
       "name": "Hearthside Kitchen",
-      "description": "Wild wheat, tomatoes and berry bushes to find, plant and grow, and hearty meals to cook from them.",
+      "description": "Berry bushes to find in the forests and grow on farmland, flour from the game's wheat, and hearty dishes from the game's crops.",
       "authors": [
         "Haven Unbound contributors"
       ],
       "license": "MIT",
       "versions": [
+        {
+          "version": "2.0.0",
+          "gameVersions": ">=2.5.0-snapshot.7",
+          "modApi": "^1.3.0",
+          "url": "mods/hearthside_kitchen/hearthside_kitchen-2.0.0.bhmod",
+          "sha256": "caadf4286af3b3d62e7fe53bceedb5d09d9c349a698287524f8e7ba33c767ce5",
+          "size": 17098
+        },
         {
           "version": "1.0.0",
           "gameVersions": ">=2.3.0",
@@ -178,6 +248,14 @@
       "license": "MIT",
       "versions": [
         {
+          "version": "2.0.0",
+          "gameVersions": ">=2.5.0-snapshot.7",
+          "modApi": "^1.3.0",
+          "url": "mods/lift_blocks/lift_blocks-2.0.0.bhmod",
+          "sha256": "7c118752947e1216d1347ab9c691c3aada0802c6d5ada62a5b7390e0766deb39",
+          "size": 3816
+        },
+        {
           "version": "1.0.0",
           "gameVersions": ">=2.3.0",
           "modApi": "^1.1.0",
@@ -190,12 +268,20 @@
     {
       "id": "lumen_lanterns",
       "name": "Lumen & Lantern",
-      "description": "Copper and silver lanterns, paper lanterns, sea lamps, and glowcap mushrooms that light up caves.",
+      "description": "Gold and iron lanterns in the game's lantern shape, paper lanterns in four flower colours, and sea lamps.",
       "authors": [
         "Haven Unbound contributors"
       ],
       "license": "MIT",
       "versions": [
+        {
+          "version": "2.0.0",
+          "gameVersions": ">=2.5.0-snapshot.7",
+          "modApi": "^1.3.0",
+          "url": "mods/lumen_lanterns/lumen_lanterns-2.0.0.bhmod",
+          "sha256": "acb59fcebdedb7d71a5cbed683ae3d7f63c159c8ef939ecd22d72b3342420175",
+          "size": 20017
+        },
         {
           "version": "1.0.0",
           "gameVersions": ">=2.3.0",
@@ -212,12 +298,20 @@
     {
       "id": "masons_palette",
       "name": "Mason's Palette",
-      "description": "Marble, slate, basalt and limestone in the ground, with polished and brick versions, plus stone bricks, mossy cobblestone, chiseled stone and sandstone.",
+      "description": "Carved forms of the game's stones it lacks: chiseled blocks, tiles and pillars of stone, slate, granite, marble and basalt, with tile slabs and stairs.",
       "authors": [
         "Haven Unbound contributors"
       ],
       "license": "MIT",
       "versions": [
+        {
+          "version": "2.0.0",
+          "gameVersions": ">=2.5.0-snapshot.7",
+          "modApi": "^1.3.0",
+          "url": "mods/masons_palette/masons_palette-2.0.0.bhmod",
+          "sha256": "aaf55802d871b83410f93e3e707ef018f9993a3de537fe42cc16184d9104547f",
+          "size": 42986
+        },
         {
           "version": "1.0.0",
           "gameVersions": ">=2.2.0",
@@ -238,6 +332,17 @@
       "license": "MIT",
       "versions": [
         {
+          "version": "2.0.0",
+          "gameVersions": ">=2.5.0-snapshot.7",
+          "modApi": "^1.3.0",
+          "optionalDependencies": {
+            "verdant_wilds": "^2.0.0"
+          },
+          "url": "mods/runic_arcana/runic_arcana-2.0.0.bhmod",
+          "sha256": "a9f2fbf9c1cf3d5deca6669883ce0ce1928d761db860cd09afab4759ba0b54d1",
+          "size": 18171
+        },
+        {
           "version": "1.0.0",
           "gameVersions": ">=2.3.0",
           "modApi": "^1.1.0",
@@ -253,12 +358,20 @@
     {
       "id": "survivalist_kit",
       "name": "Survivalist's Kit",
-      "description": "Bandages, medkits, trail rations, a bedroll for skipping the night, and campfires that cook meat and warm you back to health.",
+      "description": "Bandages, medkits, trail rations, a bedroll for skipping the night, and campfires that cook the game's raw foods and warm you back to health.",
       "authors": [
         "Haven Unbound contributors"
       ],
       "license": "MIT",
       "versions": [
+        {
+          "version": "2.0.0",
+          "gameVersions": ">=2.5.0-snapshot.7",
+          "modApi": "^1.3.0",
+          "url": "mods/survivalist_kit/survivalist_kit-2.0.0.bhmod",
+          "sha256": "ec2777c349d4cd4f07186913ddbf1a25c46615842ab918a3ef2db909690063eb",
+          "size": 11844
+        },
         {
           "version": "1.0.0",
           "gameVersions": ">=2.3.0",
@@ -272,12 +385,20 @@
     {
       "id": "timberwright",
       "name": "Timberwright",
-      "description": "Birch and pine planks, parquet, roof shingles, crates, bookshelves and lattice for warmer wooden builds.",
+      "description": "Parquet floors, roof shingles with slabs and stairs, crates, bookshelves and lattice, from the planks of any wood.",
       "authors": [
         "Haven Unbound contributors"
       ],
       "license": "MIT",
       "versions": [
+        {
+          "version": "2.0.0",
+          "gameVersions": ">=2.5.0-snapshot.7",
+          "modApi": "^1.3.0",
+          "url": "mods/timberwright/timberwright-2.0.0.bhmod",
+          "sha256": "3554953ec9b842c45f412bd4fb922d52972d69ecab5a13e4b319272c1b419b36",
+          "size": 15087
+        },
         {
           "version": "1.0.0",
           "gameVersions": ">=2.2.0",
@@ -291,12 +412,20 @@
     {
       "id": "verdant_wilds",
       "name": "Verdant Wilds",
-      "description": "Lavender meadows, bluebell woods, ferns, cattails, marigolds and snowdrops, with mossy boulders and fallen logs across the biomes.",
+      "description": "Lavender, bluebells, marigolds and snowdrops, with heather, marsh irises and fire lilies, each growing in its own biomes.",
       "authors": [
         "Haven Unbound contributors"
       ],
       "license": "MIT",
       "versions": [
+        {
+          "version": "2.0.0",
+          "gameVersions": ">=2.5.0-snapshot.7",
+          "modApi": "^1.3.0",
+          "url": "mods/verdant_wilds/verdant_wilds-2.0.0.bhmod",
+          "sha256": "4f61ebc59ea41e16b392e7180154fa23353fb2f1f986848f9d9b09590805e498",
+          "size": 8504
+        },
         {
           "version": "1.0.0",
           "gameVersions": ">=2.3.0",
@@ -319,6 +448,14 @@
       ],
       "license": "MIT",
       "versions": [
+        {
+          "version": "2.0.0",
+          "gameVersions": ">=2.5.0-snapshot.7",
+          "modApi": "^1.3.0",
+          "url": "mods/wayfarer_stones/wayfarer_stones-2.0.0.bhmod",
+          "sha256": "207e59d944533319ad2df9665d3cb5be0f02f2335ae6b60e6c5c59d1e6afb561",
+          "size": 7460
+        },
         {
           "version": "1.0.0",
           "gameVersions": ">=2.3.0",

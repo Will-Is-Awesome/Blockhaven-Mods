@@ -299,5 +299,11 @@
         ]
       ]
     }
-  ]
+  ],
+  "achievements": {
+    "packed_tight": {
+      "name": "Packed Tight",
+      "hint": "Craft Double Compressed Cobblestone."
+    }
+  }
 }

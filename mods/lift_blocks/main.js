@@ -1,5 +1,6 @@
 // Lift Blocks: jump on a lift to rise to the next lift above, sneak to sink to the one below.
 // A lift finds the next lift in its column however far: up to the top of the world, down to its bottom.
+// Riding one up in Survival earns Going Up.
 export default function init(api) {
   const LIFT = api.id('lift_blocks:lift');
   let cooldown = 0, sneakUsed = false, lastVy = 0;
@@ -22,7 +23,11 @@ export default function init(api) {
     if (under < 0) return;
     if (jumped) {
       for (let ty = under + 1; ty < api.world.height - 2; ty++) {
-        if (api.world.getBlock(x, ty, z) === LIFT && free(x, ty + 1, z) && free(x, ty + 2, z)) { go(px, ty + 1, pz); return; }
+        if (api.world.getBlock(x, ty, z) === LIFT && free(x, ty + 1, z) && free(x, ty + 2, z)) {
+          go(px, ty + 1, pz);
+          if (st.mode === 'survival' && !api.achievements.has('going_up')) api.achievements.grant('going_up');
+          return;
+        }
       }
     } else if (sneakPress && st.onGround) {
       for (let ty = under - 1; ty >= 0; ty--) {

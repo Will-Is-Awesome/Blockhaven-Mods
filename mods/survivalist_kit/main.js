@@ -19,9 +19,10 @@ export default function init(api) {
       e.preventDefault();
       const raw = e.item, n = Math.min(e.count, 8);
       if (!api.player.take(raw, n)) return;
-      api.player.give(cooks.get(raw), n);
+      const done = cooks.get(raw);
+      api.player.give(done, n);
       api.ui.sound('place', [e.hit.x + 0.5, e.hit.y + 0.5, e.hit.z + 0.5]);
-      api.ui.toast(`Cooked ${n} ${api.items.info(raw).name} over the fire`);
+      api.ui.toast(`Cooked over the fire: ${api.items.info(done).name} ×${n}`);
       if (!api.achievements.has('camp_cook')) api.achievements.grant('camp_cook');
       return;
     }

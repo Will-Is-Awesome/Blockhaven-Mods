@@ -1,7 +1,24 @@
 # Mod API gaps
 
-Things the Haven Unbound 2.0.0 mods wanted that mod API 1.3 cannot do, how each mod works around
-it, and what a later API version could add.
+Things the Haven Unbound 2.0.0 mods wanted that mod API 1.3 (game 2.5) cannot do, how each mod works
+around it inside the API, and what a later API version could add. None of these is a defect of a
+mod: each mod does the nearest thing the API allows, and its test in the game's `tests/e2e/mods2.mjs`
+covers what it does instead.
+
+| Gap | Mods |
+| --- | --- |
+| [Ores: no deep form](#ores-no-deep-form) | deepvein_ores |
+| [Armor: no way to see what the player wears](#armor-no-way-to-see-what-the-player-wears) | forgewright |
+| [Blocks: no orientation for a full block](#blocks-no-orientation-for-a-full-block) | masons_palette |
+| [Crops: no wild form](#crops-no-wild-form) | hearthside_kitchen |
+| [Foods: no container left behind](#foods-no-container-left-behind) | hearthside_kitchen |
+| [Smelting: a mod cannot read the game's smelting list](#smelting-a-mod-cannot-read-the-games-smelting-list) | survivalist_kit |
+| [Smelting: no mod furnace or cooking block](#smelting-no-mod-furnace-or-cooking-block) | survivalist_kit |
+| [Crops: no way to tell a ripe crop or a crop's next stage](#crops-no-way-to-tell-a-ripe-crop-or-a-crops-next-stage) | runic_arcana, brassworks |
+| [Fuels: a mod cannot read the game's fuel list](#fuels-a-mod-cannot-read-the-games-fuel-list) | brassworks |
+| [Screen: no way to draw on the screen or read a key](#screen-no-way-to-draw-on-the-screen-or-read-a-key) | cartographer_hud |
+| [Blocks: no way to tell which item places a block form](#blocks-no-way-to-tell-which-item-places-a-block-form) | builders_wand |
+| [Breaking: `api.world.breakBlock` drops ignore the held tool](#breaking-apiworldbreakblock-drops-ignore-the-held-tool) | feller_and_vein |
 
 ## Ores: no deep form
 
@@ -116,7 +133,10 @@ it, and what a later API version could add.
   and a text line, placed after the game's canvas), listens for `keydown` on the page and reads
   `document.pointerLockElement` so M only acts while playing. Everything it shows comes from the
   API (`api.world`, `api.player`, `api.blocks.info`, `api.biomes.info`), but the page itself is
-  outside what the API keeps stable, and M can clash with a key the player binds in the game.
+  outside what the API keeps stable, and M can clash with a key the player binds in the game. This is
+  the one place a Haven Unbound mod reaches outside the mod API, and it does so only because the API
+  has no screen or key access: it is a gap in API 1.3, not a defect of the mod. `tools/check.mjs` still
+  passes it (it uses no `window.game`, shared global or import).
 - **Could add:** `api.ui.panel({ corner, width, height })` returning a canvas and a text line the
   game places and hides with its HUD, and `api.keys.register(name, defaultKey, fn)` listed in the
   game's Controls settings.
