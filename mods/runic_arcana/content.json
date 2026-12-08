@@ -73,84 +73,73 @@
         "runic_arcana:arcane_altar",
         1
       ],
-      "inputs": [
-        [
-          "COBBLE",
-          4
-        ],
-        [
-          "runic_arcana:lumina_shard",
-          4
-        ],
-        [
-          "GLASS",
-          1
-        ]
-      ]
+      "pattern": [
+        "LGL",
+        "LCL",
+        "CCC"
+      ],
+      "key": {
+        "L": "runic_arcana:lumina_shard",
+        "G": "GLASS",
+        "C": "COBBLE"
+      }
     },
     {
       "output": [
         "runic_arcana:wand_blink",
         1
       ],
-      "inputs": [
-        [
-          "STICK",
-          1
-        ],
-        [
-          "runic_arcana:lumina_shard",
-          4
-        ],
-        [
-          "SHARD",
-          1
-        ]
-      ]
+      "pattern": [
+        "LKL",
+        "LSL",
+        " S "
+      ],
+      "key": {
+        "L": "runic_arcana:lumina_shard",
+        "K": "SHARD",
+        "S": "STICK"
+      }
     },
     {
       "output": [
         "runic_arcana:wand_growth",
         1
       ],
-      "inputs": [
-        [
-          "STICK",
-          1
+      "pattern": [
+        "VLV",
+        "LSL",
+        " S "
+      ],
+      "key": {
+        "V": [
+          "LEAVES",
+          "BIRCH_LEAVES",
+          "PINE_LEAVES",
+          "REDWOOD_LEAVES",
+          "ACACIA_LEAVES",
+          "PALM_LEAVES",
+          "MANGROVE_LEAVES",
+          "MAPLE_LEAVES"
         ],
-        [
-          "runic_arcana:lumina_shard",
-          3
-        ],
-        [
-          [
-            "LEAVES",
-            "BIRCH_LEAVES",
-            "PINE_LEAVES"
-          ],
-          4
-        ]
-      ]
+        "L": "runic_arcana:lumina_shard",
+        "S": "STICK"
+      }
     },
     {
       "output": [
         "runic_arcana:wand_light",
         1
       ],
-      "inputs": [
-        [
-          "STICK",
-          1
-        ],
-        [
-          "runic_arcana:lumina_shard",
-          2
-        ],
-        [
-          "TORCH",
-          2
-        ]
-      ]
+      "pattern": [
+        "TLT",
+        "LSL",
+        " S "
+      ],
+      "key": {
+        "T": "TORCH",
+        "L": "runic_arcana:lumina_shard",
+        "S": "STICK"
+      }
     },
     {
       "output": [
@@ -197,9 +186,19 @@
     {
       "block": "runic_arcana:lumina_ore",
       "veinsPerChunk": 3,
-      "minY": 4,
-      "maxY": 28,
+      "minY": 8,
+      "maxY": 36,
       "size": 4
     }
-  ]
+  ],
+  "achievements": {
+    "green_thumb": {
+      "name": "Green Thumb",
+      "hint": "Grow a crop a stage with the Wand of Growth."
+    },
+    "gloom_to_glow": {
+      "name": "Gloom to Glow",
+      "hint": "Turn Gloom Essence into lumina at an Arcane Altar."
+    }
+  }
 }

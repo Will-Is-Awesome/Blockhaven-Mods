@@ -1,4 +1,48 @@
 // Runic Arcana: the arcane altar, three wands and two runes.
+//
+// The Wand of Growth moves crops one stage on: the game's crops and any mod's api.crops crop. A mod
+// cannot ask the game whether a block is a crop or what its next stage is (API gap), so stages are
+// read from block names: the game's are "<CROP>_<n>" (GAME_CROPS gives each crop's last stage), a
+// mod crop's are "mod:key", "mod:key~1", ... With Verdant Wilds loaded it also plants its flowers on
+// grass. Brassworks reads crops the same way, with its own copy of this logic.
+
+/**
+ * The game's crops (game 2.5, src/content.js CROPS): the name prefix of their stage blocks and their
+ * last stage. The pumpkin's last vine stage grows into a Pumpkin block, as in the game.
+ */
+export const GAME_CROPS = { WHEAT_CROP: 3, CARROT_CROP: 3, POTATO_CROP: 3, TOMATO_CROP: 3, FLAX_CROP: 3, PUMPKIN_VINE: 2 };
+export const GROWS_INTO = { PUMPKIN_VINE: 'PUMPKIN' };
+/** Verdant Wilds 2.0 flowers the wand plants on grass when that mod is loaded. */
+export const VERDANT_FLOWERS = ['lavender', 'bluebell', 'marigold', 'snowdrop', 'heather', 'marsh_iris', 'fire_lily'];
+
+/** "Is this block a crop stage, and what does it grow into": returns block id -> next stage's id, or null. */
+export function cropGrowth(api) {
+  const known = new Map();
+  const idOf = (name) => { try { return api.id(name); } catch { return null; } };
+  const isPlant = (id) => id !== null && api.blocks.info(id)?.shape === 'cross';
+  const look = (id) => {
+    const name = api.world.nameOf(id);
+    if (!name) return null;
+    if (name.includes(':')) {
+      // A mod crop: "mod:key" (stage 0), "mod:key~n"; the next stage is "mod:key~(n + 1)" if it exists.
+      const m = /^(.+?)(?:~(\d+))?$/.exec(name);
+      const stage = m[2] === undefined ? 0 : +m[2];
+      if (!isPlant(id) || (stage === 0 && !isPlant(idOf(`${m[1]}~1`)))) return null;
+      const next = idOf(`${m[1]}~${stage + 1}`);
+      return isPlant(next) ? next : null;
+    }
+    const m = /^(.+)_(\d+)$/.exec(name);
+    if (!m || !(m[1] in GAME_CROPS)) return null;
+    const stage = +m[2];
+    if (stage < GAME_CROPS[m[1]]) return idOf(`${m[1]}_${stage + 1}`);
+    return GROWS_INTO[m[1]] ? idOf(GROWS_INTO[m[1]]) : null;
+  };
+  return (id) => {
+    if (!known.has(id)) known.set(id, look(id));
+    return known.get(id);
+  };
+}
+
 export default function init(api) {
   const R = (k) => api.id(`runic_arcana:${k}`);
   const SHARD = R('lumina_shard'), ALTAR = R('arcane_altar'), WISP = R('wisp_light');
@@ -6,21 +50,20 @@ export default function init(api) {
   const RUNE_HEAL = R('rune_healing'), RUNE_DAY = R('rune_daybreak');
   const ESSENCE = api.id('ESSENCE');
   const DIRT = api.id('DIRT'), GRASS = api.id('GRASS');
-  let flowers = [api.id('FLOWER_RED'), api.id('FLOWER_YELLOW')];
-
-  api.events.on('ready', () => {
-    // Verdant Wilds flowers join the growth wand's bouquet when installed.
-    for (const k of ['lavender', 'bluebell', 'marigold']) { try { flowers.push(api.id(`verdant_wilds:${k}`)); } catch { /* not installed */ } }
-    flowers = [...new Set(flowers)];
-  });
+  const nextStage = cropGrowth(api);
+  // Verdant Wilds is an optional dependency: loaded before this mod when present, so its names resolve now.
+  const flowers = [];
+  for (const k of VERDANT_FLOWERS) { try { flowers.push(api.id(`verdant_wilds:${k}`)); } catch { /* Verdant Wilds is not loaded */ } }
 
   const sparkle = (x, y, z) => api.ui.sound('place', [x + 0.5, y + 0.5, z + 0.5]);
+  const noShard = () => api.ui.toast('You need a lumina shard to use this');
   const pay = (n = 1) => {
     if (api.player.take(SHARD, n)) return true;
-    api.ui.toast('You need a lumina shard to use this');
+    noShard();
     return false;
   };
   const isAir = (x, y, z) => api.world.getBlock(x, y, z) === 0;
+  const earn = (key) => { if (!api.achievements.has(key)) api.achievements.grant(key); };
 
   function blink() {
     const eye = api.player.eye(), d = api.player.look();
@@ -37,26 +80,26 @@ export default function init(api) {
     api.ui.sound('splash');
   }
 
+  // Within 2 blocks of the block looked at: crops grow one stage, bare dirt grows grass, and (with
+  // Verdant Wilds) open grass sometimes sprouts a flower. A shard is spent only if something changed,
+  // and nothing changes without a shard to pay with.
   function grow(hit) {
     if (!hit) return;
-    const crops = globalThis.havenCrops;
-    let changed = 0;
+    if (api.player.stats().mode !== 'creative' && api.player.count(SHARD) < 1) { noShard(); return; }
+    let changed = 0, crops = 0;
     for (let dx = -2; dx <= 2; dx++) for (let dz = -2; dz <= 2; dz++) for (let dy = -1; dy <= 1; dy++) {
       const x = hit.x + dx, y = hit.y + dy, z = hit.z + dz, b = api.world.getBlock(x, y, z);
-      if (crops && crops.next.has(b)) {
-        const n = crops.next.get(b);
-        api.world.setBlock(x, y, z, n);
-        if (crops.next.has(n)) crops.track(x, y, z);
-        changed++;
-      } else if (b === DIRT && isAir(x, y + 1, z)) { api.world.setBlock(x, y, z, GRASS); changed++; }
-      else if (b === GRASS && isAir(x, y + 1, z) && Math.random() < 0.12) {
-        api.world.setBlock(x, y + 1, z, flowers[Math.floor(Math.random() * flowers.length)]);
-        changed++;
+      const next = b ? nextStage(b) : null;
+      if (next !== null) { if (api.world.setBlock(x, y, z, next)) { changed++; crops++; } }
+      else if (b === DIRT && isAir(x, y + 1, z)) { if (api.world.setBlock(x, y, z, GRASS)) changed++; }
+      else if (b === GRASS && flowers.length && isAir(x, y + 1, z) && Math.random() < 0.12) {
+        if (api.world.setBlock(x, y + 1, z, flowers[Math.floor(Math.random() * flowers.length)])) changed++;
       }
     }
     if (!changed) { api.ui.toast('Nothing here to grow'); return; }
     if (!pay()) return;
     sparkle(hit.x, hit.y, hit.z);
+    if (crops) earn('green_thumb');
   }
 
   function light(hit) {
@@ -79,6 +122,7 @@ export default function init(api) {
       if (!api.player.take(ESSENCE, 1)) return;
       api.player.give(SHARD, 4);
       sparkle(e.hit.x, e.hit.y, e.hit.z);
+      earn('gloom_to_glow');
       return;
     }
     switch (e.item) {

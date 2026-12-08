@@ -8,8 +8,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Tex, N } from './paint.mjs';
 import {
-  PAL, stone, soil, grainy, metalOre, crystalOre, metalBlock, bricks, polished, veined, planks, cobble, moss, compressed,
-  blades, stem, leaf, blossom, berryDots, bush, tool, wand, ingot, lump, gear, dustPile, shard, sphere, bowl, toolUV,
+  PAL, stone, soil, grainy, metalOre, crystalOre, metalBlock, bricks, polished, planks, cobble, compressed,
+  blades, stem, leaf, blossom, berryDots, bush, tool, armorPiece, wand, ingot, lump, gear, dustPile, shard, sphere, bowl, toolUV,
   hex, tones, ramp, mix3, mul3, fbm, clamp,
 } from './styles.mjs';
 
@@ -18,68 +18,36 @@ const defs = [];
 const def = (mod, name, fn) => defs.push({ mod, name, fn });
 
 // ===== Deepvein Ores =====
-const METALS = { copper: PAL.copper, tin: PAL.tin, zinc: PAL.zinc, silver: PAL.silver };
-for (const [m, pal] of Object.entries(METALS)) {
-  def('deepvein_ores', `${m}_ore`, (t) => metalOre(t, pal, { n: m === 'silver' ? 4 : 5 }));
-  def('deepvein_ores', `raw_${m}`, (t) => lump(t, PAL.stone, { flecks: pal, r: 8.5 }));
-}
-for (const [m, pal] of Object.entries({ ...METALS, bronze: PAL.bronze, brass: PAL.brass })) {
+// Zinc only (the game has copper, tin, silver and bronze); the deep form sits in Deepstone.
+const DEEPSTONE = [[44, 46, 54], [58, 60, 70], [72, 74, 84], [88, 90, 100], [104, 106, 116]];
+def('deepvein_ores', 'zinc_ore', (t) => metalOre(t, PAL.zinc, { n: 5 }));
+def('deepvein_ores', 'deep_zinc_ore', (t) => metalOre(t, PAL.zinc, { n: 5, base: DEEPSTONE }));
+def('deepvein_ores', 'raw_zinc', (t) => lump(t, PAL.stone, { flecks: PAL.zinc, r: 8.5 }));
+for (const [m, pal] of Object.entries({ zinc: PAL.zinc, brass: PAL.brass })) {
   def('deepvein_ores', `${m}_ingot`, (t) => ingot(t, pal));
   def('deepvein_ores', `${m}_block`, (t) => metalBlock(t, pal));
 }
 
 // ===== Forgewright Arsenal =====
-for (const [m, pal] of Object.entries({ copper: PAL.copper, bronze: PAL.bronze })) {
-  for (const type of ['pickaxe', 'axe', 'shovel', 'sword']) def('forgewright', `${m}_${type}`, (t) => tool(t, type, pal));
+// Brass and silver (the game has copper, bronze, iron, skyglass and emberforged gear).
+for (const [m, pal] of Object.entries({ brass: PAL.brass, silver: PAL.silver })) {
+  for (const type of ['pickaxe', 'axe', 'shovel', 'sword', 'hoe']) def('forgewright', `${m}_${type}`, (t) => tool(t, type, pal));
+  ['helmet', 'chestplate', 'leggings', 'boots'].forEach((piece, slot) => def('forgewright', `${m}_${piece}`, (t) => armorPiece(t, slot, pal)));
 }
-def('forgewright', 'silver_sword', (t) => tool(t, 'sword', PAL.silver));
 
 // ===== Hearthside Kitchen =====
-const WHEAT = [[120, 98, 44], [158, 132, 62], [190, 164, 84], [214, 192, 112], [232, 216, 150]];
+// The berry bush (an api.crops crop), berries, flour and dishes; the game has the wheat, tomato,
+// carrot, potato and pumpkin crops, bread and tomato soup.
+const WHEAT = [[120, 98, 44], [158, 132, 62], [190, 164, 84], [214, 192, 112], [232, 216, 150]]; // also the Brassworks harvester
 const TOMATO = [[96, 20, 18], [146, 36, 28], [184, 58, 40], [210, 92, 66], [228, 140, 112]];
 const BERRY = [[46, 22, 70], [74, 36, 104], [104, 56, 140], [140, 92, 176], [184, 150, 210]];
-def('hearthside_kitchen', 'wheat_1', (t) => blades(t, 14, { minH: 5, maxH: 12, olive: 0 }));
-def('hearthside_kitchen', 'wheat_2', (t) => blades(t, 13, { minH: 10, maxH: 20, olive: 0.2 }));
-def('hearthside_kitchen', 'wheat_3', (t) => {
-  blades(t, 12, { pal: WHEAT, minH: 18, maxH: 28, olive: 0 });
-  for (let k = 0; k < 9; k++) {                       // ears of grain
-    const x = 4 + t.rnd() * 24, y = 3 + t.rnd() * 6;
-    for (let i = 0; i < 6; i++) { t.put(Math.round(x + (i % 2)), Math.round(y + i), t.grain(ramp(WHEAT, 0.8 - i * 0.07), 6)); }
-  }
-});
-def('hearthside_kitchen', 'tomato_1', (t) => { stem(t, 16, 20); leaf(t, 16, 26, -1, 5); leaf(t, 17, 24, 1, 5); });
-def('hearthside_kitchen', 'tomato_2', (t) => {
-  for (const x0 of [10, 22]) stem(t, x0, 6);
-  bush(t, PAL.leaf, { top: 8 });
-});
-def('hearthside_kitchen', 'tomato_3', (t) => {
-  for (const x0 of [10, 22]) stem(t, x0, 6);
-  bush(t, PAL.leaf, { top: 8 });
-  for (let k = 0; k < 6; k++) {
-    const cx = 6 + t.rnd() * 20, cy = 10 + t.rnd() * 14;
-    t.each((x, y, px, py) => { const l = sphere(px, py, cx, cy, 2.6); if (l !== null) t.set(x, y, t.grain(ramp(TOMATO, 0.15 + l * 0.8), 4)); });
-  }
-});
-def('hearthside_kitchen', 'berry_1', (t) => bush(t, PAL.leaf, { top: 18 }));
-def('hearthside_kitchen', 'berry_2', (t) => { bush(t, PAL.leaf, { top: 9 }); berryDots(t, 6, [[60, 92, 40], [90, 120, 54], [130, 150, 80]], [5, 10, 27, 28]); });
-def('hearthside_kitchen', 'berry_3', (t) => { bush(t, PAL.leaf, { top: 9 }); berryDots(t, 16, BERRY, [5, 10, 27, 28], 1.5); });
-def('hearthside_kitchen', 'wheat', (t) => {
-  t.shape((px, py) => {
-    const [u, v] = toolUV(px, py);
-    for (const off of [-2.2, 0, 2.2]) {
-      const vv = v - off - u * off * 0.03;
-      if (u > 15 && u < 28 && Math.abs(vv) < 1.3 - (u - 15) * 0.02) return ramp(WHEAT, 0.5 + (u - 15) * 0.02 - vv * 0.15 + (Math.floor(u) % 2 ? 0.08 : 0));
-      if (u >= 2 && u <= 15 && Math.abs(vv - (15 - u) * off * 0.02) < 0.6) return ramp(WHEAT, 0.3);
-    }
-    if (u > 11.5 && u < 13.5 && Math.abs(v) < 3.6) return ramp([[90, 60, 30], [130, 90, 46]], 0.6);
-    return null;
-  });
-});
-def('hearthside_kitchen', 'tomato', (t) => t.shape((px, py) => {
-  if (Math.abs(px - 16) < 4 && py > 6 && py < 9 && Math.abs(px - 16) + (py - 6) < 6) return ramp(PAL.leaf, 0.5);
-  const l = sphere(px, py, 16, 18, 10, 9);
-  return l === null ? null : ramp(TOMATO, 0.12 + l * 0.85);
-}));
+const CARROT = [[120, 50, 10], [168, 78, 18], [206, 110, 30], [232, 146, 56], [244, 184, 104]];
+const PASTRY = [[130, 82, 36], [176, 122, 62], [208, 160, 96], [228, 196, 140]];
+// Berry bush stages, first to ripe: a sprig, a low bush, a bush in flower, a bush heavy with berries.
+def('hearthside_kitchen', 'berry_bush_0', (t) => { stem(t, 16, 18, PAL.leaf); leaf(t, 16, 27, -1, 5, PAL.leaf); leaf(t, 17, 23, 1, 5, PAL.leaf); leaf(t, 15, 20, -1, 4, PAL.leaf); });
+def('hearthside_kitchen', 'berry_bush_1', (t) => bush(t, PAL.leaf, { top: 18 }));
+def('hearthside_kitchen', 'berry_bush_2', (t) => { bush(t, PAL.leaf, { top: 10 }); berryDots(t, 9, PAL.cloth, [5, 11, 27, 27], 1.1); });
+def('hearthside_kitchen', 'berry_bush_3', (t) => { bush(t, PAL.leaf, { top: 9 }); berryDots(t, 16, BERRY, [5, 10, 27, 28], 1.5); });
 def('hearthside_kitchen', 'berries', (t) => {
   const pts = [[12, 14], [18, 12], [15, 19], [21, 18], [10, 21], [17, 24], [23, 23]];
   t.shape((px, py) => {
@@ -96,15 +64,6 @@ def('hearthside_kitchen', 'flour', (t) => t.shape((px, py) => {
   if ((dx / 11) ** 2 + (dy / 11) ** 2 < 1 && py > 11) return ramp(PAL.cloth, 0.55 - dx * 0.02 - dy * 0.015);
   return null;
 }));
-def('hearthside_kitchen', 'bread', (t) => t.shape((px, py) => {
-  const dx = px - 16, dy = py - 18;
-  if ((dx / 13) ** 2 + (dy / 8) ** 2 > 1) return null;
-  const crust = [[110, 62, 26], [150, 92, 40], [186, 128, 62], [214, 166, 98]];
-  let f = 0.35 + (-dy) * 0.04 - dx * 0.01;
-  for (const c of [-6, 0, 6]) if (Math.abs(dx - c - dy * 0.4) < 0.8 && dy < 2) f = 0.85;
-  return ramp(crust, f);
-}));
-def('hearthside_kitchen', 'tomato_soup', (t) => bowl(t, TOMATO));
 def('hearthside_kitchen', 'hearty_stew', (t) => bowl(t, [[70, 40, 20], [104, 62, 32], [134, 88, 48], [160, 116, 70]], { chunks: [[150, 110, 40], [200, 150, 60], [220, 120, 70]] }));
 def('hearthside_kitchen', 'garden_salad', (t) => bowl(t, PAL.leaf, { chunks: TOMATO }));
 def('hearthside_kitchen', 'berry_tart', (t) => t.shape((px, py) => {
@@ -114,42 +73,99 @@ def('hearthside_kitchen', 'berry_tart', (t) => t.shape((px, py) => {
   if ((dx / 13) ** 2 + (dy / 5) ** 2 < 1) return (dx / 11) ** 2 + (dy / 3.6) ** 2 < 1 ? ramp(BERRY, 0.3 + t.rnd() * 0.4) : ramp(pastry, 0.75);
   return null;
 }));
+// A carrot cake: a round sponge with an orange top and a slice of carrot.
+def('hearthside_kitchen', 'carrot_cake', (t) => t.shape((px, py) => {
+  const dx = px - 16;
+  if (py > 15 && py < 25 && Math.abs(dx) < 12) return ramp(PASTRY, 0.55 - (py - 15) * 0.03 + (py === 19.5 ? -0.2 : 0));
+  if ((dx / 12) ** 2 + ((py - 15) / 4.5) ** 2 < 1) return ramp(CARROT, 0.35 + t.rnd() * 0.3 - (py - 15) * 0.04);
+  if (Math.abs(dx - 2) < 1.5 && py > 7 && py < 12) return ramp(PAL.leaf, 0.5);
+  return null;
+}));
+// Potato dumplings: three pale round dumplings.
+def('hearthside_kitchen', 'potato_dumplings', (t) => t.shape((px, py) => {
+  const DOUGH = [[150, 128, 86], [190, 168, 120], [218, 200, 156], [238, 226, 192]];
+  let best = null;
+  for (const [cx, cy, r] of [[11, 19, 6], [21, 19, 6], [16, 12, 5.5]]) { const l = sphere(px, py, cx, cy, r); if (l !== null) best = Math.max(best ?? 0, l); }
+  return best === null ? null : ramp(DOUGH, 0.15 + best * 0.8);
+}));
+// A pumpkin loaf: an orange-brown loaf with a split top.
+def('hearthside_kitchen', 'pumpkin_loaf', (t) => t.shape((px, py) => {
+  const dx = px - 16, dy = py - 18;
+  const LOAF = [[120, 58, 18], [166, 88, 30], [204, 124, 48], [226, 160, 80]];
+  if (Math.abs(dx) > 13 || dy > 7 || dy < -7 + (dx / 13) ** 2 * 4) return null;
+  if (Math.abs(dx) < 9 && Math.abs(dy + 4 - (dx / 13) ** 2 * 4) < 0.8) return ramp(LOAF, 0.9);
+  return ramp(LOAF, 0.4 - dy * 0.035 - dx * 0.01);
+}));
 
 // ===== Mason's Palette =====
-const STONES = {
-  marble: { pal: [[188, 184, 176], [206, 202, 194], [222, 219, 212], [234, 232, 226], [244, 243, 240]], vein: [130, 128, 130] },
-  slate: { pal: [[46, 52, 60], [60, 66, 74], [74, 80, 88], [88, 94, 102], [104, 110, 118]], bands: true },
-  basalt: { pal: [[30, 30, 34], [42, 42, 46], [56, 55, 58], [70, 68, 70], [86, 84, 84]] },
-  limestone: { pal: [[170, 160, 132], [186, 176, 148], [200, 190, 162], [212, 204, 178], [224, 218, 196]], bands: true },
+// Chiseled, tile and pillar forms of five of the game's stones (the game has the raw, polished and
+// brick forms and their slabs and stairs). Colours follow each game stone; the patterns are our own.
+const FAMS = {
+  stone: { pal: PAL.stone, vein: null },
+  slate: { pal: [[40, 46, 58], [52, 59, 72], [64, 72, 86], [78, 87, 100], [96, 104, 116]], vein: null },
+  granite: { pal: [[132, 96, 90], [152, 112, 104], [170, 128, 118], [186, 144, 132], [200, 162, 150]], speck: true },
+  marble: { pal: [[200, 199, 196], [214, 213, 210], [226, 225, 222], [236, 236, 233], [246, 246, 244]], vein: [150, 148, 150] },
+  basalt: { pal: [[28, 28, 32], [40, 40, 44], [52, 52, 57], [66, 66, 71], [82, 82, 87]], vein: null },
 };
-for (const [k, s] of Object.entries(STONES)) {
-  def('masons_palette', k, (t) => (s.vein ? veined(t, s.pal, s.vein) : s.bands ? veined(t, s.pal, null, { bands: true }) : stone(t, s.pal, { cracks: 6, strata: 0.02 })));
-  def('masons_palette', `polished_${k}`, (t) => polished(t, s.pal));
-  def('masons_palette', `${k}_bricks`, (t) => bricks(t, s.pal, s.pal.map((c) => mul3(c, 0.6)), { w: 16, h: 8 }));
-}
-def('masons_palette', 'stone_bricks', (t) => bricks(t, PAL.stone, [[60, 59, 57], [74, 72, 69], [88, 86, 82]], { w: 16, h: 8 }));
-def('masons_palette', 'mossy_cobble', (t) => { cobble(t); moss(t, 0.45); });
-def('masons_palette', 'chiseled_stone', (t) => {
-  polished(t, PAL.stone);
-  t.each((x, y) => {
-    const dx = Math.abs(x + 0.5 - 16), dy = Math.abs(y + 0.5 - 16);
-    const ring = Math.max(dx, dy);
-    if (ring > 9.5 && ring < 11) t.scale(x, y, 0.72);
-    else if (ring > 11 && ring < 12) t.scale(x, y, 1.08);
-    if (dx + dy < 6.5 && dx + dy > 5) t.scale(x, y, 0.75);
-    if (dx + dy < 2.5) t.scale(x, y, 0.8);
+// A dressed surface in the family's colours (flecks for granite, veins for marble).
+const dressed = (t, s) => {
+  polished(t, s.pal, { border: false });
+  if (s.vein) {
+    t.each((x, y, px, py) => {
+      const w = fbm(px, py, 2, 4, t.seed + 9), v = Math.abs(Math.sin((px * 0.22 + py * 0.17 + w * 7) * 1.3));
+      if (v < 0.07) t.tint(x, y, s.vein, 0.45 * (1 - v / 0.07));
+    });
+  }
+  if (s.speck) for (let k = 0; k < 40; k++) t.set(t.ri(N), t.ri(N), ramp(s.pal, t.rnd() < 0.5 ? 0.05 : 0.95));
+};
+for (const [k, s] of Object.entries(FAMS)) {
+  // Chiseled: a sunk frame round a raised diamond with a sunk centre.
+  def('masons_palette', `chiseled_${k}`, (t) => {
+    dressed(t, s);
+    t.each((x, y) => {
+      const dx = Math.abs(x + 0.5 - 16), dy = Math.abs(y + 0.5 - 16), ring = Math.max(dx, dy), d = dx + dy;
+      if (ring > 14.5) t.scale(x, y, 0.7);
+      else if (ring > 10.5 && ring < 12) t.scale(x, y, 0.72);
+      else if (ring > 12 && ring < 13) t.scale(x, y, 1.1);
+      if (d < 8.5 && d > 7) t.scale(x, y, 0.74);
+      else if (d < 7 && d > 6) t.scale(x, y, 1.1);
+      if (d < 2.5) t.scale(x, y, 0.78);
+    });
   });
-});
-const SANDSTONE = [[160, 136, 92], [180, 156, 110], [196, 174, 128], [210, 190, 146], [222, 206, 166]];
-def('masons_palette', 'sandstone', (t) => veined(t, SANDSTONE, null, { bands: true }));
-def('masons_palette', 'sandstone_top', (t) => grainy(t, SANDSTONE, { ripple: 0.02, grain: 0.4 }));
-def('masons_palette', 'sandstone_bricks', (t) => bricks(t, SANDSTONE, SANDSTONE.map((c) => mul3(c, 0.65)), { w: 16, h: 8 }));
+  // Tiles: four square tiles a side, each a slightly different tone, with thin grout.
+  def('masons_palette', `${k}_tiles`, (t) => {
+    dressed(t, s);
+    const tone = Array.from({ length: 16 }, () => 0.9 + t.rnd() * 0.2);
+    t.each((x, y) => {
+      const tx = x % 8, ty = y % 8;
+      if (tx === 7 || ty === 7) { t.scale(x, y, 0.62); return; }
+      t.scale(x, y, tone[Math.floor(y / 8) * 4 + Math.floor(x / 8)] * (tx === 0 || ty === 0 ? 1.08 : tx === 6 || ty === 6 ? 0.9 : 1));
+    });
+  });
+  // Pillar side: a shaft with vertical flutes between a capital and a base band.
+  def('masons_palette', `${k}_pillar`, (t) => {
+    dressed(t, s);
+    t.each((x, y) => {
+      if (y < 4 || y > 27) { t.scale(x, y, y === 3 || y === 28 ? 0.7 : y === 0 || y === 31 ? 0.8 : 1.08); return; }
+      const fl = x % 6;
+      t.scale(x, y, x === 0 || x === 31 ? 0.75 : fl === 0 ? 0.68 : fl === 1 ? 0.85 : fl === 4 ? 1.1 : 1);
+    });
+  });
+  // Pillar top: the shaft's round end in a square frame.
+  def('masons_palette', `${k}_pillar_top`, (t) => {
+    dressed(t, s);
+    t.each((x, y) => {
+      const r = Math.hypot(x + 0.5 - 16, y + 0.5 - 16), e = Math.min(x, y, N - 1 - x, N - 1 - y);
+      if (e === 0) t.scale(x, y, 0.72);
+      if (r > 12 && r < 13.2) t.scale(x, y, 0.7);
+      else if (r < 12 && r > 11) t.scale(x, y, 1.1);
+      else if (r < 6.5 && r > 5.5) t.scale(x, y, 0.82);
+    });
+  });
+}
 
 // ===== Timberwright =====
-const BIRCH_P = [[168, 146, 104], [188, 166, 122], [204, 184, 140], [218, 200, 158], [230, 216, 178]];
 const PINE_P = [[78, 52, 34], [98, 68, 44], [118, 84, 56], [136, 100, 68], [152, 116, 82]];
-def('timberwright', 'birch_planks', (t) => planks(t, BIRCH_P));
-def('timberwright', 'pine_planks', (t) => planks(t, PINE_P));
 def('timberwright', 'parquet', (t) => {
   const s = t.seed;
   t.each((x, y, px, py) => {
@@ -193,6 +209,7 @@ def('timberwright', 'bookshelf', (t) => {
     }
   }
 });
+def('timberwright', 'bookshelf_top', (t) => planks(t, PAL.planks, { boards: 4 }));
 def('timberwright', 'lattice', (t) => {
   t.clear();
   t.each((x, y, px, py) => {
@@ -203,7 +220,11 @@ def('timberwright', 'lattice', (t) => {
 });
 
 // ===== Lumen & Lantern =====
+// Gold and iron lanterns (the game has copper and silver ones), paper lanterns dyed with the game's
+// flowers, and the sea lamp; the game has the glowshroom.
 const GLOW = [[176, 108, 44], [214, 150, 66], [238, 192, 104], [250, 222, 156], [255, 242, 204]];
+const GOLD = [[110, 76, 14], [164, 120, 24], [206, 162, 40], [234, 200, 76], [250, 232, 150]];
+const IRON = [[58, 60, 64], [86, 88, 92], [116, 118, 122], [146, 148, 150], [178, 180, 182]];
 const lantern = (t, frame, glow = GLOW) => {
   t.each((x, y, px, py) => {
     const e = Math.min(x, y, N - 1 - x, N - 1 - y);
@@ -213,19 +234,22 @@ const lantern = (t, frame, glow = GLOW) => {
     t.set(x, y, t.grain(ramp(glow, 0.2 + g * 0.75 + (fbm(px, py, 4, 2, t.seed) - 0.5) * 0.2), 3));
   });
 };
-def('lumen_lanterns', 'copper_lantern', (t) => lantern(t, PAL.copper));
-def('lumen_lanterns', 'silver_lantern', (t) => lantern(t, PAL.silver, [[150, 180, 200], [190, 214, 228], [218, 234, 242], [236, 246, 250], [252, 254, 255]]));
-def('lumen_lanterns', 'paper_lantern', (t) => {
-  const RED = [[120, 30, 26], [168, 52, 38], [206, 86, 56], [232, 132, 90], [246, 186, 140]];
+def('lumen_lanterns', 'gold_lantern', (t) => lantern(t, GOLD));
+def('lumen_lanterns', 'iron_lantern', (t) => lantern(t, IRON, [[190, 120, 60], [226, 162, 84], [244, 204, 126], [252, 230, 176], [255, 246, 218]]));
+const paperLantern = (t, paper) => {
   t.each((x, y, px, py) => {
     const e = Math.min(y, N - 1 - y);
     if (e < 3) { t.set(x, y, t.grain(ramp(PAL.wood, 0.25), 4)); return; }
     const g = 1 - Math.abs(px - 16) / 18;
     let f = 0.35 + g * 0.5 + (fbm(px, py, 8, 2, t.seed, 2) - 0.5) * 0.15;
     if (y % 6 === 0) f -= 0.2;
-    t.set(x, y, t.grain(ramp(RED, f), 3));
+    t.set(x, y, t.grain(ramp(paper, f), 3));
   });
-});
+};
+def('lumen_lanterns', 'paper_lantern', (t) => paperLantern(t, [[120, 30, 26], [168, 52, 38], [206, 86, 56], [232, 132, 90], [246, 186, 140]]));
+def('lumen_lanterns', 'yellow_paper_lantern', (t) => paperLantern(t, [[132, 96, 18], [188, 144, 30], [226, 190, 52], [244, 218, 104], [252, 238, 170]]));
+def('lumen_lanterns', 'blue_paper_lantern', (t) => paperLantern(t, [[24, 38, 104], [40, 64, 156], [70, 100, 196], [116, 146, 224], [176, 196, 242]]));
+def('lumen_lanterns', 'violet_paper_lantern', (t) => paperLantern(t, [[62, 24, 96], [96, 44, 142], [132, 76, 182], [170, 120, 214], [210, 176, 238]]));
 def('lumen_lanterns', 'sea_lamp', (t) => {
   t.each((x, y, px, py) => {
     const dx = Math.abs(px - 16), dy = Math.abs(py - 16);
@@ -235,19 +259,9 @@ def('lumen_lanterns', 'sea_lamp', (t) => {
     t.set(x, y, t.grain(ramp(PAL.sky, f), 3));
   });
 });
-def('lumen_lanterns', 'glowcap', (t) => {
-  const CAP = [[40, 84, 92], [60, 130, 132], [96, 186, 176], [160, 230, 210], [220, 252, 238]];
-  for (const [cx, base, h, r] of [[11, 31, 12, 5], [21, 31, 8, 4], [16, 31, 17, 6]]) {
-    for (let y = base; y > base - h; y--) for (let x = cx - 1; x <= cx; x++) t.put(x, y, t.grain(ramp(PAL.bone, 0.6 - (x - cx) * 0.2), 4));
-    const top = base - h;
-    for (let y = -r; y <= 1; y++) for (let x = -r - 1; x <= r + 1; x++) {
-      if ((x / (r + 1)) ** 2 + (y / r) ** 2 > 1) continue;
-      t.put(cx + x, top + y, t.grain(ramp(CAP, 0.35 - y * 0.08 + (t.rnd() < 0.12 ? 0.4 : 0)), 4));
-    }
-  }
-});
 
 // ===== Verdant Wilds =====
+// Flowers the game lacks; the game has ferns, cattails, moss, boulders and fallen logs.
 const LAV = [[70, 52, 110], [98, 76, 146], [128, 104, 178], [164, 140, 206], [200, 184, 230]];
 def('verdant_wilds', 'lavender', (t) => {
   blades(t, 7, { minH: 8, maxH: 16, olive: 0.6 });
@@ -269,28 +283,6 @@ def('verdant_wilds', 'bluebell', (t) => {
   }
   leaf(t, 12, 28, -1, 7); leaf(t, 20, 27, 1, 7);
 });
-def('verdant_wilds', 'fern', (t) => {
-  const FERN = [[34, 64, 34], [46, 86, 42], [62, 108, 52], [84, 130, 66], [110, 152, 84]];
-  for (const [ang, len] of [[-2.1, 22], [-1.57, 26], [-1.0, 22], [-2.6, 16], [-0.5, 16]]) {
-    for (let i = 0; i < len; i++) {
-      const bend = i * i * 0.004;
-      const x = 16 + Math.cos(ang) * i + (ang < -1.57 ? -bend : bend) * 3, y = 31 + Math.sin(ang) * i + bend * 2.5;
-      t.put(Math.round(x), Math.round(y), t.grain(ramp(FERN, 0.3), 4));
-      const w = Math.round(Math.sin((i / len) * Math.PI) * 4);
-      for (let j = 1; j <= w; j++) for (const sd of [-1, 1]) {
-        t.put(Math.round(x - Math.sin(ang) * j * sd), Math.round(y + Math.cos(ang) * j * sd - j * 0.4), t.grain(ramp(FERN, 0.45 + j * 0.08), 5));
-      }
-    }
-  }
-});
-def('verdant_wilds', 'cattail', (t) => {
-  blades(t, 8, { minH: 12, maxH: 24, olive: 0.4 });
-  for (const x of [10, 17, 23]) {
-    const top = 2 + t.ri(5);
-    for (let y = top; y < 32; y++) t.put(x, y, t.grain(ramp(PAL.grass, 0.4), 4));
-    for (let y = top + 3; y < top + 11; y++) for (let dx = -1; dx <= 1; dx++) t.put(x + dx, y, t.grain(ramp([[60, 36, 22], [90, 56, 32], [118, 78, 46]], 0.5 - dx * 0.2), 5));
-  }
-});
 def('verdant_wilds', 'marigold', (t) => {
   stem(t, 16, 14); leaf(t, 16, 26, -1); leaf(t, 17, 22, 1);
   blossom(t, 16, 12, [[150, 72, 18], [196, 108, 26], [226, 146, 40], [240, 184, 80]], [[90, 46, 20], [120, 64, 28]], 9, 3.2);
@@ -304,14 +296,34 @@ def('verdant_wilds', 'snowdrop', (t) => {
     t.put(bx, by + 5, [120, 160, 90]);
   }
 });
-def('verdant_wilds', 'moss_block', (t) => {
-  const s = t.seed;
-  t.each((x, y, px, py) => t.set(x, y, t.grain(ramp(PAL.leaf, fbm(px, py, 4, 3, s) * 0.55 + t.rnd() * 0.3 + 0.1), 5)));
-  for (let k = 0; k < 50; k++) t.scale(t.ri(N), t.ri(N), t.rnd() < 0.5 ? 0.8 : 1.15);
+// Heather (highland steppe, shrubland): low woody sprigs with tight pink-mauve bells.
+def('verdant_wilds', 'heather', (t) => {
+  const HEATH = [[110, 44, 92], [148, 64, 124], [186, 96, 158], [214, 138, 186], [236, 184, 214]];
+  for (const x0 of [6, 11, 16, 21, 26]) {
+    let x = x0 + t.rnd() * 2 - 1;
+    const top = 10 + t.ri(8);
+    for (let y = 31; y > top; y--) { t.put(Math.round(x), y, t.grain(ramp([[70, 52, 40], [96, 74, 52], [70, 96, 56]], y > 24 ? 0.4 : 0.9), 4)); x += (t.rnd() - 0.5) * 0.5; }
+    for (let y = top - 2; y < top + 9; y++) for (const dx of [-1, 1]) if (t.rnd() < 0.8) t.put(Math.round(x) + dx, y, t.grain(ramp(HEATH, 0.3 + t.rnd() * 0.5), 5));
+  }
+});
+// Marsh iris (swamp, mangrove coast): sword leaves and a violet flower with a gold flash.
+def('verdant_wilds', 'marsh_iris', (t) => {
+  for (const [x0, h, lean] of [[11, 18, -0.15], [14, 22, -0.05], [19, 21, 0.06], [22, 16, 0.18]]) {
+    let x = x0;
+    for (let k = 0; k < h; k++) { for (const dx of [0, 1]) t.put(Math.round(x) + dx, 31 - k, t.grain(ramp(PAL.leaf, 0.35 + k / h * 0.4 - dx * 0.1), 4)); x += lean; }
+  }
+  stem(t, 16, 9);
+  blossom(t, 16, 8, [[64, 40, 120], [96, 64, 168], [132, 100, 206], [176, 150, 232]], [[200, 150, 30], [240, 200, 70]], 3, 4);
+});
+// Fire lily (savanna): a tall stem with a red-orange trumpet flower.
+def('verdant_wilds', 'fire_lily', (t) => {
+  stem(t, 16, 11); leaf(t, 16, 27, -1, 7); leaf(t, 17, 23, 1, 7); leaf(t, 16, 18, -1, 5);
+  blossom(t, 16, 9, [[150, 26, 14], [204, 52, 20], [236, 96, 30], [250, 160, 70]], [[240, 210, 90], [255, 236, 150]], 6, 3.4);
 });
 
 // ===== Runic Arcana =====
-def('runic_arcana', 'lumina_ore', (t) => crystalOre(t, PAL.lumina, { n: 4, base: PAL.stone.map((c) => mul3(c, 0.85)), glow: true }));
+// Lumina ore lies deep (y 8 to 36, below the game's iron), mostly in Deepstone: painted on it.
+def('runic_arcana', 'lumina_ore', (t) => crystalOre(t, PAL.lumina, { n: 4, base: DEEPSTONE, glow: true }));
 def('runic_arcana', 'lumina_shard', (t) => shard(t, PAL.lumina));
 def('runic_arcana', 'wand_blink', (t) => wand(t, PAL.lumina, { band: PAL.silver }));
 def('runic_arcana', 'wand_growth', (t) => wand(t, [[40, 90, 40], [60, 130, 56], [96, 170, 80], [150, 210, 120], [210, 240, 180]]));
@@ -324,8 +336,10 @@ def('runic_arcana', 'wisp_light', (t) => {
     else if (d < 5.4 && (x + y) % 2 === 0) t.set(x, y, ramp(GLOW, 0.4));
   });
 });
+// The slate grey the runes and waystones are cut from.
+const RUNE_SLATE = [[46, 52, 60], [60, 66, 74], [74, 80, 88], [88, 94, 102], [104, 110, 118]];
 const rune = (t, glyph, ink) => {
-  const SLATE = STONES.slate.pal;
+  const SLATE = RUNE_SLATE;
   t.shape((px, py) => {
     const dx = px - 16, dy = py - 16;
     if (Math.abs(dx) > 11 || Math.abs(dy) > 13 || Math.abs(dx) + Math.abs(dy) > 21) return null;
@@ -336,7 +350,7 @@ const rune = (t, glyph, ink) => {
 def('runic_arcana', 'rune_healing', (t) => rune(t, (dx, dy) => (Math.abs(dx) < 1.3 && Math.abs(dy) < 7) || (Math.abs(dy) < 1.3 && Math.abs(dx) < 6), [[120, 30, 40], [190, 70, 70], [240, 140, 130]]));
 def('runic_arcana', 'rune_daybreak', (t) => rune(t, (dx, dy) => { const r = Math.hypot(dx, dy + 2); return (r < 4) || (dy < 7 && dy > 5.5 && Math.abs(dx) < 8) || (r > 6 && r < 7.4 && dy < 0 && Math.abs(dx) < 7 && Math.abs(Math.atan2(dy + 2, dx) * 6 % 1) < 0.35); }, GLOW));
 def('runic_arcana', 'altar_top', (t) => {
-  polished(t, STONES.slate.pal);
+  polished(t, RUNE_SLATE);
   t.each((x, y, px, py) => {
     const r = Math.hypot(px - 16, py - 16);
     if (r > 10 && r < 11.5) t.set(x, y, ramp(PAL.lumina, 0.6 + t.rnd() * 0.2));
@@ -346,7 +360,7 @@ def('runic_arcana', 'altar_top', (t) => {
   });
 });
 def('runic_arcana', 'altar_side', (t) => {
-  bricks(t, STONES.slate.pal, STONES.slate.pal.map((c) => mul3(c, 0.6)), { w: 16, h: 8 });
+  bricks(t, RUNE_SLATE, RUNE_SLATE.map((c) => mul3(c, 0.6)), { w: 16, h: 8 });
   for (let x = 2; x < 30; x++) if (x % 4 !== 3) t.set(x, 3, ramp(PAL.lumina, 0.55 + (x % 4) * 0.1));
 });
 
@@ -397,15 +411,16 @@ def('compact_blocks', 'double_compressed_cobble', (t) => compressed(t, cobbleBas
 def('compact_blocks', 'compressed_dirt', (t) => compressed(t, (u) => soil(u), 1));
 def('compact_blocks', 'compressed_sand', (t) => compressed(t, (u) => grainy(u, PAL.sand), 1));
 def('compact_blocks', 'compressed_gravel', (t) => compressed(t, (u) => cobble(u, [[78, 74, 70], [98, 93, 88], [118, 112, 105], [138, 131, 122], [156, 149, 140]], { stones: 28 }), 1));
-def('compact_blocks', 'coal_block', (t) => {
-  const s = t.seed;
-  t.each((x, y, px, py) => {
-    const e = Math.min(x, y, N - 1 - x, N - 1 - y);
-    const f = fbm(px, py, 4, 3, s) * 0.5 + t.rnd() * 0.3 + (e < 2 ? -0.2 : 0) + (vnoiseFacet(px, py, s) ? 0.35 : 0);
-    t.set(x, y, t.grain(ramp(PAL.coal, f), 3));
-  });
-});
-function vnoiseFacet(px, py, s) { return fbm(px, py, 16, 1, s + 9) > 0.78; }
+// The 2.5 materials with no storage form of their own.
+const SLATE_COBBLE = [[60, 64, 70], [76, 80, 88], [92, 96, 104], [108, 112, 120], [124, 128, 136]];
+const DEEP_COBBLE = [[40, 42, 50], [54, 56, 66], [68, 70, 80], [84, 86, 96], [100, 102, 112]];
+const RED_SAND = [[150, 78, 38], [170, 94, 48], [188, 110, 60], [204, 128, 76], [218, 148, 96]];
+const BLACK_SAND = [[26, 26, 30], [38, 38, 43], [52, 52, 58], [68, 68, 74], [86, 86, 92]];
+const DARK_MORTAR = [[30, 31, 36], [40, 41, 46], [50, 51, 56]];
+def('compact_blocks', 'compressed_cobbled_slate', (t) => compressed(t, (u) => cobble(u, SLATE_COBBLE, { mortar: DARK_MORTAR, stones: 14 }), 1));
+def('compact_blocks', 'compressed_cobbled_deepstone', (t) => compressed(t, (u) => cobble(u, DEEP_COBBLE, { mortar: DARK_MORTAR, stones: 9 }), 1));
+def('compact_blocks', 'compressed_red_sand', (t) => compressed(t, (u) => grainy(u, RED_SAND), 1));
+def('compact_blocks', 'compressed_black_sand', (t) => compressed(t, (u) => grainy(u, BLACK_SAND), 1));
 
 // ===== Survivalist's Kit =====
 def('survivalist_kit', 'bandage', (t) => t.shape((px, py) => {

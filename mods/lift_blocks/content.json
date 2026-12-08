@@ -20,7 +20,7 @@
           4
         ],
         [
-          "SHARD",
+          "COPPER_INGOT",
           1
         ],
         [
@@ -29,5 +29,11 @@
         ]
       ]
     }
-  ]
+  ],
+  "achievements": {
+    "going_up": {
+      "name": "Going Up",
+      "hint": "Ride a Lift Block up to the next one."
+    }
+  }
 }

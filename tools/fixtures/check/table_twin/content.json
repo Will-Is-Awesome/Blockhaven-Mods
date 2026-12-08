@@ -1,0 +1,7 @@
+{
+  "blocks": { "bench": { "name": "Joiner's Bench", "texture": "#8a6a44" } },
+  "recipes": [
+    { "output": "table_twin:bench", "pattern": ["PP", "PP"],
+      "key": { "P": ["PLANKS", "BIRCH_PLANKS", "PINE_PLANKS", "REDWOOD_PLANKS", "ACACIA_PLANKS", "PALM_PLANKS", "MANGROVE_PLANKS", "MAPLE_PLANKS"] } }
+  ]
+}

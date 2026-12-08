@@ -1,19 +1,29 @@
 // Survivalist's Kit: bandages, medkits, the bedroll and campfires.
+//
+// A campfire is not a furnace (a mod cannot make a block one), so right-clicking it with a raw food
+// cooks up to 8 at once here. A mod cannot read the game's smelting list either, so COOKING copies
+// its raw -> cooked foods (game 2.5: src/recipes.js SMELTS).
+
+/** The game's raw foods and what its furnace cooks them into, by vanilla name. */
+export const COOKING = { MEAT_RAW: 'MEAT_COOKED', POTATO: 'BAKED_POTATO', CARROT: 'ROASTED_CARROT' };
+
 export default function init(api) {
   const K = (k) => api.id(`survivalist_kit:${k}`);
   const BANDAGE = K('bandage'), MEDKIT = K('medkit'), BEDROLL = K('bedroll'), CAMPFIRE = K('campfire');
-  const RAW = api.id('MEAT_RAW'), COOKED = api.id('MEAT_COOKED');
+  const cooks = new Map(Object.entries(COOKING).map(([raw, done]) => [api.id(raw), api.id(done)]));
   let regen = 0; // health still to restore from a bandage
 
   api.events.on('useItem', (e) => {
     const s = () => api.player.stats();
-    if (e.hit && e.hit.id === CAMPFIRE && e.item === RAW) {
+    if (e.hit && e.hit.id === CAMPFIRE && cooks.has(e.item)) {
       e.preventDefault();
-      const n = Math.min(e.count, 8);
-      if (!api.player.take(RAW, n)) return;
-      api.player.give(COOKED, n);
+      const raw = e.item, n = Math.min(e.count, 8);
+      if (!api.player.take(raw, n)) return;
+      const done = cooks.get(raw);
+      api.player.give(done, n);
       api.ui.sound('place', [e.hit.x + 0.5, e.hit.y + 0.5, e.hit.z + 0.5]);
-      api.ui.toast(`Cooked ${n} meat over the fire`);
+      api.ui.toast(`Cooked over the fire: ${api.items.info(done).name} ×${n}`);
+      if (!api.achievements.has('camp_cook')) api.achievements.grant('camp_cook');
       return;
     }
     if (e.item === BANDAGE) {

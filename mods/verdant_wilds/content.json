@@ -1,63 +1,14 @@
 {
   "blocks": {
-    "lavender": {
-      "name": "Lavender",
-      "texture": "textures/lavender.png",
-      "shape": "cross"
-    },
-    "bluebell": {
-      "name": "Bluebells",
-      "texture": "textures/bluebell.png",
-      "shape": "cross"
-    },
-    "fern": {
-      "name": "Fern",
-      "texture": "textures/fern.png",
-      "shape": "cross"
-    },
-    "cattail": {
-      "name": "Cattails",
-      "texture": "textures/cattail.png",
-      "shape": "cross"
-    },
-    "marigold": {
-      "name": "Marigold",
-      "texture": "textures/marigold.png",
-      "shape": "cross"
-    },
-    "snowdrop": {
-      "name": "Snowdrops",
-      "texture": "textures/snowdrop.png",
-      "shape": "cross"
-    },
-    "moss_block": {
-      "name": "Moss Block",
-      "texture": "textures/moss_block.png",
-      "hardness": 0.6,
-      "tool": "shovel",
-      "sound": "grass"
-    }
+    "lavender": { "name": "Lavender", "texture": "textures/lavender.png", "shape": "cross" },
+    "bluebell": { "name": "Bluebells", "texture": "textures/bluebell.png", "shape": "cross" },
+    "marigold": { "name": "Marigold", "texture": "textures/marigold.png", "shape": "cross" },
+    "snowdrop": { "name": "Snowdrops", "texture": "textures/snowdrop.png", "shape": "cross" },
+    "heather": { "name": "Heather", "texture": "textures/heather.png", "shape": "cross" },
+    "marsh_iris": { "name": "Marsh Iris", "texture": "textures/marsh_iris.png", "shape": "cross" },
+    "fire_lily": { "name": "Fire Lily", "texture": "textures/fire_lily.png", "shape": "cross" }
   },
-  "recipes": [
-    {
-      "output": [
-        "verdant_wilds:moss_block",
-        2
-      ],
-      "inputs": [
-        [
-          [
-            "LEAVES",
-            "BIRCH_LEAVES",
-            "PINE_LEAVES"
-          ],
-          2
-        ],
-        [
-          "DIRT",
-          1
-        ]
-      ]
-    }
-  ]
+  "achievements": {
+    "field_botanist": { "name": "Field Botanist", "hint": "Pick each of the seven Verdant Wilds flowers." }
+  }
 }

@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "old_api",
+  "name": "Old API",
+  "version": "2.0.0",
+  "gameVersions": ">=2.5.0-snapshot.7",
+  "modApi": "^1.1.0",
+  "entrypoints": { "content": "content.json" }
+}

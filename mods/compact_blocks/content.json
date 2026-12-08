@@ -35,12 +35,33 @@
       "tool": "shovel",
       "sound": "sand"
     },
-    "coal_block": {
-      "name": "Block of Coal",
-      "texture": "textures/coal_block.png",
-      "hardness": 2.5,
+    "compressed_cobbled_slate": {
+      "name": "Compressed Cobbled Slate",
+      "texture": "textures/compressed_cobbled_slate.png",
+      "hardness": 3.5,
       "tool": "pickaxe",
       "tier": 1
+    },
+    "compressed_cobbled_deepstone": {
+      "name": "Compressed Cobbled Deepstone",
+      "texture": "textures/compressed_cobbled_deepstone.png",
+      "hardness": 4,
+      "tool": "pickaxe",
+      "tier": 1
+    },
+    "compressed_red_sand": {
+      "name": "Compressed Red Sand",
+      "texture": "textures/compressed_red_sand.png",
+      "hardness": 1.2,
+      "tool": "shovel",
+      "sound": "sand"
+    },
+    "compressed_black_sand": {
+      "name": "Compressed Black Sand",
+      "texture": "textures/compressed_black_sand.png",
+      "hardness": 1.2,
+      "tool": "shovel",
+      "sound": "sand"
     }
   },
   "recipes": [
@@ -49,12 +70,14 @@
         "compact_blocks:compressed_cobble",
         1
       ],
-      "inputs": [
-        [
-          "COBBLE",
-          9
-        ]
-      ]
+      "pattern": [
+        "XXX",
+        "XXX",
+        "XXX"
+      ],
+      "key": {
+        "X": "COBBLE"
+      }
     },
     {
       "output": [
@@ -73,12 +96,14 @@
         "compact_blocks:double_compressed_cobble",
         1
       ],
-      "inputs": [
-        [
-          "compact_blocks:compressed_cobble",
-          9
-        ]
-      ]
+      "pattern": [
+        "XXX",
+        "XXX",
+        "XXX"
+      ],
+      "key": {
+        "X": "compact_blocks:compressed_cobble"
+      }
     },
     {
       "output": [
@@ -97,12 +122,14 @@
         "compact_blocks:compressed_dirt",
         1
       ],
-      "inputs": [
-        [
-          "DIRT",
-          9
-        ]
-      ]
+      "pattern": [
+        "XXX",
+        "XXX",
+        "XXX"
+      ],
+      "key": {
+        "X": "DIRT"
+      }
     },
     {
       "output": [
@@ -121,12 +148,14 @@
         "compact_blocks:compressed_sand",
         1
       ],
-      "inputs": [
-        [
-          "SAND",
-          9
-        ]
-      ]
+      "pattern": [
+        "XXX",
+        "XXX",
+        "XXX"
+      ],
+      "key": {
+        "X": "SAND"
+      }
     },
     {
       "output": [
@@ -145,12 +174,14 @@
         "compact_blocks:compressed_gravel",
         1
       ],
-      "inputs": [
-        [
-          "GRAVEL",
-          9
-        ]
-      ]
+      "pattern": [
+        "XXX",
+        "XXX",
+        "XXX"
+      ],
+      "key": {
+        "X": "GRAVEL"
+      }
     },
     {
       "output": [
@@ -166,27 +197,113 @@
     },
     {
       "output": [
-        "compact_blocks:coal_block",
+        "compact_blocks:compressed_cobbled_slate",
         1
+      ],
+      "pattern": [
+        "XXX",
+        "XXX",
+        "XXX"
+      ],
+      "key": {
+        "X": "COBBLED_SLATE"
+      }
+    },
+    {
+      "output": [
+        "COBBLED_SLATE",
+        9
       ],
       "inputs": [
         [
-          "COAL",
-          9
+          "compact_blocks:compressed_cobbled_slate",
+          1
         ]
       ]
     },
     {
       "output": [
-        "COAL",
+        "compact_blocks:compressed_cobbled_deepstone",
+        1
+      ],
+      "pattern": [
+        "XXX",
+        "XXX",
+        "XXX"
+      ],
+      "key": {
+        "X": "COBBLED_DEEPSTONE"
+      }
+    },
+    {
+      "output": [
+        "COBBLED_DEEPSTONE",
         9
       ],
       "inputs": [
         [
-          "compact_blocks:coal_block",
+          "compact_blocks:compressed_cobbled_deepstone",
+          1
+        ]
+      ]
+    },
+    {
+      "output": [
+        "compact_blocks:compressed_red_sand",
+        1
+      ],
+      "pattern": [
+        "XXX",
+        "XXX",
+        "XXX"
+      ],
+      "key": {
+        "X": "RED_SAND"
+      }
+    },
+    {
+      "output": [
+        "RED_SAND",
+        9
+      ],
+      "inputs": [
+        [
+          "compact_blocks:compressed_red_sand",
+          1
+        ]
+      ]
+    },
+    {
+      "output": [
+        "compact_blocks:compressed_black_sand",
+        1
+      ],
+      "pattern": [
+        "XXX",
+        "XXX",
+        "XXX"
+      ],
+      "key": {
+        "X": "BLACK_SAND"
+      }
+    },
+    {
+      "output": [
+        "BLACK_SAND",
+        9
+      ],
+      "inputs": [
+        [
+          "compact_blocks:compressed_black_sand",
           1
         ]
       ]
     }
-  ]
+  ],
+  "achievements": {
+    "packed_tight": {
+      "name": "Packed Tight",
+      "hint": "Craft Double Compressed Cobblestone."
+    }
+  }
 }
