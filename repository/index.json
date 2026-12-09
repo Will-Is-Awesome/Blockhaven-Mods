@@ -14,6 +14,17 @@
       "license": "MIT",
       "versions": [
         {
+          "version": "2.1.1",
+          "gameVersions": ">=2.5.1",
+          "modApi": "^1.4.0",
+          "dependencies": {
+            "deepvein_ores": "^2.0.0"
+          },
+          "url": "mods/brassworks/brassworks-2.1.1.bhmod",
+          "sha256": "cb688bd7ec8ccd021e6628415971442259334e7c65cdaa44e32f8c4999e878ee",
+          "size": 17252
+        },
+        {
           "version": "2.1.0",
           "gameVersions": ">=2.5.1",
           "modApi": "^1.4.0",
@@ -161,6 +172,14 @@
       "license": "MIT",
       "versions": [
         {
+          "version": "2.1.1",
+          "gameVersions": ">=2.5.1",
+          "modApi": "^1.4.0",
+          "url": "mods/deepvein_ores/deepvein_ores-2.1.1.bhmod",
+          "sha256": "e1c91209c2e778c11fb82335ab1e32996258c3d8d5575e8710a3120d297c115f",
+          "size": 14790
+        },
+        {
           "version": "2.1.0",
           "gameVersions": ">=2.5.1",
           "modApi": "^1.4.0",
@@ -274,6 +293,14 @@
       ],
       "license": "MIT",
       "versions": [
+        {
+          "version": "2.1.1",
+          "gameVersions": ">=2.5.1",
+          "modApi": "^1.4.0",
+          "url": "mods/hearthside_kitchen/hearthside_kitchen-2.1.1.bhmod",
+          "sha256": "11577487e971f749008ad43bb5ce37c7619528421441e55f6a268cd4f22bc43a",
+          "size": 19147
+        },
         {
           "version": "2.1.0",
           "gameVersions": ">=2.5.1",
@@ -401,6 +428,17 @@
       ],
       "license": "MIT",
       "versions": [
+        {
+          "version": "2.1.1",
+          "gameVersions": ">=2.5.1",
+          "modApi": "^1.4.0",
+          "optionalDependencies": {
+            "verdant_wilds": "^2.0.0"
+          },
+          "url": "mods/runic_arcana/runic_arcana-2.1.1.bhmod",
+          "sha256": "1d00d5acf3b91dffba908e17fd71388e7f73eaa98bd0c72af6f9730d30ded66a",
+          "size": 17787
+        },
         {
           "version": "2.1.0",
           "gameVersions": ">=2.5.1",
