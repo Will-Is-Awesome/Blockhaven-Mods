@@ -1,9 +1,12 @@
-// Hearthside Kitchen: wild ripe berry bushes in the forests, and two achievements.
+// Hearthside Kitchen: wild berry bushes in the forests, and two achievements.
 //
 // The berry bush is an api.crops crop (content.json): berries plant it on farmland, it grows like
-// the game's crops, and breaking it harvests it. Wild bushes are its ripe stage, set on forest
-// grass when a chunk generates; they are the only source of berries. Like any crop off farmland, a
-// wild bush pops off (dropping its berries) when a block next to it changes (API gap: no wild form).
+// the game's crops, and breaking it harvests it. Its wild form (`berry_bush~wild`, mod API 1.4) is
+// set on forest grass when a chunk generates: it never grows, stays put when the blocks around it
+// change, and drops what a ripe bush drops. It is the only source of berries.
+//
+// Worlds from the 2.0.0 mod may still hold the old wild bushes (the ripe crop stage on grass);
+// those keep working as before.
 
 // Forest biomes that get wild bushes; only those this game has (api.biomes.keys) are used.
 export const BUSH_BIOMES = ['forest', 'birch_forest', 'taiga', 'redwood_rainforest', 'amber_woods'];
@@ -11,6 +14,7 @@ const WOODS = ['', 'BIRCH_', 'PINE_', 'REDWOOD_', 'ACACIA_', 'PALM_', 'MANGROVE_
 
 export default function init(api) {
   const RIPE = api.id('hearthside_kitchen:berry_bush~3');
+  const WILD = api.id('hearthside_kitchen:berry_bush~wild');
   const TART = api.id('hearthside_kitchen:berry_tart');
   const AIR = api.id('AIR'), GRASS = api.id('GRASS');
   const forests = new Set(api.biomes.keys.filter((k) => BUSH_BIOMES.includes(k)));
@@ -36,12 +40,13 @@ export default function init(api) {
       const x = c.x0 + Math.floor(c.random(c.cx, 3 + i, c.cz, 73) * 16), z = c.z0 + Math.floor(c.random(c.cx, 3 + i, c.cz, 74) * 16);
       if (!forests.has(c.biome(x, z))) continue;
       const y = ground(c, x, z);
-      if (y > 0) c.setBlock(x, y + 1, z, RIPE);
+      if (y > 0) c.setBlock(x, y + 1, z, WILD);
     }
   });
 
-  api.events.on('blockBroken', ({ id }) => {
-    if (id === RIPE && !api.achievements.has('bramble_picker')) api.achievements.grant('bramble_picker');
+  // Only the player's own picking counts (by is null), not a bush another mod's script breaks.
+  api.events.on('blockBroken', ({ id, by }) => {
+    if (by == null && (id === RIPE || id === WILD) && !api.achievements.has('bramble_picker')) api.achievements.grant('bramble_picker');
   });
   api.events.on('craft', ({ id }) => {
     if (id === TART && !api.achievements.has('sweet_tooth')) api.achievements.grant('sweet_tooth');

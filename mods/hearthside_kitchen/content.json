@@ -2,8 +2,8 @@
   "items": {
     "berries": { "name": "Wild Berries", "texture": "textures/berries.png", "food": 2, "saturation": 1 },
     "flour": { "name": "Flour", "texture": "textures/flour.png" },
-    "hearty_stew": { "name": "Hearty Stew", "texture": "textures/hearty_stew.png", "food": 10, "saturation": 14, "stack": 16 },
-    "garden_salad": { "name": "Garden Salad", "texture": "textures/garden_salad.png", "food": 6, "saturation": 7, "stack": 16 },
+    "hearty_stew": { "name": "Hearty Stew", "texture": "textures/hearty_stew.png", "food": 10, "saturation": 14, "stack": 16, "returns": "BOWL" },
+    "garden_salad": { "name": "Garden Salad", "texture": "textures/garden_salad.png", "food": 6, "saturation": 7, "stack": 16, "returns": "BOWL" },
     "berry_tart": { "name": "Berry Tart", "texture": "textures/berry_tart.png", "food": 8, "saturation": 9, "stack": 16 },
     "carrot_cake": { "name": "Carrot Cake", "texture": "textures/carrot_cake.png", "food": 7, "saturation": 8, "stack": 16 },
     "potato_dumplings": { "name": "Potato Dumplings", "texture": "textures/potato_dumplings.png", "food": 6, "saturation": 6, "stack": 16 },
@@ -11,8 +11,8 @@
   },
   "recipes": [
     { "output": ["hearthside_kitchen:flour", 1], "inputs": [["WHEAT", 2]] },
-    { "output": ["hearthside_kitchen:hearty_stew", 1], "inputs": [["MEAT_COOKED", 1], ["TOMATO", 1], ["POTATO", 1]] },
-    { "output": ["hearthside_kitchen:garden_salad", 1], "inputs": [["TOMATO", 1], ["hearthside_kitchen:berries", 2], ["APPLE", 1]] },
+    { "output": ["hearthside_kitchen:hearty_stew", 1], "inputs": [["MEAT_COOKED", 1], ["TOMATO", 1], ["POTATO", 1], ["BOWL", 1]] },
+    { "output": ["hearthside_kitchen:garden_salad", 1], "inputs": [["TOMATO", 1], ["hearthside_kitchen:berries", 2], ["APPLE", 1], ["BOWL", 1]] },
     { "output": ["hearthside_kitchen:berry_tart", 1], "inputs": [["hearthside_kitchen:berries", 4], ["hearthside_kitchen:flour", 1]] },
     { "output": ["hearthside_kitchen:carrot_cake", 1], "inputs": [["CARROT", 2], ["hearthside_kitchen:flour", 2]] },
     { "output": ["hearthside_kitchen:potato_dumplings", 2], "inputs": [["POTATO", 2], ["hearthside_kitchen:flour", 1]] },
@@ -23,6 +23,7 @@
       "name": "Berry Bush",
       "stages": ["textures/berry_bush_0.png", "textures/berry_bush_1.png", "textures/berry_bush_2.png", "textures/berry_bush_3.png"],
       "seed": "hearthside_kitchen:berries",
+      "wild": "textures/berry_bush_wild.png",
       "drops": [["hearthside_kitchen:berries", 2, 4]],
       "youngDrops": [["hearthside_kitchen:berries", 1]]
     }

@@ -48,6 +48,11 @@ def('hearthside_kitchen', 'berry_bush_0', (t) => { stem(t, 16, 18, PAL.leaf); le
 def('hearthside_kitchen', 'berry_bush_1', (t) => bush(t, PAL.leaf, { top: 18 }));
 def('hearthside_kitchen', 'berry_bush_2', (t) => { bush(t, PAL.leaf, { top: 10 }); berryDots(t, 9, PAL.cloth, [5, 11, 27, 27], 1.1); });
 def('hearthside_kitchen', 'berry_bush_3', (t) => { bush(t, PAL.leaf, { top: 9 }); berryDots(t, 16, BERRY, [5, 10, 27, 28], 1.5); });
+// The wild bush (crop field `wild`, mod API 1.4): a low, darker bramble with woody canes poking out
+// and fewer, smaller berries than a tended bush.
+const BRAMBLE = [[34, 50, 26], [46, 66, 32], [60, 84, 38], [78, 102, 48], [96, 120, 60]];
+const CANE = [[64, 40, 30], [90, 58, 40], [116, 78, 52], [140, 100, 70], [160, 124, 92]];
+def('hearthside_kitchen', 'berry_bush_wild', (t) => { blades(t, 9, { pal: CANE, minH: 14, maxH: 26, olive: 0 }); bush(t, BRAMBLE, { top: 14 }); berryDots(t, 10, BERRY, [5, 15, 27, 28], 1.2); });
 def('hearthside_kitchen', 'berries', (t) => {
   const pts = [[12, 14], [18, 12], [15, 19], [21, 18], [10, 21], [17, 24], [23, 23]];
   t.shape((px, py) => {

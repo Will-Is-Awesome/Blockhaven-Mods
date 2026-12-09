@@ -36,7 +36,8 @@
       "texture": "textures/crate.png",
       "hardness": 2.5,
       "tool": "axe",
-      "sound": "wood"
+      "sound": "wood",
+      "storage": true
     },
     "bookshelf": {
       "name": "Bookshelf",

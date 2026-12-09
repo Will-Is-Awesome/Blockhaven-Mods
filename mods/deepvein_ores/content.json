@@ -81,7 +81,8 @@
       "size": 5
     },
     {
-      "block": "deepvein_ores:deep_zinc_ore",
+      "block": "deepvein_ores:zinc_ore",
+      "deep": "deepvein_ores:deep_zinc_ore",
       "veinsPerChunk": 3,
       "minY": 12,
       "maxY": 44,

@@ -5,9 +5,12 @@
 // plus the leaves around them. Sneak to cut a single log.
 // Pickaxe: sneak while breaking an ore (any of the game's ores, deep forms included, or a mod block
 // whose key ends in `_ore`) to mine the connected vein of that ore (up to 48 blocks). The rest of
-// the vein is only broken if the held pickaxe could harvest it (api.blocks.info's tool and tier
-// against the pickaxe's), so a pickaxe too weak for the ore gets nothing more and leaves the vein.
-// Each extra block wears the tool; it stops once the tool breaks.
+// the vein is only broken if the held pickaxe could harvest it, so a pickaxe too weak for the ore
+// gets nothing more and leaves the vein.
+// Extra logs and ore are broken with the held tool (api.world.breakBlock's `tool: 'held'`, mod API
+// 1.4): the game decides what drops and wears the tool by one each; it stops once the tool breaks.
+// Only the player's own breaking starts a felling or a vein (blockBroken's `by` is null), never a
+// block another mod's script breaks.
 
 /** The game's eight woods (game 2.5 WOODS): each log and its leaves, by the game's names. */
 export const WOODS = [
@@ -22,6 +25,8 @@ export const WOODS = [
 export const isOreName = (name) => typeof name === 'string' && (name === 'ORE' || /_ore$/i.test(name));
 
 /**
+ * Used only to decide whether a vein is mined at all (a pickaxe too weak for the ore leaves the vein
+ * whole); what each broken block drops is decided by the game (`tool: 'held'`).
  * Could a tool (`api.items.info(...).tool`, or null) harvest a block (`api.blocks.info(...)`)? The
  * game's rule: a block with no tool or no tier drops for anything; otherwise the tool must be of its
  * kind and of at least its tier.
@@ -65,21 +70,20 @@ export default function init(api) {
     return (info && info.tool) || null;
   }
 
-  // Break blocks one by one, wearing the tool, until it is gone or would break.
-  function breakAll(list, toolType, wear) {
+  // Break blocks one by one. With a tool type, each is broken with the held tool (which wears it, in
+  // Survival), stopping once that tool is gone; without, they just fall (leaves).
+  function breakAll(list, toolType) {
     const survival = api.player.stats().mode === 'survival';
     let n = 0;
     for (const [x, y, z] of list) {
-      if (wear && survival) {
-        if (heldTool()?.type !== toolType) break;
-        api.player.wearTool(1);
-      }
-      if (api.world.breakBlock(x, y, z, { drops: survival })) n++;
+      if (toolType && heldTool()?.type !== toolType) break;
+      if (api.world.breakBlock(x, y, z, toolType ? { drops: survival, tool: 'held' } : { drops: survival })) n++;
     }
     return n;
   }
 
-  api.events.on('blockBroken', ({ x, y, z, id }) => {
+  api.events.on('blockBroken', ({ x, y, z, id, by }) => {
+    if (by != null) return;
     const tool = heldTool();
     if (!tool) return;
     const sneaking = api.player.stats().sneaking;
@@ -91,16 +95,16 @@ export default function init(api) {
       const top = logs.reduce((m, p) => (p[1] > m[1] ? p : m), [x, y, z]);
       if (!flood([top], (b) => b === leaves, 1, N26).length) return;
       logs.sort((a, b) => a[1] - b[1]);
-      const cut = logs.slice(0, breakAll(logs, 'axe', true));
+      const cut = logs.slice(0, breakAll(logs, 'axe'));
       // Leaves around the cut logs fall too (no tool wear), but not a neighbouring tree's crown.
       const near = (px, py, pz) => py >= y && cut.some(([lx, , lz]) => Math.abs(px - lx) <= 3 && Math.abs(pz - lz) <= 3);
-      breakAll(flood(cut, (b) => LEAVES.has(b), LEAF_LIMIT, N6, near), null, false);
+      breakAll(flood(cut, (b) => LEAVES.has(b), LEAF_LIMIT, N6, near), null);
       if (cut.length + 1 >= 20 && api.player.stats().mode === 'survival' && !api.achievements.has('timber')) api.achievements.grant('timber');
     } else if (tool.type === 'pickaxe' && sneaking && isOreName(api.world.nameOf(id))) {
       // The vein is more of the ore the player broke, so the pickaxe could harvest an extra block
       // exactly when it could harvest the broken one (a mod ore with no tier of its own included).
       if (!canHarvest(api.blocks.info(id), tool)) return;
-      breakAll(flood([[x, y, z]], (b) => b === id, VEIN_LIMIT, N26), 'pickaxe', true);
+      breakAll(flood([[x, y, z]], (b) => b === id, VEIN_LIMIT, N26), 'pickaxe');
     }
   });
 }

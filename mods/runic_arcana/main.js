@@ -1,41 +1,19 @@
 // Runic Arcana: the arcane altar, three wands and two runes.
 //
-// The Wand of Growth moves crops one stage on: the game's crops and any mod's api.crops crop. A mod
-// cannot ask the game whether a block is a crop or what its next stage is (API gap), so stages are
-// read from block names: the game's are "<CROP>_<n>" (GAME_CROPS gives each crop's last stage), a
-// mod crop's are "mod:key", "mod:key~1", ... With Verdant Wilds loaded it also plants its flowers on
-// grass. Brassworks reads crops the same way, with its own copy of this logic.
+// The Wand of Growth moves crops one stage on: every crop the game knows, its own and every mod's,
+// read from api.blocks.info's `crop` (mod API 1.4). A pumpkin vine's last stage grows into a
+// Pumpkin, as in the game; wild plants never grow. With Verdant Wilds loaded it also plants its
+// flowers on grass.
 
-/**
- * The game's crops (game 2.5, src/content.js CROPS): the name prefix of their stage blocks and their
- * last stage. The pumpkin's last vine stage grows into a Pumpkin block, as in the game.
- */
-export const GAME_CROPS = { WHEAT_CROP: 3, CARROT_CROP: 3, POTATO_CROP: 3, TOMATO_CROP: 3, FLAX_CROP: 3, PUMPKIN_VINE: 2 };
-export const GROWS_INTO = { PUMPKIN_VINE: 'PUMPKIN' };
 /** Verdant Wilds 2.0 flowers the wand plants on grass when that mod is loaded. */
 export const VERDANT_FLOWERS = ['lavender', 'bluebell', 'marigold', 'snowdrop', 'heather', 'marsh_iris', 'fire_lily'];
 
-/** "Is this block a crop stage, and what does it grow into": returns block id -> next stage's id, or null. */
+/** "Is this block a crop stage, and what does it grow into": returns block id -> next block's id, or null. */
 export function cropGrowth(api) {
   const known = new Map();
-  const idOf = (name) => { try { return api.id(name); } catch { return null; } };
-  const isPlant = (id) => id !== null && api.blocks.info(id)?.shape === 'cross';
   const look = (id) => {
-    const name = api.world.nameOf(id);
-    if (!name) return null;
-    if (name.includes(':')) {
-      // A mod crop: "mod:key" (stage 0), "mod:key~n"; the next stage is "mod:key~(n + 1)" if it exists.
-      const m = /^(.+?)(?:~(\d+))?$/.exec(name);
-      const stage = m[2] === undefined ? 0 : +m[2];
-      if (!isPlant(id) || (stage === 0 && !isPlant(idOf(`${m[1]}~1`)))) return null;
-      const next = idOf(`${m[1]}~${stage + 1}`);
-      return isPlant(next) ? next : null;
-    }
-    const m = /^(.+)_(\d+)$/.exec(name);
-    if (!m || !(m[1] in GAME_CROPS)) return null;
-    const stage = +m[2];
-    if (stage < GAME_CROPS[m[1]]) return idOf(`${m[1]}_${stage + 1}`);
-    return GROWS_INTO[m[1]] ? idOf(GROWS_INTO[m[1]]) : null;
+    const crop = api.blocks.info(id)?.crop;
+    return crop && !crop.wild && crop.next !== null && crop.next !== undefined ? crop.next : null;
   };
   return (id) => {
     if (!known.has(id)) known.set(id, look(id));
