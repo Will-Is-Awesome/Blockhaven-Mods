@@ -1,8 +1,10 @@
-// Cartographer: a live minimap in the top-right corner with coordinates,
-// biome and time of day. Press M to switch between small, large and hidden.
+// Cartographer: a live minimap in the top-right corner with coordinates, biome and time of day.
+// Press M (rebindable in Settings > Controls, under Mods) to switch between a close view, a wide
+// view and hidden.
 //
-// The minimap and its key are drawn and read with the page (document, keydown, pointer lock):
-// mod API 1.3 has no way to draw on the screen or read a key (see docs/api-gaps.md).
+// The map is drawn in the HUD panel the game gives a mod (api.ui.panel, mod API 1.4): the game
+// places it, hides it with the HUD (F1), behind screens and menus and on the death screen, and never
+// lets it cover its own bars. The key is a mod key (api.keys). Everything shown comes from the API.
 
 const WATER_RGB = [52, 92, 140];
 // Per api: block id -> its name if it is a fluid, else null (blocks.info is looked up once per id).
@@ -50,47 +52,31 @@ export function column(api, x, z, colorOf) {
   return { rgb, height: y + depth, fluid };
 }
 
+/** The minimap's views, switched with its key: how many blocks one map cell covers (cells are whole pixels: 2 x 2); null is hidden. */
+export const VIEWS = [{ name: 'close', scale: 4 / 3 }, { name: 'wide', scale: 8 / 3 }, null];
+/** The panel's size on screen: the map, and two lines of text under it. */
+export const MAP_PX = 192, TEXT_PX = 32;
+
 export default function init(api) {
-  const SIZES = [{ px: 152, scale: 1 }, { px: 260, scale: 2 }, null];
   let mode = 0;
-  const RES = 128; // map cells (blocks) across
+  const RES = 96; // map cells across: 128 blocks in the close view, 256 in the wide one; each cell 2 x 2 pixels
   const BAND = 16; // rows redrawn per tick
 
-  const wrap = document.createElement('div');
-  wrap.id = 'cartographer';
-  wrap.style.cssText = 'position:fixed;top:12px;right:12px;pointer-events:none;display:flex;flex-direction:column;align-items:stretch;gap:4px;font:11.5px/1.35 system-ui,sans-serif;color:rgba(236,235,230,.85);';
-  const frame = document.createElement('div');
-  frame.style.cssText = 'position:relative;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.12);box-shadow:0 6px 24px rgba(0,0,0,.3);background:#111';
-  const map = document.createElement('canvas');
-  map.width = map.height = RES;
-  map.style.cssText = 'display:block;width:100%;height:100%;image-rendering:pixelated';
-  const arrow = document.createElement('canvas');
-  arrow.width = arrow.height = 64;
-  arrow.style.cssText = 'position:absolute;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%)';
-  const info = document.createElement('div');
-  info.style.cssText = 'padding:5px 9px;border-radius:8px;background:rgba(14,15,17,.5);backdrop-filter:blur(6px);font-variant-numeric:tabular-nums;white-space:nowrap';
-  frame.append(map, arrow);
-  wrap.append(frame, info);
-
+  // The map is swept into an off-screen canvas, then scaled onto the panel with the arrow and text.
+  const map = new OffscreenCanvas(RES, RES);
   const ctx = map.getContext('2d');
   const img = ctx.createImageData(RES, RES);
-  const actx = arrow.getContext('2d');
-  actx.fillStyle = '#f3ead2'; actx.strokeStyle = 'rgba(0,0,0,.7)'; actx.lineWidth = 5;
-  actx.beginPath(); actx.moveTo(32, 4); actx.lineTo(56, 58); actx.lineTo(32, 46); actx.lineTo(8, 58); actx.closePath();
-  actx.stroke(); actx.fill();
+  let panel = null, pctx = null;
 
-  function layout() {
-    const s = SIZES[mode];
-    wrap.style.display = s ? 'flex' : 'none';
-    if (s) { frame.style.width = frame.style.height = `${s.px}px`; wrap.style.width = `${s.px}px`; }
-  }
-  layout();
-
-  addEventListener('keydown', (e) => {
-    if (e.code !== 'KeyM' || e.repeat || !document.pointerLockElement) return;
-    mode = (mode + 1) % SIZES.length;
-    layout();
-    row = 0;
+  api.keys.register('Minimap view', 'KeyM', () => {
+    mode = (mode + 1) % VIEWS.length;
+    if (panel) panel.show(VIEWS[mode] !== null);
+    center = null;
+  });
+  api.events.on('ready', () => {
+    panel = api.ui.panel({ corner: 'top-right', width: MAP_PX, height: MAP_PX + TEXT_PX });
+    pctx = panel.canvas.getContext('2d');
+    panel.show(VIEWS[mode] !== null);
   });
 
   // ---------- colors ----------
@@ -132,15 +118,20 @@ export default function init(api) {
     return `${String(Math.floor(mins / 60)).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')}`;
   };
 
-  let mounted = false, infoTimer = 0;
+  // The player's arrow, pointing the way they look, at panel position px, py.
+  function arrow(px, py, angle) {
+    pctx.save();
+    pctx.translate(px, py); pctx.rotate(angle); pctx.scale(0.28, 0.28);
+    pctx.fillStyle = '#f3ead2'; pctx.strokeStyle = 'rgba(0,0,0,.7)'; pctx.lineWidth = 5;
+    pctx.beginPath(); pctx.moveTo(0, -28); pctx.lineTo(24, 26); pctx.lineTo(0, 14); pctx.lineTo(-24, 26); pctx.closePath();
+    pctx.stroke(); pctx.fill();
+    pctx.restore();
+  }
+
+  let lines = ['', ''], infoTimer = 0;
   api.events.on('tick', ({ dt }) => {
-    if (!mounted) {
-      const game = document.getElementById('game');
-      (game ? game.after(wrap) : document.body.append(wrap));
-      mounted = true;
-    }
-    const s = SIZES[mode];
-    if (!s) return;
+    const view = VIEWS[mode];
+    if (!panel || !view) return;
     const [px, py, pz] = api.player.position();
     // Start a new sweep around the current position once the last one finishes.
     if (row >= RES || !center) {
@@ -149,15 +140,23 @@ export default function init(api) {
       row = 0;
       heights.fill(-1);
     }
-    drawRows(s.scale);
-    // The map is drawn around where the sweep started; keep the arrow on the player.
-    const off = (v, c) => ((v - c) / (RES * s.scale)) * s.px;
-    const [lx, , lz] = api.player.look();
-    arrow.style.transform = `translate(calc(-50% + ${off(px, center[0])}px), calc(-50% + ${off(pz, center[1])}px)) rotate(${Math.atan2(lx, -lz)}rad)`;
+    drawRows(view.scale);
     if ((infoTimer -= dt) <= 0) {
       infoTimer = 0.25;
       const t = api.world.getTime();
-      info.textContent = `${Math.floor(px)}, ${Math.floor(py)}, ${Math.floor(pz)} · ${biomeText(api, px, py, pz)} · ${clock(t)}${api.world.isNight() ? ' ☾' : ''}`;
+      lines = [`${Math.floor(px)}, ${Math.floor(py)}, ${Math.floor(pz)}`, `${biomeText(api, px, py, pz)} · ${clock(t)}${api.world.isNight() ? ' ☾' : ''}`];
     }
+    // The map is drawn around where the sweep started; keep the arrow on the player.
+    pctx.imageSmoothingEnabled = false;
+    pctx.clearRect(0, 0, MAP_PX, MAP_PX + TEXT_PX);
+    pctx.drawImage(map, 0, 0, MAP_PX, MAP_PX);
+    const off = (v, c) => MAP_PX / 2 + ((v - c) / (RES * view.scale)) * MAP_PX;
+    const [lx, , lz] = api.player.look();
+    arrow(off(px, center[0]), off(pz, center[1]), Math.atan2(lx, -lz));
+    pctx.fillStyle = 'rgba(236,235,230,.9)';
+    pctx.font = '11px system-ui, sans-serif';
+    pctx.textBaseline = 'top';
+    pctx.fillText(lines[0], 2, MAP_PX + 3, MAP_PX - 4);
+    pctx.fillText(lines[1], 2, MAP_PX + 17, MAP_PX - 4);
   });
 }

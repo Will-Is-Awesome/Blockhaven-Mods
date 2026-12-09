@@ -1,28 +1,39 @@
 // Survivalist's Kit: bandages, medkits, the bedroll and campfires.
 //
-// A campfire is not a furnace (a mod cannot make a block one), so right-clicking it with a raw food
-// cooks up to 8 at once here. A mod cannot read the game's smelting list either, so COOKING copies
-// its raw -> cooked foods (game 2.5: src/recipes.js SMELTS).
+// Right-clicking a campfire with a raw food cooks up to 8 at once, with no fuel and no wait. What
+// counts as raw food, and what it cooks into, comes from the game's smelting list
+// (api.recipes.smeltResult, mod API 1.4): anything the furnace turns into a food, from the game or
+// any mod, including foods a later game adds.
 
-/** The game's raw foods and what its furnace cooks them into, by vanilla name. */
-export const COOKING = { MEAT_RAW: 'MEAT_COOKED', POTATO: 'BAKED_POTATO', CARROT: 'ROASTED_CARROT' };
+/**
+ * What the campfire makes of an item: [cooked id, count] when the furnace turns it into a food,
+ * else null. Only foods come off a campfire (an ore smelts in a furnace, never over a fire).
+ */
+export function campfireResult(api, item) {
+  if (item === null || item === undefined) return null;
+  const out = api.recipes.smeltResult(item);
+  if (!out) return null;
+  const info = api.items.info(out[0]);
+  return info && info.food > 0 ? out : null;
+}
 
 export default function init(api) {
   const K = (k) => api.id(`survivalist_kit:${k}`);
   const BANDAGE = K('bandage'), MEDKIT = K('medkit'), BEDROLL = K('bedroll'), CAMPFIRE = K('campfire');
-  const cooks = new Map(Object.entries(COOKING).map(([raw, done]) => [api.id(raw), api.id(done)]));
+  const known = new Map();
+  const cookOf = (item) => { if (!known.has(item)) known.set(item, campfireResult(api, item)); return known.get(item); };
   let regen = 0; // health still to restore from a bandage
 
   api.events.on('useItem', (e) => {
     const s = () => api.player.stats();
-    if (e.hit && e.hit.id === CAMPFIRE && cooks.has(e.item)) {
+    if (e.hit && e.hit.id === CAMPFIRE && cookOf(e.item)) {
       e.preventDefault();
       const raw = e.item, n = Math.min(e.count, 8);
       if (!api.player.take(raw, n)) return;
-      const done = cooks.get(raw);
-      api.player.give(done, n);
+      const [done, per] = cookOf(raw);
+      api.player.give(done, n * per);
       api.ui.sound('place', [e.hit.x + 0.5, e.hit.y + 0.5, e.hit.z + 0.5]);
-      api.ui.toast(`Cooked over the fire: ${api.items.info(done).name} ×${n}`);
+      api.ui.toast(`Cooked over the fire: ${api.items.info(done).name} ×${n * per}`);
       if (!api.achievements.has('camp_cook')) api.achievements.grant('camp_cook');
       return;
     }

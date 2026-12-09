@@ -3,7 +3,7 @@
     "waystone": {
       "name": "Waystone",
       "textures": { "top": "textures/waystone_top.png", "side": "textures/waystone_side.png" },
-      "hardness": 3, "tool": "pickaxe", "tier": 1, "light": 5
+      "hardness": 3, "tool": "pickaxe", "tier": 1, "light": 5, "interactive": true
     }
   },
   "items": {

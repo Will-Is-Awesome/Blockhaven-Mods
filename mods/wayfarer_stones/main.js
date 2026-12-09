@@ -30,9 +30,11 @@ export default function init(api) {
     store(list);
   });
 
-  // Travels to a waystone; refuses, and forgets the stone, when it is gone (broken some way that sent
-  // no blockBroken, such as another mod's script). A stone in a chunk that is not loaded cannot be
-  // looked at, so the trip goes ahead. Returns whether the player travelled.
+  // blockBroken above also hears a waystone that another mod's script breaks, when that mod sends
+  // events (mod API 1.4). A script that sends none (or a mod written for an older API) can still
+  // remove one silently, so before travelling: refuse, and forget the stone, when it is gone. A stone
+  // in a chunk that is not loaded cannot be looked at, so the trip goes ahead. Returns whether the
+  // player travelled.
   const gone = (s) => api.world.isLoaded(s.x, s.z) && api.world.getBlock(s.x, s.y, s.z) !== STONE;
   function travel(to) {
     if (gone(to)) {

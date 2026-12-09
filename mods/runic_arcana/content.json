@@ -23,7 +23,8 @@
       "hardness": 2.5,
       "tool": "pickaxe",
       "tier": 1,
-      "light": 6
+      "light": 6,
+      "interactive": true
     },
     "wisp_light": {
       "name": "Wisp Light",

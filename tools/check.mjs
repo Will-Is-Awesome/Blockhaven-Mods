@@ -9,8 +9,9 @@
 //       another checked mod's recipe, decided by the game's own matcher (src/recipes.js);
 //   (b) a block or item named like a game block or item (case-insensitive), or whose key is in
 //       GAME_HAS (things the game now has itself);
-//   (c) window.game, globalThis. or an import in a main.js;
-//   (d) a manifest that breaks the first Global Constraint of the 2.0 plan (any 2.x.y version);
+//   (c) window.game, globalThis., document. or an import in a main.js;
+//   (d) a manifest that breaks the first Global Constraint of the 2.0 plan (any 2.x.y version), with
+//       the game and mod API its minor version needs (manifestFor);
 //   (e) a recipe, smelting or fuel naming a block or item that neither the game nor a declared
 //       dependency has.
 // --mods defaults to the mods/ folder of this repository.
@@ -23,8 +24,18 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 
-/** The manifest every 2.x mod has (plan, Global Constraints, first rule); `version` is any 2.x.y. */
+/**
+ * The manifest every 2.x mod has (2.0 plan, Global Constraints, first rule); `version` is any 2.x.y.
+ * The game and mod API a version needs depend on its minor version (MANIFEST_BY_MINOR): 2.0.x is
+ * for game 2.5.0 (mod API 1.3), 2.1.x and later for game 2.5.1 (mod API 1.4).
+ */
 export const MANIFEST = { version: /^2\.\d+\.\d+$/, gameVersions: '>=2.5.0-snapshot.7', modApi: '^1.3.0', havenDependency: '^2.0.0' };
+export const MANIFEST_BY_MINOR = [{ gameVersions: '>=2.5.0-snapshot.7', modApi: '^1.3.0' }, { gameVersions: '>=2.5.1', modApi: '^1.4.0' }];
+/** gameVersions and modApi a 2.x.y version must have (the last row for minor versions past the table). */
+export const manifestFor = (version) => {
+  const minor = Number(/^2\.(\d+)\./.exec(String(version))?.[1] ?? 0);
+  return { ...MANIFEST, ...MANIFEST_BY_MINOR[Math.min(minor, MANIFEST_BY_MINOR.length - 1)] };
+};
 
 /**
  * Mod keys whose thing the game now has itself, from the "covered by the game" rows of
@@ -137,7 +148,8 @@ export async function check({ game, mods, ids = [] }) {
     const m = man[id];
     // (d) the manifest
     if (typeof m.version !== 'string' || !MANIFEST.version.test(m.version)) say(id, `manifest version is ${JSON.stringify(m.version)}, should be a 2.x.y version`);
-    for (const f of ['gameVersions', 'modApi']) if (m[f] !== MANIFEST[f]) say(id, `manifest ${f} is ${JSON.stringify(m[f])}, should be "${MANIFEST[f]}"`);
+    const want = manifestFor(m.version);
+    for (const f of ['gameVersions', 'modApi']) if (m[f] !== want[f]) say(id, `manifest ${f} is ${JSON.stringify(m[f])}, should be "${want[f]}"`);
     for (const sec of ['dependencies', 'optionalDependencies']) {
       for (const [dep, range] of Object.entries(m[sec] || {})) {
         if (haven.has(dep) && range !== MANIFEST.havenDependency) say(id, `manifest ${sec}.${dep} is ${JSON.stringify(range)}, should be "${MANIFEST.havenDependency}"`);
@@ -148,6 +160,7 @@ export async function check({ game, mods, ids = [] }) {
       const code = stripComments(mainSrc[id]);
       if (/\bwindow\s*\.\s*game\b/.test(code)) say(id, 'main.js uses window.game');
       if (/\bglobalThis\s*\./.test(code)) say(id, 'main.js uses globalThis.');
+      if (/\bdocument\s*\./.test(code)) say(id, 'main.js uses document. (draw with api.ui.panel, read keys with api.keys)');
       if (/(^|[^.\w$])import\b/.test(code)) say(id, 'main.js has an import');
     }
     // (b) nothing the game has

@@ -22,7 +22,8 @@
       },
       "hardness": 1.5,
       "tool": "pickaxe",
-      "tier": 1
+      "tier": 1,
+      "shape": "pillar"
     },
     "chiseled_slate": {
       "name": "Chiseled Slate",
@@ -46,7 +47,8 @@
       },
       "hardness": 1.8,
       "tool": "pickaxe",
-      "tier": 1
+      "tier": 1,
+      "shape": "pillar"
     },
     "chiseled_granite": {
       "name": "Chiseled Granite",
@@ -70,7 +72,8 @@
       },
       "hardness": 1.8,
       "tool": "pickaxe",
-      "tier": 1
+      "tier": 1,
+      "shape": "pillar"
     },
     "chiseled_marble": {
       "name": "Chiseled Marble",
@@ -94,7 +97,8 @@
       },
       "hardness": 1.8,
       "tool": "pickaxe",
-      "tier": 1
+      "tier": 1,
+      "shape": "pillar"
     },
     "chiseled_basalt": {
       "name": "Chiseled Basalt",
@@ -118,7 +122,8 @@
       },
       "hardness": 2,
       "tool": "pickaxe",
-      "tier": 1
+      "tier": 1,
+      "shape": "pillar"
     },
     "stone_tile_slab": {
       "name": "Stone Tile Slab",
