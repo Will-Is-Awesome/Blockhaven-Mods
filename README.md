@@ -63,14 +63,15 @@ installation, so a 2.4 installation keeps 1.0.0 and a 2.5 installation gets 2.0.
 - **Magic.** Lumina ore is deep underground (y 8 to 36) and needs a stone pickaxe. Each charge of a
   wand costs a lumina shard, spent only when the wand does something; the wand of light gets two
   lights per shard. The wand of growth moves the game's crops and other mods' crops one stage on, and
-  plants Verdant Wilds flowers on grass when that mod is installed. The arcane altar turns one gloom
+  plants flowers on grass: the game's, and Verdant Wilds' too when that mod is installed. The arcane altar turns one gloom
   essence (dropped by night creatures) into four lumina shards.
 - **Machines.** Right-click a machine to collect what it made, or sneak + right-click to see its
   status. Fuel the drill rig by right-clicking it with coal or charcoal (16 blocks each) or a block
   of coal (144). It mines like a stone pickaxe and stops at water, at blocks it cannot break and at
   any mod block that is not an ore (other Brassworks machines, waystones, altars). The crop
-  harvester picks ripe crops within 4 blocks, the game's and other mods', and replants them; unripe
-  crops are left alone. A machine only works while its chunk is loaded.
+  harvester picks ripe crops within 4 blocks, the game's and other mods', and replants them; a
+  pumpkin grown on farmland counts, a pumpkin placed elsewhere does not, and unripe crops are left
+  alone. A machine only works while its chunk is loaded.
 - **Travel.** Each waystone is named after its biome. Right-click one to travel to its destination;
   sneak + right-click to change the destination. A return scroll takes you back to the last one you used.
 
@@ -81,7 +82,7 @@ Each mod also works on its own. Mods only share content by name (`othermod:key`)
 - **Forgewright Arsenal** and **Brassworks Engineering** use Deepvein Ores' brass ingots.
 - **Runic Arcana**'s wand of growth and **Brassworks**' crop harvester read every crop by its block
   names: the game's and any mod's `api.crops` crop, such as Hearthside Kitchen's berry bush.
-- **Runic Arcana**'s wand of growth plants Verdant Wilds flowers when that mod is installed.
+- **Runic Arcana**'s wand of growth also plants Verdant Wilds flowers when that mod is installed.
 - **Feller & Vein** treats every block whose key ends in `_ore` as ore, so ores from other mods, such
   as zinc ore, can be vein-mined too.
 

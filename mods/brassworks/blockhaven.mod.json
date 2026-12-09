@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "brassworks",
   "name": "Brassworks Engineering",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Brass machines: a cobblestone generator, a coal-fired drill rig that mines a shaft to the bottom of the world, and a crop harvester that picks and replants ripe crops.",
   "authors": [
     "Haven Unbound contributors"

@@ -2,10 +2,12 @@
 //
 // The Wand of Growth moves crops one stage on: every crop the game knows, its own and every mod's,
 // read from api.blocks.info's `crop` (mod API 1.4). A pumpkin vine's last stage grows into a
-// Pumpkin, as in the game; wild plants never grow. With Verdant Wilds loaded it also plants its
-// flowers on grass.
+// Pumpkin, as in the game; wild plants never grow. It plants the game's flowers on grass, and
+// Verdant Wilds' too when that mod is loaded.
 
-/** Verdant Wilds 2.0 flowers the wand plants on grass when that mod is loaded. */
+/** The game's own flowers, which the growth wand plants on grass (2.1.1). */
+export const GAME_FLOWERS = ['FLOWER_RED', 'FLOWER_YELLOW', 'FLOWER_BLUE', 'FLOWER_WHITE', 'FLOWER_VIOLET', 'FLOWER_ORANGE', 'FLOWER_PINK', 'FLOWER_CYAN'];
+/** Verdant Wilds 2.0 flowers the wand plants on grass as well when that mod is loaded. */
 export const VERDANT_FLOWERS = ['lavender', 'bluebell', 'marigold', 'snowdrop', 'heather', 'marsh_iris', 'fire_lily'];
 
 /** "Is this block a crop stage, and what does it grow into": returns block id -> next block's id, or null. */
@@ -31,6 +33,7 @@ export default function init(api) {
   const nextStage = cropGrowth(api);
   // Verdant Wilds is an optional dependency: loaded before this mod when present, so its names resolve now.
   const flowers = [];
+  for (const k of GAME_FLOWERS) { try { flowers.push(api.id(k)); } catch { /* not in this game */ } }
   for (const k of VERDANT_FLOWERS) { try { flowers.push(api.id(`verdant_wilds:${k}`)); } catch { /* Verdant Wilds is not loaded */ } }
 
   const sparkle = (x, y, z) => api.ui.sound('place', [x + 0.5, y + 0.5, z + 0.5]);
@@ -58,8 +61,8 @@ export default function init(api) {
     api.ui.sound('splash');
   }
 
-  // Within 2 blocks of the block looked at: crops grow one stage, bare dirt grows grass, and (with
-  // Verdant Wilds) open grass sometimes sprouts a flower. A shard is spent only if something changed,
+  // Within 2 blocks of the block looked at: crops grow one stage, bare dirt grows grass, and open
+  // grass sometimes sprouts a flower (the game's, and Verdant Wilds' too when it is loaded). A shard is spent only if something changed,
   // and nothing changes without a shard to pay with.
   function grow(hit) {
     if (!hit) return;

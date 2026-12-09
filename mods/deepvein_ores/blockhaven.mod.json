@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "deepvein_ores",
   "name": "Deepvein Ores",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Zinc ore (and its deep form), raw zinc and zinc ingots, brass from the game's copper and zinc, and blocks of zinc and brass. The brass and zinc base for several Haven Unbound mods.",
   "authors": [
     "Haven Unbound contributors"
