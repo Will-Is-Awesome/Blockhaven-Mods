@@ -8,7 +8,9 @@
 //                           It stops at water, at blocks nothing can break and at any block with a
 //                           use of its own (chests, furnaces, doors, any mod's machines, waystones).
 //   Crop Harvester        - harvests ripe crops within 4 blocks (every crop the game knows, its own
-//                           and every mod's) and replants them with one of their seeds.
+//                           and every mod's) and replants them with one of their seeds. A pumpkin
+//                           grown on farmland counts as a ripe crop (2.1.1) and is replanted as a
+//                           vine.
 //
 // Each machine is a storage block (mod API 1.4): what it makes goes into its own 27 slots, which
 // right-click opens like a chest, and breaking it drops them. A full machine waits to be emptied.
@@ -40,13 +42,24 @@ export const drillBlocks = (api, item) => {
   return blocks;
 };
 
-/** "Is this block a ripe crop": returns block id -> { replant: first stage's id, seed: id or null }, or null. */
+/**
+ * "Is this block a ripe crop": returns block id -> { replant: first stage's id, seed: id or null,
+ * farmlandOnly }, or null. A crop whose last stage grows into another block (the game's pumpkin
+ * vine grows into a Pumpkin) has that block as its ripe form, but only on farmland: a pumpkin the
+ * player placed elsewhere is left alone.
+ */
 export function ripeCrops(api) {
   const known = new Map();
+  const grown = new Map();
+  try {
+    const vine = api.blocks.info(api.id('PUMPKIN_VINE_2'))?.crop;
+    if (vine && vine.next != null && !api.blocks.info(vine.next)?.crop) grown.set(vine.next, { replant: vine.first, seed: vine.seed ?? null, farmlandOnly: true });
+  } catch { /* a game without the pumpkin vine */ }
   const look = (id) => {
+    if (grown.has(id)) return grown.get(id);
     const crop = api.blocks.info(id)?.crop;
     if (!crop || crop.wild || !crop.ripe) return null;
-    return { replant: crop.first, seed: crop.seed ?? null };
+    return { replant: crop.first, seed: crop.seed ?? null, farmlandOnly: false };
   };
   return (id) => {
     if (!known.has(id)) known.set(id, look(id));
@@ -170,6 +183,7 @@ export default function init(api) {
       const crop = b ? ripe(b) : null;
       if (!crop) continue;
       const replant = FARMLAND.has(api.world.getBlock(px, py - 1, pz));
+      if (crop.farmlandOnly && !replant) continue;
       const out = api.blocks.drops(b);
       if (replant && crop.seed !== null) {
         const s = out.find(([id, n]) => id === crop.seed && n > 0);

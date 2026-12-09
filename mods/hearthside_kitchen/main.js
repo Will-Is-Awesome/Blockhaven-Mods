@@ -5,8 +5,9 @@
 // set on forest grass when a chunk generates: it never grows, stays put when the blocks around it
 // change, and drops what a ripe bush drops. It is the only source of berries.
 //
-// Worlds from the 2.0.0 mod may still hold the old wild bushes (the ripe crop stage on grass);
-// those keep working as before.
+// Worlds from the 2.0.0 mod may still hold the old wild bushes (the ripe crop stage on grass),
+// which pop when a block beside them changes. From 2.1.1 those near the player (within 8 blocks)
+// are turned into the wild form every 2 seconds, so they stay put like new ones.
 
 // Forest biomes that get wild bushes; only those this game has (api.biomes.keys) are used.
 export const BUSH_BIOMES = ['forest', 'birch_forest', 'taiga', 'redwood_rainforest', 'amber_woods'];
@@ -41,6 +42,19 @@ export default function init(api) {
       if (!forests.has(c.biome(x, z))) continue;
       const y = ground(c, x, z);
       if (y > 0) c.setBlock(x, y + 1, z, WILD);
+    }
+  });
+
+  // Old wild bushes near the player become the wild form (see the top of this file). The ripe stage
+  // stands on grass only as an old wild bush: a planted bush stands on farmland.
+  let since = 0;
+  api.events.on('tick', ({ dt }) => {
+    since += dt;
+    if (since < 2) return;
+    since = 0;
+    const [px, py, pz] = api.player.position().map(Math.floor);
+    for (let x = px - 8; x <= px + 8; x++) for (let z = pz - 8; z <= pz + 8; z++) for (let y = py - 8; y <= py + 6; y++) {
+      if (api.world.getBlock(x, y, z) === RIPE && api.world.getBlock(x, y - 1, z) === GRASS) api.world.setBlock(x, y, z, WILD);
     }
   });
 
