@@ -20,6 +20,11 @@
 // Machines are tracked by position in api.storage ('machines'), with a drill's fuel and depth. A
 // 2.0.0 world kept each machine's products there too ('buf'); they move into the machine's slots
 // the first time its chunk is loaded.
+//
+// Mod API 2.0, server side: the machines are the world's, and work for everyone. A machine a player
+// places remembers who placed it (`owner`, their name): Clockwork Harvest goes to that player when
+// they are online. A machine with no owner (from a world before multiplayer, or placed by a script)
+// gives it to the nearest player within 16 blocks.
 
 /** The drill digs as a stone pickaxe (the one in its recipe): it keeps what that harvests. */
 export const DRILL_TIER = 2;
@@ -83,7 +88,11 @@ export function fits(slots, drops, stackOf) {
   return true;
 }
 
+/** How near a player must be to earn from a harvester that has no owner. */
+export const NEAR = 16;
+
 export default function init(api) {
+  if (api.side !== 'server') return;
   const M = (k) => api.id(`brassworks:${k}`);
   const TYPES = new Map([[M('cobble_generator'), 'generator'], [M('drill_rig'), 'drill'], [M('crop_harvester'), 'harvester']]);
   const COBBLE = api.id('COBBLE'), WATER = api.id('WATER');
@@ -106,11 +115,12 @@ export default function init(api) {
   api.events.on('ready', () => { machines = api.storage.get('machines', {}); });
   const save = () => { if (dirty) { api.storage.set('machines', machines); dirty = false; } };
 
-  // A machine placed by the player, or by another mod's script that sends events.
-  api.events.on('blockPlaced', ({ x, y, z, id }) => {
+  // A machine placed by a player, or by another mod's script that sends events.
+  api.events.on('blockPlaced', ({ x, y, z, id, player }) => {
     const type = TYPES.get(id);
     if (!type || !machines) return;
-    machines[key(x, y, z)] = fresh(type);
+    const m = machines[key(x, y, z)] = fresh(type);
+    if (player) m.owner = player.name;
     dirty = true; save();
   });
 
@@ -193,8 +203,22 @@ export default function init(api) {
       if (!fits(box.slots(), kept, stackOf)) return;
       if (!api.world.setBlock(px, py, pz, replant ? crop.replant : 0, { events: true })) continue;
       for (const [id, n] of kept) box.add(id, n);
-      if (!api.achievements.has('clockwork_harvest')) api.achievements.grant('clockwork_harvest');
+      const who = harvesterOf(m, x, y, z);
+      if (who && !who.achievements.has('clockwork_harvest')) who.achievements.grant('clockwork_harvest');
     }
+  }
+
+  // Who a harvester's work counts for: its owner if they are online; with no owner, the nearest
+  // player within NEAR blocks. Null when there is nobody.
+  function harvesterOf(m, x, y, z) {
+    if (m.owner) { const p = api.players.byName(m.owner); return p && p.online ? p : null; }
+    let best = null, bestD = NEAR * NEAR;
+    for (const p of api.players.list()) {
+      const [px, py, pz] = p.position();
+      const d = (px - x) ** 2 + (py - y) ** 2 + (pz - z) ** 2;
+      if (d <= bestD) { best = p; bestD = d; }
+    }
+    return best;
   }
 
   api.events.on('tick', ({ dt }) => {
@@ -218,7 +242,8 @@ export default function init(api) {
 
   // ---------- interaction ----------
   api.events.on('useItem', (e) => {
-    if (!e.hit || !machines || e.defaultPrevented) return;
+    const player = e.player;
+    if (!player || !e.hit || !machines || e.defaultPrevented) return;
     const type = TYPES.get(e.hit.id);
     if (!type) return;
     const { x, y, z } = e.hit, k = key(x, y, z);
@@ -229,10 +254,10 @@ export default function init(api) {
     if (blocks > 0) {
       e.preventDefault();
       const n = Math.min(e.count, 8);
-      if (api.player.take(e.item, n)) { m.fuel += n * blocks; dirty = true; save(); api.ui.toast(`Drill fuel: ${m.fuel} blocks`); }
+      if (player.take(e.item, n)) { m.fuel += n * blocks; dirty = true; save(); player.toast(`Drill fuel: ${m.fuel} blocks`); }
       return;
     }
-    if (!api.player.stats().sneaking) return; // the game opens the machine's slots
+    if (!player.stats().sneaking) return; // the game opens the machine's slots
     e.preventDefault();
     const box = api.world.container(x, y, z);
     const totals = new Map();
@@ -240,6 +265,6 @@ export default function init(api) {
     const parts = [...totals].map(([id, n]) => `${n} ${api.items.info(id)?.name ?? api.world.nameOf(id)}`);
     let status = parts.length ? `Holding ${parts.join(', ')}` : 'Empty';
     if (type === 'drill') status += ` · fuel ${m.fuel} · depth ${m.depth}${m.done ? ' · finished' : m.fuel <= 0 ? ' · needs fuel' : ''}`;
-    api.ui.toast(status);
+    player.toast(status);
   });
 }
