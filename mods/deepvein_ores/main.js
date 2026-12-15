@@ -1,4 +1,4 @@
-// Deepvein Ores: earns Brass Tacks the first time the player alloys brass ingots.
+// Deepvein Ores: earns Brass Tacks the first time a player alloys brass ingots.
 //
 // Alloying gives brass ingots in fours, taking a brass block apart gives them in nines, and the
 // craft event only says how many were taken. So a count that is a multiple of 9 does not earn it
@@ -7,7 +7,9 @@
 export const alloyed = (count) => count % 9 !== 0;
 
 export default function init(api) {
-  api.events.on('craft', ({ id, count }) => {
-    if (id === api.id('deepvein_ores:brass_ingot') && alloyed(count) && !api.achievements.has('brass_tacks')) api.achievements.grant('brass_tacks');
+  if (api.side !== 'server') return; // crafting is heard on the server side, with the player who crafted
+  const BRASS = api.id('deepvein_ores:brass_ingot');
+  api.events.on('craft', ({ id, count, player }) => {
+    if (id === BRASS && player && alloyed(count) && !player.achievements.has('brass_tacks')) player.achievements.grant('brass_tacks');
   });
 }
