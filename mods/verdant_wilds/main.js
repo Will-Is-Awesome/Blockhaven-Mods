@@ -60,14 +60,20 @@ export default function init(api) {
   if (api.side !== 'server') return;
 
   // Field Botanist: each of the seven flowers picked at least once in Survival in this world, by
-  // the same player. A world from before multiplayer kept one list for its only player: a player
-  // with no list of their own starts from it.
+  // the same player. A world from before multiplayer kept one list for its only player: the first
+  // player to pick a flower takes it over (the world's maker, as a rule), and it is theirs alone.
   const keyOf = new Map(kinds.map((k) => [k.id, k.key]));
   api.events.on('blockBroken', ({ id, by, player }) => {
     const k = keyOf.get(id);
     if (!k || by != null || !player || player.stats().mode !== 'survival' || player.achievements.has('field_botanist')) return;
     const mine = `picked:${player.name}`;
-    const picked = new Set(api.storage.get(mine, null) ?? api.storage.get('picked', []));
+    let own = api.storage.get(mine, null);
+    if (own === null) {
+      own = api.storage.get('picked', []);
+      if (own.length) api.storage.set('picked', []);
+      api.storage.set(mine, own);
+    }
+    const picked = new Set(own);
     if (!picked.has(k)) { picked.add(k); api.storage.set(mine, [...picked]); }
     if (picked.size === kinds.length) player.achievements.grant('field_botanist');
   });

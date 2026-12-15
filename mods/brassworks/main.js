@@ -24,7 +24,7 @@
 // Mod API 2.0, server side: the machines are the world's, and work for everyone. A machine a player
 // places remembers who placed it (`owner`, their name): Clockwork Harvest goes to that player when
 // they are online. A machine with no owner (from a world before multiplayer, or placed by a script)
-// gives it to the nearest player within 16 blocks.
+// gives it to the nearest player within 16 blocks, or to the only player when one plays alone.
 
 /** The drill digs as a stone pickaxe (the one in its recipe): it keeps what that harvests. */
 export const DRILL_TIER = 2;
@@ -209,11 +209,14 @@ export default function init(api) {
   }
 
   // Who a harvester's work counts for: its owner if they are online; with no owner, the nearest
-  // player within NEAR blocks. Null when there is nobody.
+  // player within NEAR blocks, or the only player there is (a world played alone, as before
+  // multiplayer, however far its maker stands). Null when there is nobody.
   function harvesterOf(m, x, y, z) {
     if (m.owner) { const p = api.players.byName(m.owner); return p && p.online ? p : null; }
+    const all = api.players.list();
+    if (all.length === 1) return all[0];
     let best = null, bestD = NEAR * NEAR;
-    for (const p of api.players.list()) {
+    for (const p of all) {
       const [px, py, pz] = p.position();
       const d = (px - x) ** 2 + (py - y) ** 2 + (pz - z) ** 2;
       if (d <= bestD) { best = p; bestD = d; }
