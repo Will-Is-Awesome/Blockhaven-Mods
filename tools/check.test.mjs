@@ -69,12 +69,13 @@ test('with no ids it checks the 2.x mods of the folder', () => {
   assert.ok(!r.lines.some((l) => l.startsWith('clean: ')), r.lines.join('\n'));
 });
 
-test('any 2.x.y version passes the manifest check with the game and API its minor version needs; 1.x and 3.x do not', () => {
+test('any 2.x.y or 3.x.y version passes the manifest check with the game and API it needs; 1.x and 4.x do not', () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'check-version-'));
   try {
     const mf = path.join(FIXTURES, 'clean', 'blockhaven.mod.json');
     const NEW = { gameVersions: '>=2.5.1', modApi: '^1.4.0' };
-    const cases = { '2.0.1': {}, '2.3.0': NEW, '2.1.0': NEW, '2.1.0-old': { version: '2.1.0' }, '2.0.2-new': { version: '2.0.2', ...NEW }, '1.0.0': {}, '3.0.0': {} };
+    const THREE = { gameVersions: '>=2.6.0-snapshot.1', modApi: '^2.0.0' };
+    const cases = { '2.0.1': {}, '2.3.0': NEW, '2.1.0': NEW, '2.1.0-old': { version: '2.1.0' }, '2.0.2-new': { version: '2.0.2', ...NEW }, '1.0.0': {}, '3.0.0': THREE, '3.1.2': THREE, '3.0.0-old': { version: '3.0.0', ...NEW }, '4.0.0': THREE };
     const results = {};
     for (const [v, extra] of Object.entries(cases)) {
       const dir = path.join(tmp, v.replaceAll('.', '_'), 'clean');
@@ -88,7 +89,9 @@ test('any 2.x.y version passes the manifest check with the game and API its mino
     assert.ok(results['2.0.2-new'].code === 1 && results['2.0.2-new'].out.includes('^1.3.0'), results['2.0.2-new'].out);
     assert.equal(results['1.0.0'].code, 1, results['1.0.0'].out);
     assert.ok(results['1.0.0'].out.includes('version'), results['1.0.0'].out);
-    assert.equal(results['3.0.0'].code, 1, results['3.0.0'].out);
+    for (const v of ['3.0.0', '3.1.2']) assert.equal(results[v].code, 0, `${v}: ${results[v].out}`);
+    assert.ok(results['3.0.0-old'].code === 1 && results['3.0.0-old'].out.includes('>=2.6.0-snapshot.1') && results['3.0.0-old'].out.includes('^2.0.0'), results['3.0.0-old'].out);
+    assert.equal(results['4.0.0'].code, 1, results['4.0.0'].out);
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 });
 

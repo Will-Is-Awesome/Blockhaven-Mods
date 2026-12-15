@@ -1,8 +1,8 @@
-// Checks the 2.x mods against the game and each other.
+// Checks the 2.x and 3.x mods against the game and each other.
 //
 //   node tools/check.mjs --game <game dir> [--mods <mods dir>] [mod ids...]
 //
-// Checks every mod in mods/ whose version is 2.x (or only the ids given). Prints one line per
+// Checks every mod in mods/ whose version is 2.x or 3.x (or only the ids given). Prints one line per
 // problem as "<mod id>: <problem>" and exits 1 if there is any, else prints
 // "check: N mods, no problems" and exits 0. It finds:
 //   (a) a recipe that shares a grid layout or a shapeless ingredient set with a game recipe or
@@ -29,10 +29,13 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
  * The game and mod API a version needs depend on its minor version (MANIFEST_BY_MINOR): 2.0.x is
  * for game 2.5.0 (mod API 1.3), 2.1.x and later for game 2.5.1 (mod API 1.4).
  */
-export const MANIFEST = { version: /^2\.\d+\.\d+$/, gameVersions: '>=2.5.0-snapshot.7', modApi: '^1.3.0', havenDependency: '^2.0.0' };
+export const MANIFEST = { version: /^[23]\.\d+\.\d+$/, gameVersions: '>=2.5.0-snapshot.7', modApi: '^1.3.0', havenDependency: '^2.0.0' };
 export const MANIFEST_BY_MINOR = [{ gameVersions: '>=2.5.0-snapshot.7', modApi: '^1.3.0' }, { gameVersions: '>=2.5.1', modApi: '^1.4.0' }];
 /** gameVersions and modApi a 2.x.y version must have (the last row for minor versions past the table). */
+/** 3.x.y is for game 2.6 (mod API 2.0, multiplayer); snapshots of 2.6 load it. */
+export const MANIFEST_3 = { gameVersions: '>=2.6.0-snapshot.1', modApi: '^2.0.0', havenDependency: '^3.0.0' };
 export const manifestFor = (version) => {
+  if (/^3\./.test(String(version))) return { ...MANIFEST, ...MANIFEST_3 };
   const minor = Number(/^2\.(\d+)\./.exec(String(version))?.[1] ?? 0);
   return { ...MANIFEST, ...MANIFEST_BY_MINOR[Math.min(minor, MANIFEST_BY_MINOR.length - 1)] };
 };
@@ -99,7 +102,7 @@ export async function check({ game, mods, ids = [] }) {
     mainSrc[id] = ep.main && fs.existsSync(path.join(mods, id, ep.main)) ? fs.readFileSync(path.join(mods, id, ep.main), 'utf8') : null;
   }
   const haven = new Set(Object.keys(man));
-  const checked = ids.length ? ids : Object.keys(man).filter((id) => /^2\./.test(String(man[id].version)));
+  const checked = ids.length ? ids : Object.keys(man).filter((id) => /^[23]\./.test(String(man[id].version)));
   const problems = [];
   const say = (id, problem) => problems.push(`${id}: ${problem}`);
   for (const id of checked) if (!man[id]) say(id, `no mod folder with a blockhaven.mod.json in ${mods}`);
@@ -147,12 +150,12 @@ export async function check({ game, mods, ids = [] }) {
   for (const id of live) {
     const m = man[id];
     // (d) the manifest
-    if (typeof m.version !== 'string' || !MANIFEST.version.test(m.version)) say(id, `manifest version is ${JSON.stringify(m.version)}, should be a 2.x.y version`);
+    if (typeof m.version !== 'string' || !MANIFEST.version.test(m.version)) say(id, `manifest version is ${JSON.stringify(m.version)}, should be a 2.x.y or 3.x.y version`);
     const want = manifestFor(m.version);
     for (const f of ['gameVersions', 'modApi']) if (m[f] !== want[f]) say(id, `manifest ${f} is ${JSON.stringify(m[f])}, should be "${want[f]}"`);
     for (const sec of ['dependencies', 'optionalDependencies']) {
       for (const [dep, range] of Object.entries(m[sec] || {})) {
-        if (haven.has(dep) && range !== MANIFEST.havenDependency) say(id, `manifest ${sec}.${dep} is ${JSON.stringify(range)}, should be "${MANIFEST.havenDependency}"`);
+        if (haven.has(dep) && range !== want.havenDependency) say(id, `manifest ${sec}.${dep} is ${JSON.stringify(range)}, should be "${want.havenDependency}"`);
       }
     }
     // (c) scripts use only the mod API

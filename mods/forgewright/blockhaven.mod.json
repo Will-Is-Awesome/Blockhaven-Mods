@@ -2,16 +2,16 @@
   "schemaVersion": 1,
   "id": "forgewright",
   "name": "Forgewright Arsenal",
-  "version": "2.1.0",
+  "version": "3.0.0",
   "description": "Brass and silver gear the game lacks: a pickaxe, axe, shovel, sword and hoe of each, and a helmet, chestplate, leggings and boots of each. Brass needs Deepvein Ores; silver uses the game's silver ingot.",
   "authors": [
     "Haven Unbound contributors"
   ],
   "license": "MIT",
-  "gameVersions": ">=2.5.1",
-  "modApi": "^1.4.0",
+  "gameVersions": ">=2.6.0-snapshot.1",
+  "modApi": "^2.0.0",
   "dependencies": {
-    "deepvein_ores": "^2.0.0"
+    "deepvein_ores": "^3.0.0"
   },
   "entrypoints": {
     "content": "content.json",

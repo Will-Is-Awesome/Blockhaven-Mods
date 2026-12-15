@@ -2,16 +2,16 @@
   "schemaVersion": 1,
   "id": "runic_arcana",
   "name": "Runic Arcana",
-  "version": "2.1.1",
+  "version": "3.0.0",
   "description": "Lumina crystals deep underground, an altar that turns gloom essence into lumina, wands of blinking, growth and light, and healing and daybreak runes.",
   "authors": [
     "Haven Unbound contributors"
   ],
   "license": "MIT",
-  "gameVersions": ">=2.5.1",
-  "modApi": "^1.4.0",
+  "gameVersions": ">=2.6.0-snapshot.1",
+  "modApi": "^2.0.0",
   "optionalDependencies": {
-    "verdant_wilds": "^2.0.0"
+    "verdant_wilds": "^3.0.0"
   },
   "entrypoints": {
     "content": "content.json",
