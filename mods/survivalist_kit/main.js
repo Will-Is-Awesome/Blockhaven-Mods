@@ -18,45 +18,57 @@ export function campfireResult(api, item) {
 }
 
 export default function init(api) {
+  if (api.side !== 'server') return; // healing, cooking and sleeping happen on the server side
   const K = (k) => api.id(`survivalist_kit:${k}`);
   const BANDAGE = K('bandage'), MEDKIT = K('medkit'), BEDROLL = K('bedroll'), CAMPFIRE = K('campfire');
   const known = new Map();
   const cookOf = (item) => { if (!known.has(item)) known.set(item, campfireResult(api, item)); return known.get(item); };
-  let regen = 0; // health still to restore from a bandage
+  // Each player's own state, by name: health still to restore from bandages, and whether they are
+  // by a fire. Dropped when they leave.
+  const state = new Map();
+  const of = (player) => {
+    let s = state.get(player.name);
+    if (!s) state.set(player.name, s = { regen: 0, warm: false });
+    return s;
+  };
+  api.events.on('playerLeft', ({ player }) => { state.delete(player.name); });
 
   api.events.on('useItem', (e) => {
-    const s = () => api.player.stats();
+    const player = e.player;
+    if (!player) return;
+    const health = () => player.stats().health;
     if (e.hit && e.hit.id === CAMPFIRE && cookOf(e.item)) {
       e.preventDefault();
       const raw = e.item, n = Math.min(e.count, 8);
-      if (!api.player.take(raw, n)) return;
+      if (!player.take(raw, n)) return;
       const [done, per] = cookOf(raw);
-      api.player.give(done, n * per);
-      api.ui.sound('place', [e.hit.x + 0.5, e.hit.y + 0.5, e.hit.z + 0.5]);
-      api.ui.toast(`Cooked over the fire: ${api.items.info(done).name} ×${n * per}`);
-      if (!api.achievements.has('camp_cook')) api.achievements.grant('camp_cook');
+      player.give(done, n * per);
+      player.sound('place', [e.hit.x + 0.5, e.hit.y + 0.5, e.hit.z + 0.5]);
+      player.toast(`Cooked over the fire: ${api.items.info(done).name} ×${n * per}`);
+      if (!player.achievements.has('camp_cook')) player.achievements.grant('camp_cook');
       return;
     }
     if (e.item === BANDAGE) {
       e.preventDefault();
-      if (s().health >= 20) { api.ui.toast('You are not hurt'); return; }
-      if (!api.player.take(BANDAGE, 1)) return;
-      api.player.heal(2);
-      regen = Math.min(10, regen + 4);
-      api.ui.sound('eat');
+      if (health() >= 20) { player.toast('You are not hurt'); return; }
+      if (!player.take(BANDAGE, 1)) return;
+      player.heal(2);
+      const s = of(player);
+      s.regen = Math.min(10, s.regen + 4);
+      player.sound('eat');
     } else if (e.item === MEDKIT) {
       e.preventDefault();
-      if (s().health >= 20) { api.ui.toast('You are not hurt'); return; }
-      if (!api.player.take(MEDKIT, 1)) return;
-      api.player.heal(20);
-      api.ui.sound('burp');
+      if (health() >= 20) { player.toast('You are not hurt'); return; }
+      if (!player.take(MEDKIT, 1)) return;
+      player.heal(20);
+      player.sound('burp');
     } else if (e.item === BEDROLL) {
       e.preventDefault();
-      if (!api.world.isNight()) { api.ui.toast('You can only sleep at night'); return; }
-      const [x, y, z] = api.player.position();
-      if (api.world.light(x, y + 1, z) < 8 && !nearFire(x, y, z, 6)) { api.ui.toast('Too dark and cold to sleep here: rest by a fire or a light'); return; }
-      api.world.setTime(0.02);
-      api.ui.toast('You sleep until dawn');
+      if (!api.world.isNight()) { player.toast('You can only sleep at night'); return; }
+      const [x, y, z] = player.position();
+      if (api.world.light(x, y + 1, z) < 8 && !nearFire(x, y, z, 6)) { player.toast('Too dark and cold to sleep here: rest by a fire or a light'); return; }
+      api.world.setTime(0.02); // morning for everyone: the world has one sky
+      player.toast('You sleep until dawn');
     }
   });
 
@@ -68,19 +80,24 @@ export default function init(api) {
     return false;
   }
 
-  let t = 0, fireCheck = 0, warm = false;
+  let t = 0, fireCheck = 0;
   api.events.on('tick', ({ dt }) => {
     t += dt; fireCheck += dt;
+    const players = api.players.list();
     if (fireCheck >= 1) {
       fireCheck = 0;
-      const [x, y, z] = api.player.position();
-      warm = nearFire(x, y, z, 3);
+      for (const player of players) {
+        const [x, y, z] = player.position();
+        of(player).warm = nearFire(x, y, z, 3);
+      }
     }
     if (t < 2) return;
     t = 0;
-    const st = api.player.stats();
-    if (st.mode !== 'survival' || st.health >= 20) { if (st.health >= 20) regen = 0; return; }
-    if (regen > 0) { api.player.heal(1); regen--; }
-    else if (warm) api.player.heal(1);
+    for (const player of players) {
+      const st = player.stats(), s = of(player);
+      if (st.mode !== 'survival' || st.health >= 20) { if (st.health >= 20) s.regen = 0; continue; }
+      if (s.regen > 0) { player.heal(1); s.regen--; }
+      else if (s.warm) player.heal(1);
+    }
   });
 }
