@@ -6,8 +6,12 @@
 // change, and drops what a ripe bush drops. It is the only source of berries.
 //
 // Worlds from the 2.0.0 mod may still hold the old wild bushes (the ripe crop stage on grass),
-// which pop when a block beside them changes. From 2.1.1 those near the player (within 8 blocks)
+// which pop when a block beside them changes. From 2.1.1 those near a player (within 8 blocks)
 // are turned into the wild form every 2 seconds, so they stay put like new ones.
+//
+// Mod API 2.0: the bushes are set by the same seeded code on the server side and in every player's
+// game (each makes its own terrain), so chunkGenerated is registered on both sides. Everything
+// else is the server side's.
 
 // Forest biomes that get wild bushes; only those this game has (api.biomes.keys) are used.
 export const BUSH_BIOMES = ['forest', 'birch_forest', 'taiga', 'redwood_rainforest', 'amber_woods'];
@@ -45,24 +49,28 @@ export default function init(api) {
     }
   });
 
-  // Old wild bushes near the player become the wild form (see the top of this file). The ripe stage
+  if (api.side !== 'server') return;
+
+  // Old wild bushes near a player become the wild form (see the top of this file). The ripe stage
   // stands on grass only as an old wild bush: a planted bush stands on farmland.
   let since = 0;
   api.events.on('tick', ({ dt }) => {
     since += dt;
     if (since < 2) return;
     since = 0;
-    const [px, py, pz] = api.player.position().map(Math.floor);
-    for (let x = px - 8; x <= px + 8; x++) for (let z = pz - 8; z <= pz + 8; z++) for (let y = py - 8; y <= py + 6; y++) {
-      if (api.world.getBlock(x, y, z) === RIPE && api.world.getBlock(x, y - 1, z) === GRASS) api.world.setBlock(x, y, z, WILD);
+    for (const player of api.players.list()) {
+      const [px, py, pz] = player.position().map(Math.floor);
+      for (let x = px - 8; x <= px + 8; x++) for (let z = pz - 8; z <= pz + 8; z++) for (let y = py - 8; y <= py + 6; y++) {
+        if (api.world.getBlock(x, y, z) === RIPE && api.world.getBlock(x, y - 1, z) === GRASS) api.world.setBlock(x, y, z, WILD);
+      }
     }
   });
 
-  // Only the player's own picking counts (by is null), not a bush another mod's script breaks.
-  api.events.on('blockBroken', ({ id, by }) => {
-    if (by == null && (id === RIPE || id === WILD) && !api.achievements.has('bramble_picker')) api.achievements.grant('bramble_picker');
+  // Only a player's own picking counts (by is null), not a bush another mod's script breaks.
+  api.events.on('blockBroken', ({ id, by, player }) => {
+    if (by == null && player && (id === RIPE || id === WILD) && !player.achievements.has('bramble_picker')) player.achievements.grant('bramble_picker');
   });
-  api.events.on('craft', ({ id }) => {
-    if (id === TART && !api.achievements.has('sweet_tooth')) api.achievements.grant('sweet_tooth');
+  api.events.on('craft', ({ id, player }) => {
+    if (id === TART && player && !player.achievements.has('sweet_tooth')) player.achievements.grant('sweet_tooth');
   });
 }
