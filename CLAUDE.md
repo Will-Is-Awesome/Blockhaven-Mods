@@ -1,8 +1,8 @@
 # Blockhaven-Mods
 
 The 16 Haven Unbound mods for Block Haven, and the catalog the launcher's Browse page reads.
-`mods/` holds 3.0.0 (game 2.6, mod API 2.0, works with several players on a server), which is not
-published: it goes out with the game's 2.6 release.
+`mods/` holds 3.0.0 (game 2.6, mod API 2.0, works with several players on a server), published
+with the game's 2.6 release.
 
 ## Commands
 
@@ -50,7 +50,7 @@ Add or change checks there in the same piece of work as a mod change.
 - `mods/<id>/`: `blockhaven.mod.json`, `content.json`, optional script and textures.
 - `repository/`: the published catalog (`index.json` and every published `.bhmod`). 1.0.0 files
   serve game 2.4.0; 2.0.0 files serve game 2.5.0 (mod API 1.3); 2.1.x files serve game 2.5.1 to
-  2.5.x (mod API 1.4); 3.x (not published yet) serves game 2.6 and newer (mod API 2.0). Four mods with nothing to gain from 1.4 (compact_blocks, lift_blocks,
+  2.5.x (mod API 1.4); 3.x serves game 2.6 and newer (mod API 2.0). Four mods with nothing to gain from 1.4 (compact_blocks, lift_blocks,
   lumen_lanterns, verdant_wilds) stay at 2.0.0 for every 2.5 game.
 - `tools/check.mjs` knows which game and API each 2.x minor version needs (`MANIFEST_BY_MINOR`) and
   what 3.x needs (`MANIFEST_3`): add a row there when a new minor version moves to a newer game.

@@ -12,7 +12,7 @@ Players can install any of them straight from the launcher (0.3.0+): open **Brow
 
 ## The mods
 
-Version 2.0.0 of each mod, for game 2.5 (mod API 1.3). It uses the game's own blocks and items by
+Version 3.0.0 of each mod, for game 2.6 (mod API 2.0). It uses the game's own blocks and items by
 their names and adds nothing the game already has.
 
 | Mod | What it adds | Needs |
@@ -34,19 +34,20 @@ their names and adds nothing the game already has.
 | **Builder's Wand** (`builders_wand`) | Extend a block face by 3×3 (builder's wand) or 5×5 (architect's wand) at once, at any height | — |
 | **Lift Blocks** (`lift_blocks`) | Jump on a lift block to rise to the next one in the column; sneak to go down | — |
 
-Every 2.0.0 mod needs game 2.5.0-snapshot.7 or newer (mod API 1.3); "Needs" lists only other mods.
+Every 3.0.0 mod needs game 2.6 or newer (mod API 2.0) and works alone or with friends on a server; "Needs" lists only other mods.
 Each mod registers one or two achievements for its own content (16 in all; Lumen & Lantern and
-Cartographer have none). Cartographer draws its panel on the page itself, because mod API 1.3 has no
-way to draw on the screen or read a key: see [docs/api-gaps.md](docs/api-gaps.md) for that and the other
-things the API cannot do yet.
+Cartographer have none). See [docs/api-gaps.md](docs/api-gaps.md) for the things the mod API cannot do
+yet.
 
 ### Versions
 
-- **2.0.0** is for game 2.5 (mod API 1.3), the mods as described here.
+- **3.0.0** is for game 2.6 and newer (mod API 2.0, multiplayer), the mods as described here.
+- **2.1.x** is for game 2.5.1 to 2.5.x (mod API 1.4); four mods stay at 2.0.0 there.
+- **2.0.0** is for game 2.5.0 (mod API 1.3).
 - **1.0.0** is for game 2.3 and 2.4 (mod API 1.1). It stays published unchanged in `repository/`.
 
-Both versions are in the catalog. The launcher picks the version that fits the game version of each
-installation, so a 2.4 installation keeps 1.0.0 and a 2.5 installation gets 2.0.0.
+All of them are in the catalog. The launcher picks the version that fits the game version of each
+installation, so a 2.4 installation keeps 1.0.0, a 2.5.3 installation keeps 2.1.x and a 2.6 installation gets 3.0.0.
 
 ### How things fit together
 
