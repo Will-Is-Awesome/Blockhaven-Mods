@@ -3,6 +3,10 @@
 // FLORA says where each flower grows: the biomes (keys of api.biomes) and the ground it stands on.
 // A flower is only ever set in a column whose biome its row names. The game places its own ferns,
 // cattails, moss, boulders and fallen logs; this mod places only its flowers.
+//
+// Mod API 2.0: the drifts are set by the same seeded code on the server side and in every player's
+// game (each makes its own terrain), so chunkGenerated is registered on both sides. The achievement
+// is the server side's, counted for each player by name.
 export const FLORA = {
   lavender: { biomes: ['plains', 'meadow'], ground: ['GRASS'] },
   marigold: { biomes: ['plains', 'birch_forest', 'meadow'], ground: ['GRASS'] },
@@ -53,13 +57,24 @@ export default function init(api) {
     }
   });
 
-  // Field Botanist: each of the seven flowers picked at least once in Survival in this world.
+  if (api.side !== 'server') return;
+
+  // Field Botanist: each of the seven flowers picked at least once in Survival in this world, by
+  // the same player. A world from before multiplayer kept one list for its only player: the first
+  // player to pick a flower takes it over (the world's maker, as a rule), and it is theirs alone.
   const keyOf = new Map(kinds.map((k) => [k.id, k.key]));
-  api.events.on('blockBroken', ({ id }) => {
+  api.events.on('blockBroken', ({ id, by, player }) => {
     const k = keyOf.get(id);
-    if (!k || api.player.stats().mode !== 'survival' || api.achievements.has('field_botanist')) return;
-    const picked = new Set(api.storage.get('picked', []));
-    if (!picked.has(k)) { picked.add(k); api.storage.set('picked', [...picked]); }
-    if (picked.size === kinds.length) api.achievements.grant('field_botanist');
+    if (!k || by != null || !player || player.stats().mode !== 'survival' || player.achievements.has('field_botanist')) return;
+    const mine = `picked:${player.name}`;
+    let own = api.storage.get(mine, null);
+    if (own === null) {
+      own = api.storage.get('picked', []);
+      if (own.length) api.storage.set('picked', []);
+      api.storage.set(mine, own);
+    }
+    const picked = new Set(own);
+    if (!picked.has(k)) { picked.add(k); api.storage.set(mine, [...picked]); }
+    if (picked.size === kinds.length) player.achievements.grant('field_botanist');
   });
 }

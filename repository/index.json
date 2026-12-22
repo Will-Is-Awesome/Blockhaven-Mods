@@ -14,6 +14,17 @@
       "license": "MIT",
       "versions": [
         {
+          "version": "3.0.0",
+          "gameVersions": ">=2.6.0-snapshot.1",
+          "modApi": "^2.0.0",
+          "dependencies": {
+            "deepvein_ores": "^3.0.0"
+          },
+          "url": "mods/brassworks/brassworks-3.0.0.bhmod",
+          "sha256": "b7e04c5931ab8e276a6c2f7290f1e9b612e06ff261086655d584c0a550f9e5b7",
+          "size": 17762
+        },
+        {
           "version": "2.1.1",
           "gameVersions": ">=2.5.1",
           "modApi": "^1.4.0",
@@ -72,6 +83,14 @@
       "license": "MIT",
       "versions": [
         {
+          "version": "3.0.0",
+          "gameVersions": ">=2.6.0-snapshot.1",
+          "modApi": "^2.0.0",
+          "url": "mods/builders_wand/builders_wand-3.0.0.bhmod",
+          "sha256": "a863144f1b018e296ad8d368784e02ca75e1fde7c6a729f6617ac388537f9317",
+          "size": 4158
+        },
+        {
           "version": "2.1.0",
           "gameVersions": ">=2.5.1",
           "modApi": "^1.4.0",
@@ -110,6 +129,14 @@
       "license": "MIT",
       "versions": [
         {
+          "version": "3.0.0",
+          "gameVersions": ">=2.6.0-snapshot.1",
+          "modApi": "^2.0.0",
+          "url": "mods/cartographer_hud/cartographer_hud-3.0.0.bhmod",
+          "sha256": "117b7e09050e1482711e15ddd448ebb23318928d86b30ec6537da8f4e0620b15",
+          "size": 3547
+        },
+        {
           "version": "2.1.0",
           "gameVersions": ">=2.5.1",
           "modApi": "^1.4.0",
@@ -145,6 +172,14 @@
       "license": "MIT",
       "versions": [
         {
+          "version": "3.0.0",
+          "gameVersions": ">=2.6.0-snapshot.1",
+          "modApi": "^2.0.0",
+          "url": "mods/compact_blocks/compact_blocks-3.0.0.bhmod",
+          "sha256": "7676acfc2547b1e8b23bf04171cad3ddbc5e6f1e06eb12a5b15241b49081d05a",
+          "size": 15073
+        },
+        {
           "version": "2.0.0",
           "gameVersions": ">=2.5.0-snapshot.7",
           "modApi": "^1.3.0",
@@ -171,6 +206,14 @@
       ],
       "license": "MIT",
       "versions": [
+        {
+          "version": "3.0.0",
+          "gameVersions": ">=2.6.0-snapshot.1",
+          "modApi": "^2.0.0",
+          "url": "mods/deepvein_ores/deepvein_ores-3.0.0.bhmod",
+          "sha256": "8c2c4afc4ac498be43960f29e847a8467db0360f934d3c895ffd69c4dce64f11",
+          "size": 14865
+        },
         {
           "version": "2.1.1",
           "gameVersions": ">=2.5.1",
@@ -215,6 +258,14 @@
       "license": "MIT",
       "versions": [
         {
+          "version": "3.0.0",
+          "gameVersions": ">=2.6.0-snapshot.1",
+          "modApi": "^2.0.0",
+          "url": "mods/feller_and_vein/feller_and_vein-3.0.0.bhmod",
+          "sha256": "9cdcb8f89239190e55cb955235593457dc8445c10597c40b1808d2bc9def5e66",
+          "size": 3388
+        },
+        {
           "version": "2.1.0",
           "gameVersions": ">=2.5.1",
           "modApi": "^1.4.0",
@@ -249,6 +300,17 @@
       ],
       "license": "MIT",
       "versions": [
+        {
+          "version": "3.0.0",
+          "gameVersions": ">=2.6.0-snapshot.1",
+          "modApi": "^2.0.0",
+          "dependencies": {
+            "deepvein_ores": "^3.0.0"
+          },
+          "url": "mods/forgewright/forgewright-3.0.0.bhmod",
+          "sha256": "f51113ddd8451ec0f849f67b19d041ab3f18ee79a85eaeb2358f185ac4b19feb",
+          "size": 21198
+        },
         {
           "version": "2.1.0",
           "gameVersions": ">=2.5.1",
@@ -294,6 +356,14 @@
       "license": "MIT",
       "versions": [
         {
+          "version": "3.0.0",
+          "gameVersions": ">=2.6.0-snapshot.1",
+          "modApi": "^2.0.0",
+          "url": "mods/hearthside_kitchen/hearthside_kitchen-3.0.0.bhmod",
+          "sha256": "cff7593bcf3ce1dc808e5adb16cd7c1f414f9c5c9deb1e3413fd830ad4b95113",
+          "size": 19301
+        },
+        {
           "version": "2.1.1",
           "gameVersions": ">=2.5.1",
           "modApi": "^1.4.0",
@@ -337,6 +407,14 @@
       "license": "MIT",
       "versions": [
         {
+          "version": "3.0.0",
+          "gameVersions": ">=2.6.0-snapshot.1",
+          "modApi": "^2.0.0",
+          "url": "mods/lift_blocks/lift_blocks-3.0.0.bhmod",
+          "sha256": "6ac8e5f4db16337de5f912a63b2cc05c25ca81dc273375481e089a2d8ae76cca",
+          "size": 4381
+        },
+        {
           "version": "2.0.0",
           "gameVersions": ">=2.5.0-snapshot.7",
           "modApi": "^1.3.0",
@@ -363,6 +441,14 @@
       ],
       "license": "MIT",
       "versions": [
+        {
+          "version": "3.0.0",
+          "gameVersions": ">=2.6.0-snapshot.1",
+          "modApi": "^2.0.0",
+          "url": "mods/lumen_lanterns/lumen_lanterns-3.0.0.bhmod",
+          "sha256": "201fccc07fee068747b803afc95344ee340cbddcf412f4b6218ea60d6c784c1b",
+          "size": 20018
+        },
         {
           "version": "2.0.0",
           "gameVersions": ">=2.5.0-snapshot.7",
@@ -393,6 +479,14 @@
       ],
       "license": "MIT",
       "versions": [
+        {
+          "version": "3.0.0",
+          "gameVersions": ">=2.6.0-snapshot.1",
+          "modApi": "^2.0.0",
+          "url": "mods/masons_palette/masons_palette-3.0.0.bhmod",
+          "sha256": "290e0a2717d6b74a897eb4184b7dc6096022d0f4e730a311a39a0bd5a070875e",
+          "size": 43058
+        },
         {
           "version": "2.1.0",
           "gameVersions": ">=2.5.1",
@@ -428,6 +522,17 @@
       ],
       "license": "MIT",
       "versions": [
+        {
+          "version": "3.0.0",
+          "gameVersions": ">=2.6.0-snapshot.1",
+          "modApi": "^2.0.0",
+          "optionalDependencies": {
+            "verdant_wilds": "^3.0.0"
+          },
+          "url": "mods/runic_arcana/runic_arcana-3.0.0.bhmod",
+          "sha256": "acb406f2cbdfb8d594ae6e7c83673b3895edde14c39e2a7661a8397a951e327f",
+          "size": 18033
+        },
         {
           "version": "2.1.1",
           "gameVersions": ">=2.5.1",
@@ -484,6 +589,14 @@
       "license": "MIT",
       "versions": [
         {
+          "version": "3.0.0",
+          "gameVersions": ">=2.6.0-snapshot.1",
+          "modApi": "^2.0.0",
+          "url": "mods/survivalist_kit/survivalist_kit-3.0.0.bhmod",
+          "sha256": "2113ca6721f1670ac33e74cebdffec5a6b9f425689cb194af40bee47875540fa",
+          "size": 12188
+        },
+        {
           "version": "2.1.0",
           "gameVersions": ">=2.5.1",
           "modApi": "^1.4.0",
@@ -518,6 +631,14 @@
       ],
       "license": "MIT",
       "versions": [
+        {
+          "version": "3.0.0",
+          "gameVersions": ">=2.6.0-snapshot.1",
+          "modApi": "^2.0.0",
+          "url": "mods/timberwright/timberwright-3.0.0.bhmod",
+          "sha256": "eaef0e9068f4cfcbfc92ca83de9b8ced1b38fa0b2ee4ee76f4e4569ec5180971",
+          "size": 15168
+        },
         {
           "version": "2.1.0",
           "gameVersions": ">=2.5.1",
@@ -554,6 +675,14 @@
       "license": "MIT",
       "versions": [
         {
+          "version": "3.0.0",
+          "gameVersions": ">=2.6.0-snapshot.1",
+          "modApi": "^2.0.0",
+          "url": "mods/verdant_wilds/verdant_wilds-3.0.0.bhmod",
+          "sha256": "ce0cea02a591b0229d300f9f38c5a29057357df070a544386559545a467c5c08",
+          "size": 8794
+        },
+        {
           "version": "2.0.0",
           "gameVersions": ">=2.5.0-snapshot.7",
           "modApi": "^1.3.0",
@@ -583,6 +712,14 @@
       ],
       "license": "MIT",
       "versions": [
+        {
+          "version": "3.0.0",
+          "gameVersions": ">=2.6.0-snapshot.1",
+          "modApi": "^2.0.0",
+          "url": "mods/wayfarer_stones/wayfarer_stones-3.0.0.bhmod",
+          "sha256": "d08060abfe431ebdcfc2f4aac40e49ebb1df015b9cefbc7325c5897cabfeb281",
+          "size": 8098
+        },
         {
           "version": "2.1.0",
           "gameVersions": ">=2.5.1",

@@ -7,10 +7,11 @@
 // whose key ends in `_ore`) to mine the connected vein of that ore (up to 48 blocks). The rest of
 // the vein is only broken if the held pickaxe could harvest it, so a pickaxe too weak for the ore
 // gets nothing more and leaves the vein.
-// Extra logs and ore are broken with the held tool (api.world.breakBlock's `tool: 'held'`, mod API
-// 1.4): the game decides what drops and wears the tool by one each; it stops once the tool breaks.
-// Only the player's own breaking starts a felling or a vein (blockBroken's `by` is null), never a
-// block another mod's script breaks.
+// Runs on the server side (mod API 2.0), for whichever player broke the block.
+// Extra logs and ore are broken with that player's held tool (api.world.breakBlock's `tool: 'held'`
+// and `player`): the game decides what drops and wears the tool by one each; it stops once the tool breaks.
+// Only a player's own breaking starts a felling or a vein (blockBroken's `by` is null and it names
+// the player), never a block another mod's script breaks.
 
 /** The game's eight woods (game 2.5 WOODS): each log and its leaves, by the game's names. */
 export const WOODS = [
@@ -38,6 +39,7 @@ const LEAF_LIMIT = 1024; // leaves falling with them
 const VEIN_LIMIT = 47; // extra blocks of one vein
 
 export default function init(api) {
+  if (api.side !== 'server') return;
   const LEAVES_OF = new Map(), LEAVES = new Set();
   for (const [log, leaves] of WOODS) { LEAVES_OF.set(api.id(log), api.id(leaves)); LEAVES.add(api.id(leaves)); }
 
@@ -63,30 +65,30 @@ export default function init(api) {
     return out;
   }
 
-  // The held tool ({ type, tier, ... }) or null.
-  function heldTool() {
-    const h = api.player.heldItem();
+  // The player's held tool ({ type, tier, ... }) or null.
+  function heldTool(player) {
+    const h = player.heldItem();
     const info = h && api.items.info(h.id);
     return (info && info.tool) || null;
   }
 
   // Break blocks one by one. With a tool type, each is broken with the held tool (which wears it, in
   // Survival), stopping once that tool is gone; without, they just fall (leaves).
-  function breakAll(list, toolType) {
-    const survival = api.player.stats().mode === 'survival';
+  function breakAll(player, list, toolType) {
+    const survival = player.stats().mode === 'survival';
     let n = 0;
     for (const [x, y, z] of list) {
-      if (toolType && heldTool()?.type !== toolType) break;
-      if (api.world.breakBlock(x, y, z, toolType ? { drops: survival, tool: 'held' } : { drops: survival })) n++;
+      if (toolType && heldTool(player)?.type !== toolType) break;
+      if (api.world.breakBlock(x, y, z, toolType ? { drops: survival, tool: 'held', player } : { drops: survival })) n++;
     }
     return n;
   }
 
-  api.events.on('blockBroken', ({ x, y, z, id, by }) => {
-    if (by != null) return;
-    const tool = heldTool();
+  api.events.on('blockBroken', ({ x, y, z, id, by, player }) => {
+    if (by != null || !player) return;
+    const tool = heldTool(player);
     if (!tool) return;
-    const sneaking = api.player.stats().sneaking;
+    const sneaking = player.stats().sneaking;
     if (tool.type === 'axe' && LEAVES_OF.has(id) && !sneaking) {
       // Only fell trees: there must be the wood's leaves next to the top of its logs.
       const leaves = LEAVES_OF.get(id);
@@ -95,16 +97,16 @@ export default function init(api) {
       const top = logs.reduce((m, p) => (p[1] > m[1] ? p : m), [x, y, z]);
       if (!flood([top], (b) => b === leaves, 1, N26).length) return;
       logs.sort((a, b) => a[1] - b[1]);
-      const cut = logs.slice(0, breakAll(logs, 'axe'));
+      const cut = logs.slice(0, breakAll(player, logs, 'axe'));
       // Leaves around the cut logs fall too (no tool wear), but not a neighbouring tree's crown.
       const near = (px, py, pz) => py >= y && cut.some(([lx, , lz]) => Math.abs(px - lx) <= 3 && Math.abs(pz - lz) <= 3);
-      breakAll(flood(cut, (b) => LEAVES.has(b), LEAF_LIMIT, N6, near), null);
-      if (cut.length + 1 >= 20 && api.player.stats().mode === 'survival' && !api.achievements.has('timber')) api.achievements.grant('timber');
+      breakAll(player, flood(cut, (b) => LEAVES.has(b), LEAF_LIMIT, N6, near), null);
+      if (cut.length + 1 >= 20 && player.stats().mode === 'survival' && !player.achievements.has('timber')) player.achievements.grant('timber');
     } else if (tool.type === 'pickaxe' && sneaking && isOreName(api.world.nameOf(id))) {
       // The vein is more of the ore the player broke, so the pickaxe could harvest an extra block
       // exactly when it could harvest the broken one (a mod ore with no tier of its own included).
       if (!canHarvest(api.blocks.info(id), tool)) return;
-      breakAll(flood([[x, y, z]], (b) => b === id, VEIN_LIMIT, N26), 'pickaxe');
+      breakAll(player, flood([[x, y, z]], (b) => b === id, VEIN_LIMIT, N26), 'pickaxe');
     }
   });
 }

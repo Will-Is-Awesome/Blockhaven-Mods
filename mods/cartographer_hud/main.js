@@ -58,6 +58,9 @@ export const VIEWS = [{ name: 'close', scale: 4 / 3 }, { name: 'wide', scale: 8 
 export const MAP_PX = 192, TEXT_PX = 32;
 
 export default function init(api) {
+  // A client mod (mod API 2.0): it only reads and draws, in the game of the player who has it. A
+  // server needs no copy of it, and players without it can join the same server.
+  if (api.side !== 'client') return;
   let mode = 0;
   const RES = 96; // map cells across: 128 blocks in the close view, 256 in the wide one; each cell 2 x 2 pixels
   const BAND = 16; // rows redrawn per tick

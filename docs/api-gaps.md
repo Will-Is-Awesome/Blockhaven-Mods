@@ -2,7 +2,7 @@
 
 What the Haven Unbound mods wanted and the mod API could not do, how each mod works around it
 inside the API, and what a later API version could add. None of these is a defect of a mod: each mod
-does the nearest thing the API allows, and its test in the game's `tests/e2e/mods2.mjs` covers what
+does the nearest thing the API allows, and its test in the game's `tests/e2e/mods2.mjs` (and `mods2online.mjs` with several players) covers what
 it does instead. This list is the wish list for the next API version.
 
 ## Closed by mod API 1.4 (mods 2.1.0, game 2.5.1)
@@ -39,3 +39,17 @@ New in 2.1.0 beyond the gaps: Brassworks machines and the Timberwright crate are
 | No "could the held tool harvest this" question | feller_and_vein | Its own copy of the game's harvest rule decides whether to mine a vein at all; drops are the game's | `api.items.canHarvest(tool, block)` |
 | A script cannot look at an unloaded chunk | wayfarer_stones | A waystone in an unloaded chunk is travelled to without checking it is still there | Reading blocks of unloaded chunks from the save |
 | Memory is unreadable once a block is gone | brassworks | The drill's fuel and depth are kept in `api.storage`, so breaking it can give its coal back | Block memory in the `blockBroken` event |
+
+## Mod API 2.0 (mods 3.0.0, game 2.6): what multiplayer changed, and gaps found
+
+2.0 added no new content features; it split each script into a server and a client side so the mods
+work with several players. Every mod's rules run on the server side, for the player the event
+names; `lift_blocks` also has a client side (it starts the ride), `hearthside_kitchen` and
+`verdant_wilds` register `chunkGenerated` on both sides, and `cartographer_hud` is a client mod.
+
+| Gap | Mods | Workaround | Could add |
+| --- | --- | --- | --- |
+| No storage of a player's own | runic_arcana, verdant_wilds, wayfarer_stones | Keys in `api.storage` end in the player's name (`last:Ada`); a renamed player starts fresh, and data of players who left stays in the world | `player.storage.get/set`, kept with the player |
+| No "jumped" or "sneak pressed" event | lift_blocks | Its client side reads `api.player.stats()` every tick (the upward speed, the sneak flag) and sends `ride` | `keys.on('jump' / 'sneak')` on the client side |
+| An achievement cannot be given to a player who is offline | brassworks | Clockwork Harvest goes to a harvester's owner only while they are online | `api.players.grantLater(name, key)` |
+| `chunkGenerated` must be the same code on both sides | hearthside_kitchen, verdant_wilds | Registered outside any side check; the test compares a player's game with the server | The server sending mod-made terrain, or a check that both sides registered |

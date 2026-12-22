@@ -24,6 +24,7 @@ export function cropGrowth(api) {
 }
 
 export default function init(api) {
+  if (api.side !== 'server') return; // wands and runes are used on the server side, by one player each
   const R = (k) => api.id(`runic_arcana:${k}`);
   const SHARD = R('lumina_shard'), ALTAR = R('arcane_altar'), WISP = R('wisp_light');
   const WAND_BLINK = R('wand_blink'), WAND_GROWTH = R('wand_growth'), WAND_LIGHT = R('wand_light');
@@ -36,37 +37,46 @@ export default function init(api) {
   for (const k of GAME_FLOWERS) { try { flowers.push(api.id(k)); } catch { /* not in this game */ } }
   for (const k of VERDANT_FLOWERS) { try { flowers.push(api.id(`verdant_wilds:${k}`)); } catch { /* Verdant Wilds is not loaded */ } }
 
-  const sparkle = (x, y, z) => api.ui.sound('place', [x + 0.5, y + 0.5, z + 0.5]);
-  const noShard = () => api.ui.toast('You need a lumina shard to use this');
-  const pay = (n = 1) => {
-    if (api.player.take(SHARD, n)) return true;
-    noShard();
+  const sparkle = (player, x, y, z) => player.sound('place', [x + 0.5, y + 0.5, z + 0.5]);
+  const noShard = (player) => player.toast('You need a lumina shard to use this');
+  const pay = (player, n = 1) => {
+    if (player.take(SHARD, n)) return true;
+    noShard(player);
     return false;
   };
   const isAir = (x, y, z) => api.world.getBlock(x, y, z) === 0;
-  const earn = (key) => { if (!api.achievements.has(key)) api.achievements.grant(key); };
+  const earn = (player, key) => { if (!player.achievements.has(key)) player.achievements.grant(key); };
+  // One shard buys two wisps; the second is credited to the player who paid. A world from before
+  // multiplayer kept one credit for its only player: whoever asks first takes it over.
+  const creditOf = (player) => {
+    const own = api.storage.get(`wispCredit:${player.name}`, null);
+    if (own !== null) return own;
+    const old = api.storage.get('wispCredit', 0);
+    if (old > 0) api.storage.set('wispCredit', 0);
+    return old;
+  };
 
-  function blink() {
-    const eye = api.player.eye(), d = api.player.look();
-    const hit = api.player.raycast(16);
+  function blink(player) {
+    const eye = player.eye(), d = player.look();
+    const hit = player.raycast(16);
     let tx, ty, tz;
     if (hit) {
       // Stand on top of the block you pointed at if there is room, else in front of it.
       if (isAir(hit.x, hit.y + 1, hit.z) && isAir(hit.x, hit.y + 2, hit.z)) [tx, ty, tz] = [hit.x, hit.y + 1, hit.z];
       else [tx, ty, tz] = [hit.x + hit.normal[0], hit.y + hit.normal[1], hit.z + hit.normal[2]];
     } else [tx, ty, tz] = [Math.floor(eye[0] + d[0] * 16), Math.floor(eye[1] + d[1] * 16), Math.floor(eye[2] + d[2] * 16)];
-    if (!isAir(tx, ty, tz) || !isAir(tx, ty + 1, tz)) { api.ui.toast('No room to land there'); return; }
-    if (!pay()) return;
-    api.player.teleport(tx + 0.5, ty, tz + 0.5);
-    api.ui.sound('splash');
+    if (!isAir(tx, ty, tz) || !isAir(tx, ty + 1, tz)) { player.toast('No room to land there'); return; }
+    if (!pay(player)) return;
+    player.teleport(tx + 0.5, ty, tz + 0.5);
+    player.sound('splash');
   }
 
   // Within 2 blocks of the block looked at: crops grow one stage, bare dirt grows grass, and open
   // grass sometimes sprouts a flower (the game's, and Verdant Wilds' too when it is loaded). A shard is spent only if something changed,
   // and nothing changes without a shard to pay with.
-  function grow(hit) {
+  function grow(player, hit) {
     if (!hit) return;
-    if (api.player.stats().mode !== 'creative' && api.player.count(SHARD) < 1) { noShard(); return; }
+    if (player.stats().mode !== 'creative' && player.count(SHARD) < 1) { noShard(player); return; }
     let changed = 0, crops = 0;
     for (let dx = -2; dx <= 2; dx++) for (let dz = -2; dz <= 2; dz++) for (let dy = -1; dy <= 1; dy++) {
       const x = hit.x + dx, y = hit.y + dy, z = hit.z + dz, b = api.world.getBlock(x, y, z);
@@ -77,53 +87,54 @@ export default function init(api) {
         if (api.world.setBlock(x, y + 1, z, flowers[Math.floor(Math.random() * flowers.length)])) changed++;
       }
     }
-    if (!changed) { api.ui.toast('Nothing here to grow'); return; }
-    if (!pay()) return;
-    sparkle(hit.x, hit.y, hit.z);
-    if (crops) earn('green_thumb');
+    if (!changed) { player.toast('Nothing here to grow'); return; }
+    if (!pay(player)) return;
+    sparkle(player, hit.x, hit.y, hit.z);
+    if (crops) earn(player, 'green_thumb');
   }
 
-  function light(hit) {
+  function light(player, hit) {
     if (!hit) return;
     const x = hit.x + hit.normal[0], y = hit.y + hit.normal[1], z = hit.z + hit.normal[2];
     if (!isAir(x, y, z)) return;
-    // One shard buys two wisps.
-    let credit = api.storage.get('wispCredit', 0);
-    if (credit <= 0) { if (!pay()) return; credit = 2; }
-    api.storage.set('wispCredit', credit - 1);
+    let credit = creditOf(player);
+    if (credit <= 0) { if (!pay(player)) return; credit = 2; }
+    api.storage.set(`wispCredit:${player.name}`, credit - 1);
     api.world.setBlock(x, y, z, WISP);
-    sparkle(x, y, z);
+    sparkle(player, x, y, z);
   }
 
   api.events.on('useItem', (e) => {
+    const player = e.player;
+    if (!player) return;
     // The altar turns gloom essence into lumina.
     if (e.hit && e.hit.id === ALTAR) {
       e.preventDefault();
-      if (e.item !== ESSENCE) { api.ui.toast('The altar hums. It wants gloom essence.'); return; }
-      if (!api.player.take(ESSENCE, 1)) return;
-      api.player.give(SHARD, 4);
-      sparkle(e.hit.x, e.hit.y, e.hit.z);
-      earn('gloom_to_glow');
+      if (e.item !== ESSENCE) { player.toast('The altar hums. It wants gloom essence.'); return; }
+      if (!player.take(ESSENCE, 1)) return;
+      player.give(SHARD, 4);
+      sparkle(player, e.hit.x, e.hit.y, e.hit.z);
+      earn(player, 'gloom_to_glow');
       return;
     }
     switch (e.item) {
-      case WAND_BLINK: e.preventDefault(); blink(); break;
-      case WAND_GROWTH: e.preventDefault(); grow(api.player.raycast(6)); break;
-      case WAND_LIGHT: e.preventDefault(); light(api.player.raycast(24)); break;
+      case WAND_BLINK: e.preventDefault(); blink(player); break;
+      case WAND_GROWTH: e.preventDefault(); grow(player, player.raycast(6)); break;
+      case WAND_LIGHT: e.preventDefault(); light(player, player.raycast(24)); break;
       case RUNE_HEAL: {
         e.preventDefault();
-        if (api.player.stats().health >= 20) { api.ui.toast('You are already at full health'); return; }
-        if (!api.player.take(RUNE_HEAL, 1)) return;
-        api.player.heal(8);
-        api.ui.sound('burp');
+        if (player.stats().health >= 20) { player.toast('You are already at full health'); return; }
+        if (!player.take(RUNE_HEAL, 1)) return;
+        player.heal(8);
+        player.sound('burp');
         break;
       }
       case RUNE_DAY: {
         e.preventDefault();
-        if (!api.world.isNight()) { api.ui.toast('The rune only works at night'); return; }
-        if (!api.player.take(RUNE_DAY, 1)) return;
-        api.world.setTime(0);
-        api.ui.toast('The sun rises early');
+        if (!api.world.isNight()) { player.toast('The rune only works at night'); return; }
+        if (!player.take(RUNE_DAY, 1)) return;
+        api.world.setTime(0); // for everyone: the world has one sky
+        player.toast('The sun rises early');
         break;
       }
     }
